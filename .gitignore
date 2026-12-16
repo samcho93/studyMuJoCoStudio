@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+recording*.csv
+
+# Claude Code project notes (keep local only)
+CLAUDE.md

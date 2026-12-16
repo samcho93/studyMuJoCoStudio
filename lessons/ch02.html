@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02. 시뮬레이션 루프와 시간 적분 · MuJoCo Studio 강좌</title>
+<meta name="description" content="mj_step 한 번에 일어나는 계산 순서, 운동 방정식, timestep 과 적분기(Euler·implicitfast·RK4)의 선택 기준.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" class="active" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch02">
+  <div class="lesson-head">
+    <div class="crumbs">PART 1 MuJoCo 이해하기 &middot; 약 30분</div>
+    <h1><span class="lesson-no">02</span>시뮬레이션 루프와 시간 적분</h1>
+    <p class="lede">mj_step 한 번에 일어나는 계산 순서, 운동 방정식, timestep 과 적분기(Euler·implicitfast·RK4)의 선택 기준.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="시뮬레이션은-조금씩-앞으로-의-반복">시뮬레이션은 &quot;조금씩 앞으로&quot;의 반복<a class="anchor" href="#시뮬레이션은-조금씩-앞으로-의-반복">#</a></h2>
+<p>물리 시뮬레이터가 하는 일은 결국 한 가지입니다.</p>
+<blockquote><p>지금 상태(위치·속도)와 지금 입력(모터 명령)을 알 때, <strong>아주 짧은 시간 뒤</strong>의 상태는?</p></blockquote>
+<p>이 &quot;아주 짧은 시간&quot;이 <strong>timestep</strong> 이고, MuJoCo 의 기본값은 <strong>0.002 초(2 ms)</strong> 입니다. 1초를 시뮬레이션하려면 이 계산을 500 번 반복합니다. 한 번 앞으로 가는 함수가 <code>mj_step</code> 입니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-python">while d.time &lt; 10.0:
+    d.ctrl[:] = controller(d)   # 1) 입력을 정하고
+    mujoco.mj_step(m, d)        # 2) dt 만큼 앞으로</code></pre></div>
+<p>MuJoCo Studio 의 플레이그라운드도 똑같습니다. 컨트롤러 스크립트의 <code>control(model, data, t)</code> 가 1) 이고, 재생 버튼이 2)를 화면 주사율에 맞춰 반복합니다.</p>
+<hr>
+<h2 id="운동-방정식">운동 방정식<a class="anchor" href="#운동-방정식">#</a></h2>
+<p>관절로 이어진 몸체의 운동은 다음 한 줄로 요약됩니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">M(q) · a  +  c(q, v)  =  τ  +  Jᵀ f</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>기호</th><th>이름</th><th>뜻</th></tr></thead><tbody><tr><td><code>q</code>, <code>v</code></td><td>위치, 속도</td><td>일반화 좌표와 그 속도 (<code>qpos</code>, <code>qvel</code>)</td></tr><tr><td><code>a</code></td><td>가속도</td><td>우리가 구하려는 것 (<code>qacc</code>)</td></tr><tr><td><code>M(q)</code></td><td>관성 행렬</td><td>자세에 따라 달라지는 &quot;무게감&quot;. 팔을 뻗으면 어깨에서 느끼는 관성이 커짐</td></tr><tr><td><code>c(q, v)</code></td><td>편향 힘</td><td>중력 + 코리올리·원심력 (<code>qfrc_bias</code>)</td></tr><tr><td><code>τ</code></td><td>가한 힘</td><td>액추에이터, 관절 감쇠·스프링, 외력</td></tr><tr><td><code>Jᵀ f</code></td><td>제약 힘</td><td>접촉력, 관절 한계, equality 구속을 관절 공간으로 옮긴 것</td></tr></tbody></table></div>
+<p><code>f</code>(접촉력)를 모른다는 점이 어렵습니다. 접촉력은 &quot;물체가 서로 뚫고 들어가지 않을 만큼&quot;이어야 하는데, 그 크기가 가속도에 따라 달라지고 가속도는 다시 접촉력에 따라 달라집니다. MuJoCo 는 이 순환을 <strong>매 스텝 하나의 최적화 문제로</strong> 풀어 <code>a</code> 와 <code>f</code> 를 동시에 구합니다(4장).</p>
+<hr>
+<h2 id="mjstep-한-번-안에서-일어나는-일">mj_step 한 번 안에서 일어나는 일<a class="anchor" href="#mjstep-한-번-안에서-일어나는-일">#</a></h2>
+<p><code>mj_step</code> 은 크게 <strong>순동역학(forward dynamics)</strong> 으로 가속도를 구한 뒤 <strong>적분</strong>해 다음 상태를 만듭니다. 순동역학 내부 순서는 다음과 같습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>단계</th><th>함수</th><th>하는 일</th><th>결과 (mjData)</th></tr></thead><tbody><tr><td>1. 위치</td><td><code>mj_fwdPosition</code></td><td>순기구학, 질량 행렬 구성, <strong>충돌 검출</strong>, 제약 목록 만들기</td><td><code>xpos</code>, <code>xquat</code>, <code>qM</code>, <code>contact</code>, <code>efc_*</code></td></tr><tr><td>2. 속도</td><td><code>mj_fwdVelocity</code></td><td>코리올리·원심력, 감쇠, 속도 의존 항</td><td><code>qfrc_bias</code>, <code>qfrc_passive</code></td></tr><tr><td>3. 구동</td><td><code>mj_fwdActuation</code></td><td><code>ctrl</code> → 액추에이터 힘</td><td><code>actuator_force</code>, <code>qfrc_actuator</code></td></tr><tr><td>4. 가속도</td><td><code>mj_fwdAcceleration</code></td><td>제약 없는 가속도</td><td><code>qacc_smooth</code></td></tr><tr><td>5. 제약</td><td><code>mj_fwdConstraint</code></td><td>접촉·한계·equality 를 풀어 실제 가속도와 제약 힘</td><td><code>qacc</code>, <code>efc_force</code></td></tr><tr><td>6. 적분</td><td><code>mj_Euler</code> / <code>mj_RungeKutta</code> / <code>mj_implicit</code></td><td><code>qpos</code>, <code>qvel</code>, <code>time</code> 을 dt 만큼 갱신</td><td>다음 상태</td></tr></tbody></table></div>
+<div class="callout callout-info"><div class="callout-title">mj_forward 와 mj_step 의 차이</div><div class="callout-body"><p><code>mj_forward</code> 는 1~5 까지만 합니다. <strong>상태를 바꾸지 않고</strong> 지금 상태에서의 위치·힘·센서 값을 계산합니다. 관절 각도를 바꾼 뒤 바뀐 자세를 그리거나 센서 값을 읽고 싶을 때 씁니다. MuJoCo Studio 뷰어의 관절 슬라이더가 이 방식입니다 — 물리는 진행하지 않고 자세만 바꿉니다.</p></div></div>
+<div class="callout callout-tip"><div class="callout-title">센서는 언제 계산되나</div><div class="callout-body"><p>센서 값(<code>sensordata</code>)은 위 단계 중간중간에 계산됩니다. 그래서 <code>mj_step</code> 직후의 센서 값은 <strong>스텝을 시작할 때의 상태</strong>를 기준으로 한 값입니다. 제어 루프에서 이 한 스텝 지연은 대개 문제가 안 되지만, 정밀한 분석에서는 알아 두세요.</p></div></div>
+<hr>
+<h2 id="적분기-가속도를-다음-상태로">적분기 — 가속도를 다음 상태로<a class="anchor" href="#적분기-가속도를-다음-상태로">#</a></h2>
+<p>가속도 <code>a</code> 를 알면 다음 속도와 위치를 정합니다. 가장 단순한 방식:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">v(t+dt) = v(t) + a · dt          ← 먼저 속도를 갱신하고
+q(t+dt) = q(t) + v(t+dt) · dt    ← 새 속도로 위치를 갱신 (semi-implicit Euler)</code></pre></div>
+<p>MuJoCo 는 네 가지 적분기를 제공합니다. MJCF 에서 <code>&lt;option integrator=&quot;...&quot;&gt;</code> 로 고릅니다.</p>
+<div class="table-wrap"><table><thead><tr><th>적분기</th><th>특징</th><th>언제</th></tr></thead><tbody><tr><td><code>Euler</code> (기본)</td><td>semi-implicit Euler. 관절 <strong>damping 은 암시적으로</strong> 처리해 안정</td><td>일반적인 경우</td></tr><tr><td><code>implicitfast</code></td><td>액추에이터의 속도 이득(<code>kv</code>) 등 <strong>속도 의존 힘 전체</strong>를 암시적으로. 코리올리 항은 생략해 빠름</td><td><strong>로봇 모델의 권장값.</strong> 서보·속도 구동기가 많을 때</td></tr><tr><td><code>implicit</code></td><td>implicitfast 에 코리올리 항까지 포함</td><td>빠르게 도는 몸체가 있을 때</td></tr><tr><td><code>RK4</code></td><td>4차 룽게-쿠타. 매 스텝 4번 계산</td><td>접촉이 거의 없는 <strong>매끄러운</strong> 계(진자, 궤도) 정확도</td></tr></tbody></table></div>
+<h3 id="두-가지-실험으로-보기">두 가지 실험으로 보기<a class="anchor" href="#두-가지-실험으로-보기">#</a></h3>
+<p><code>scripts/integrator_energy.py</code> 가 두 실험을 합니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-bash">cd scripts
+python integrator_energy.py</code></pre></div>
+<p>실제 출력입니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">20초 뒤 전체 에너지 변화율 (%)  — 0 에 가까울수록 정확
+적분기           dt=0.01    dt=0.005   dt=0.002   dt=0.001
+Euler            -0.951    -0.463    -0.176    -0.090
+implicitfast     -0.951    -0.463    -0.176    -0.090
+implicit         -0.951    -0.463    -0.176    -0.090
+RK4              +0.000    +0.000    +0.000    +0.000
+
+관성 6.7e-4 kg·m² 링크, dt=0.005, 목표 1 rad 에 position 서보 — 3초 뒤 각도
+  kv=0.1   Euler:  1.005 rad   implicitfast:  1.005 rad
+  kv=0.3   Euler:         발산   implicitfast:  1.005 rad
+  kv=1     Euler:         발산   implicitfast:  1.005 rad
+  kv=5     Euler:         발산   implicitfast:  0.957 rad</code></pre></div>
+<p>읽는 법:</p>
+<ol><li><strong>감쇠 없는 진자</strong>에서 Euler 계열은 에너지가 조금씩 샙니다(dt 에 비례). 셋 다 같은 값인 것은 이 진자에 속도 의존 힘이 없어서 &quot;암시적 처리&quot;할 대상이 없기 때문입니다. RK4 는 거의 완벽합니다.</li><li><strong>가벼운 링크를 속도 이득이 큰 서보로 잡으면</strong> Euler 는 발산합니다. <code>kv·dt / 관성</code> 이 일정 값을 넘으면 명시적 적분이 불안정해지는데, implicitfast 는 이 항을 암시적으로 풀어 버팁니다.</li></ol>
+<div class="callout callout-warn"><div class="callout-title">흔한 함정</div><div class="callout-body"><p>&quot;로봇이 서 있기만 하는데 갑자기 터진다&quot; → 가벼운 손가락·바퀴에 큰 <code>kv</code> 서보가 걸려 있고 적분기가 Euler 인 경우가 많습니다. <strong><code>integrator=&quot;implicitfast&quot;</code> 로 바꾸는 것이 첫 처방</strong>입니다 (8장에서 다른 처방도 봅니다).</p></div></div>
+<hr>
+<h2 id="timestep-고르기">timestep 고르기<a class="anchor" href="#timestep-고르기">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>상황</th><th>권장 timestep</th></tr></thead><tbody><tr><td>일반 로봇, 걷기·바퀴</td><td>0.002 (기본)</td></tr><tr><td>딱딱한 접촉, 빠른 충돌, 가벼운 부품</td><td>0.001 ~ 0.0005</td></tr><tr><td>매끄러운 계를 정확히 (진자 등)</td><td>0.001 + RK4</td></tr><tr><td>빨리 대략 보기</td><td>0.005 (불안정해지면 즉시 줄일 것)</td></tr></tbody></table></div>
+<p>원칙은 간단합니다. <strong>가장 빠른 현상보다 충분히 짧게.</strong> 접촉의 반응 시간(<code>solref</code> 의 첫 값, 기본 0.02 s)은 timestep 의 <strong>2배 이상</strong>이어야 합니다(4장).</p>
+<div class="callout callout-task"><div class="callout-title">실습 — timestep 을 바꿔 보기</div><div class="callout-body"><ol><li>MuJoCo Studio 라이브러리에서 <strong>이중 진자</strong> 를 플레이그라운드로 엽니다.</li><li>오른쪽 <strong>물리 옵션</strong> 탭에서 timestep 을 0.002 → 0.02 로 키우고 재생합니다.</li><li>적분기를 RK4 로 바꿔 같은 실험을 합니다.</li><li>상단 상태 표시줄의 <strong>실시간 배율</strong>도 보세요. timestep 을 줄이면 같은 1초에 계산이 늘어 배율이 떨어질 수 있습니다.</li></ol>
+<p>물리 옵션 탭의 변경은 원본 XML 을 바꾸지 않습니다. 영구 반영은 MJCF 의 <code>&lt;option&gt;</code> 에 합니다.</p></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li><code>mj_step</code> = 순동역학 + 적분이고, <code>mj_forward</code> 는 상태를 바꾸지 않는다는 것을 안다.</li><li>운동 방정식의 네 항(관성, 편향 힘, 가한 힘, 제약 힘)을 말할 수 있다.</li><li>서보가 많은 로봇에 <code>implicitfast</code> 를 쓰는 이유를 설명할 수 있다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch01.html"><span>이전</span>MuJoCo란 무엇인가</a><a class="pager-next" href="ch03.html"><span>다음</span>MjModel·MjData와 일반화 좌표</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#시뮬레이션은-조금씩-앞으로-의-반복">시뮬레이션은 &quot;조금씩 앞으로&quot;의 반복</a><a class="toc-l2" href="#운동-방정식">운동 방정식</a><a class="toc-l2" href="#mjstep-한-번-안에서-일어나는-일">mj_step 한 번 안에서 일어나는 일</a><a class="toc-l2" href="#적분기-가속도를-다음-상태로">적분기 — 가속도를 다음 상태로</a><a class="toc-l3" href="#두-가지-실험으로-보기">두 가지 실험으로 보기</a><a class="toc-l2" href="#timestep-고르기">timestep 고르기</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

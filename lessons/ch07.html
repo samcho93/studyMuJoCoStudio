@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07. 질량·관성·충돌 형상 설계 · MuJoCo Studio 강좌</title>
+<meta name="description" content="geom 으로부터 질량을 얻는 법, inertial 을 직접 주는 법, 시각용과 충돌용 형상을 나누는 법.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" class="active" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch07">
+  <div class="lesson-head">
+    <div class="crumbs">PART 2 기술적 접근 &middot; 약 30분</div>
+    <h1><span class="lesson-no">07</span>질량·관성·충돌 형상 설계</h1>
+    <p class="lede">geom 으로부터 질량을 얻는 법, inertial 을 직접 주는 법, 시각용과 충돌용 형상을 나누는 법.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="질량은-어디서-오는가">질량은 어디서 오는가<a class="anchor" href="#질량은-어디서-오는가">#</a></h2>
+<p>MuJoCo 바디의 질량·관성은 두 가지 방법 중 하나로 정해집니다.</p>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>쓰는 법</th><th>언제</th></tr></thead><tbody><tr><td><strong>geom 에서 계산</strong> (기본)</td><td>geom 에 <code>density</code>(기본 1000 kg/m³) 또는 <code>mass</code></td><td>단순 형상으로 만든 모델</td></tr><tr><td><strong>inertial 직접 지정</strong></td><td>바디에 <code>&lt;inertial pos mass diaginertia/&gt;</code></td><td>CAD·데이터시트 값이 있을 때, 메시 모델</td></tr></tbody></table></div>
+<p>바디에 <code>&lt;inertial&gt;</code> 이 있으면 geom 의 질량은 무시됩니다(<code>inertiafromgeom=&quot;auto&quot;</code> 기본 동작).</p>
+<h3 id="geom-질량-계산">geom 질량 계산<a class="anchor" href="#geom-질량-계산">#</a></h3>
+<p>geom 마다 <code>부피 × density</code> 또는 직접 준 <code>mass</code> 로 질량을 내고, 바디의 모든 geom 을 합쳐 바디의 질량·무게중심·관성 텐서를 만듭니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;geom type=&quot;box&quot; size=&quot;0.1 0.1 0.1&quot;/&gt;                 &lt;!-- 0.2³ m³ × 1000 = 8 kg --&gt;
+&lt;geom type=&quot;box&quot; size=&quot;0.1 0.1 0.1&quot; density=&quot;2700&quot;/&gt;  &lt;!-- 알루미늄 덩어리: 21.6 kg --&gt;
+&lt;geom type=&quot;box&quot; size=&quot;0.1 0.1 0.1&quot; mass=&quot;0.5&quot;/&gt;      &lt;!-- 속이 빈 상자처럼: 0.5 kg --&gt;</code></pre></div>
+<div class="callout callout-warn"><div class="callout-title">밀도 기본값 1000 의 함정</div><div class="callout-body"><p>기본 밀도는 물(1000 kg/m³)입니다. 실제 로봇 링크는 속이 비어 있는 경우가 많아 단순히 형상만 그리면 <strong>너무 무거워집니다.</strong> 14장의 첫 실습에서 20 cm 상자가 8 kg 이 되는 것을 직접 보게 됩니다. 실물 무게를 알면 <code>mass</code> 로 주세요.</p></div></div>
+<h3 id="시각-전용-geom-은-질량을-빼야">시각 전용 geom 은 질량을 빼야<a class="anchor" href="#시각-전용-geom-은-질량을-빼야">#</a></h3>
+<p>모양만 보여 주는 장식 geom 이 질량을 가지면 무게중심이 틀어집니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;geom class=&quot;cover&quot; .../&gt;   &lt;!-- default 에 contype=&quot;0&quot; conaffinity=&quot;0&quot; mass=&quot;0&quot; --&gt;</code></pre></div>
+<hr>
+<h2 id="inertial-직접-지정">inertial 직접 지정<a class="anchor" href="#inertial-직접-지정">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;body name=&quot;link1&quot;&gt;
+  &lt;inertial pos=&quot;0 0 0.15&quot; mass=&quot;1.2&quot; diaginertia=&quot;0.012 0.012 0.002&quot;/&gt;
+  ...
+&lt;/body&gt;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>속성</th><th>뜻</th></tr></thead><tbody><tr><td><code>pos</code></td><td>무게중심 위치 (바디 프레임 기준)</td></tr><tr><td><code>mass</code></td><td>질량 (kg)</td></tr><tr><td><code>diaginertia</code></td><td>주축 관성 <code>Ixx Iyy Izz</code> (kg·m²)</td></tr><tr><td><code>quat</code></td><td>주축 방향 (주축이 바디 축과 다를 때)</td></tr><tr><td><code>fullinertia</code></td><td>대칭 6성분 <code>Ixx Iyy Izz Ixy Ixz Iyz</code> (주축 대신)</td></tr></tbody></table></div>
+<h3 id="기본-형상의-관성-공식">기본 형상의 관성 공식<a class="anchor" href="#기본-형상의-관성-공식">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>형상 (질량 m)</th><th>관성</th></tr></thead><tbody><tr><td>상자 (변 a, b, c)</td><td>Ixx = m(b²+c²)/12, Iyy = m(a²+c²)/12, Izz = m(a²+b²)/12</td></tr><tr><td>원기둥 (반지름 r, 높이 h, z축)</td><td>Izz = mr²/2, Ixx = Iyy = m(3r²+h²)/12</td></tr><tr><td>구 (반지름 r)</td><td>I = 2mr²/5</td></tr><tr><td>막대 (길이 L, 끝을 축으로)</td><td>I = mL²/3</td></tr></tbody></table></div>
+<p>MuJoCo Studio 의 도구 모음 → <strong>관성 계산기</strong> 가 이 계산을 하고 <code>&lt;inertial&gt;</code> 줄을 바로 만들어 줍니다.</p>
+<div class="callout callout-danger"><div class="callout-title">관성의 삼각 부등식</div><div class="callout-body"><p>물리적으로 가능한 관성은 <code>Ixx + Iyy ≥ Izz</code> (세 축 모두에 대해)를 만족해야 합니다. 대충 넣은 값이나 URDF 의 오류 값이 이를 어기면 컴파일 오류가 납니다. 진짜 값을 다시 구하는 것이 정석이고, 급하면 <code>&lt;compiler balanceinertia=&quot;true&quot;/&gt;</code> 로 보정합니다.</p></div></div>
+<h3 id="너무-작은-질량과-관성">너무 작은 질량과 관성<a class="anchor" href="#너무-작은-질량과-관성">#</a></h3>
+<p>질량·관성이 극단적으로 작은 바디(예: 0.001 kg 손가락 끝)가 무거운 바디(50 kg 몸통)와 이어지면 <strong>질량비가 수만 배</strong>가 되어 시뮬레이션이 불안정해집니다(8장). 실제 부품이 그렇게 가볍더라도 수치 안정성을 위해 약간 키우거나, 관절에 <code>armature</code> 를 줍니다.</p>
+<hr>
+<h2 id="충돌-형상-설계">충돌 형상 설계<a class="anchor" href="#충돌-형상-설계">#</a></h2>
+<h3 id="기본-원칙-보이는-것과-부딪히는-것을-나눈다">기본 원칙: 보이는 것과 부딪히는 것을 나눈다<a class="anchor" href="#기본-원칙-보이는-것과-부딪히는-것을-나눈다">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th></th><th>시각 형상 (visual)</th><th>충돌 형상 (collision)</th></tr></thead><tbody><tr><td>목적</td><td>예쁘게</td><td>빠르고 안정적으로</td></tr><tr><td>형태</td><td>상세 메시, 텍스처</td><td>박스·캡슐·구, 단순 볼록 메시</td></tr><tr><td>설정</td><td><code>contype=&quot;0&quot; conaffinity=&quot;0&quot;</code> + <code>group=&quot;2&quot;</code></td><td>기본 충돌 + <code>group=&quot;3&quot;</code></td></tr></tbody></table></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;default&gt;
+  &lt;default class=&quot;visual&quot;&gt;&lt;geom contype=&quot;0&quot; conaffinity=&quot;0&quot; group=&quot;2&quot; mass=&quot;0&quot;/&gt;&lt;/default&gt;
+  &lt;default class=&quot;collision&quot;&gt;&lt;geom group=&quot;3&quot;/&gt;&lt;/default&gt;
+&lt;/default&gt;
+
+&lt;body name=&quot;forearm&quot;&gt;
+  &lt;geom class=&quot;visual&quot; type=&quot;mesh&quot; mesh=&quot;forearm_detailed&quot;/&gt;
+  &lt;geom class=&quot;collision&quot; type=&quot;capsule&quot; fromto=&quot;0 0 0 0.3 0 0&quot; size=&quot;0.04&quot;/&gt;
+&lt;/body&gt;</code></pre></div>
+<p>Studio 의 보기 옵션에서 <strong>geom 그룹</strong> 버튼으로 그룹 2·3 을 따로 켜고 끌 수 있어, 실제로 무엇이 부딪히는지 바로 확인됩니다(11장).</p>
+<h3 id="형상별-충돌-성능">형상별 충돌 성능<a class="anchor" href="#형상별-충돌-성능">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>형상</th><th>속도</th><th>안정성</th><th>주의</th></tr></thead><tbody><tr><td>구, 캡슐</td><td>매우 빠름</td><td>매우 좋음</td><td>링크·손가락·다리에 최적</td></tr><tr><td>박스, 원기둥, 타원체</td><td>빠름</td><td>좋음</td><td>박스 모서리 접촉은 접촉점이 많음</td></tr><tr><td>볼록 메시</td><td>보통</td><td>보통</td><td><strong>오목한 부분이 메워짐</strong></td></tr><tr><td>높이맵(hfield)</td><td>빠름</td><td>좋음</td><td>지형 전용</td></tr></tbody></table></div>
+<div class="callout callout-warn"><div class="callout-title">메시는 볼록 껍질로 부딪힌다</div><div class="callout-body"><p>MuJoCo 는 메시 충돌을 <strong>볼록 껍질(convex hull)</strong> 로 처리합니다. 컵 모양 메시를 넣으면 안쪽이 꽉 찬 덩어리처럼 부딪힙니다. 오목한 물체는 여러 개의 볼록 조각으로 나누거나(분해), 단순 형상 여러 개로 근사하세요.</p></div></div>
+<h3 id="바퀴와-발">바퀴와 발<a class="anchor" href="#바퀴와-발">#</a></h3>
+<ul><li><strong>바퀴</strong>는 원기둥(<code>cylinder</code>)이 자연스럽지만, 모서리 접촉이 튀는 경우 구나 캡슐을 쓰기도 합니다.</li></ul>
+<p>궤도 바퀴처럼 마찰이 중요하면 <code>condim=&quot;4&quot;</code> 이상.</p>
+<ul><li><strong>발</strong>은 구·타원체가 좋습니다. 평평한 박스 발은 모서리 네 점으로 번갈아 닿으며 떨리기 쉽습니다.</li></ul>
+<p>22장의 로봇 거북이는 타원체 발을 씁니다.</p>
+<hr>
+<h2 id="실물과-맞추기">실물과 맞추기<a class="anchor" href="#실물과-맞추기">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>실물 값</th><th>MJCF 에 넣는 곳</th></tr></thead><tbody><tr><td>링크 질량 (저울)</td><td><code>inertial mass</code> 또는 geom <code>mass</code></td></tr><tr><td>무게중심 (CAD)</td><td><code>inertial pos</code></td></tr><tr><td>관성 (CAD 질량 특성)</td><td><code>diaginertia</code> + <code>quat</code> 또는 <code>fullinertia</code></td></tr><tr><td>모터 로터 관성 × 감속비²</td><td>관절 <code>armature</code></td></tr><tr><td>감속기 마찰</td><td>관절 <code>frictionloss</code>, <code>damping</code></td></tr><tr><td>최대 토크</td><td>액추에이터 <code>forcerange</code></td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">armature 는 &quot;보이지 않는 관성&quot;</div><div class="callout-body"><p>감속비 N 인 모터의 로터 관성 J 는 관절에서 <code>J·N²</code> 으로 느껴집니다. 감속비 100 이면 1만 배! 작은 로봇팔에서 이 값이 링크 관성보다 큰 경우도 흔합니다. <code>armature</code> 로 넣으면 더 실물 같아지고 수치적으로도 안정됩니다.</p></div></div>
+<div class="callout callout-task"><div class="callout-title">실습 — 질량과 무게중심 확인</div><div class="callout-body"><ol><li>Studio 라이브러리의 <strong>4족 보행 로봇</strong> 을 뷰어로 엽니다.</li><li>보기 옵션 툴바의 <strong>무게중심(COM)</strong> 표시를 켭니다.</li><li>모델 트리에서 바디를 하나씩 눌러 오른쪽 속성의 질량·관성을 확인합니다.</li><li>도구 모음 → <strong>모델 분석기</strong> 를 열어 바디별 질량 표와 경고를 봅니다.</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>geom 질량 계산과 inertial 직접 지정의 우선순위를 안다.</li><li>기본 밀도 1000 때문에 모델이 무거워지는 이유를 안다.</li><li>시각·충돌 형상 분리 패턴(contype/conaffinity/group)을 쓸 수 있다.</li><li>메시 충돌이 볼록 껍질이라는 것과 그 결과를 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch06.html"><span>이전</span>MJCF 문법 완전 정리</a><a class="pager-next" href="ch08.html"><span>다음</span>안정적인 시뮬레이션의 조건</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#질량은-어디서-오는가">질량은 어디서 오는가</a><a class="toc-l3" href="#geom-질량-계산">geom 질량 계산</a><a class="toc-l3" href="#시각-전용-geom-은-질량을-빼야">시각 전용 geom 은 질량을 빼야</a><a class="toc-l2" href="#inertial-직접-지정">inertial 직접 지정</a><a class="toc-l3" href="#기본-형상의-관성-공식">기본 형상의 관성 공식</a><a class="toc-l3" href="#너무-작은-질량과-관성">너무 작은 질량과 관성</a><a class="toc-l2" href="#충돌-형상-설계">충돌 형상 설계</a><a class="toc-l3" href="#기본-원칙-보이는-것과-부딪히는-것을-나눈다">기본 원칙: 보이는 것과 부딪히는 것을 나눈다</a><a class="toc-l3" href="#형상별-충돌-성능">형상별 충돌 성능</a><a class="toc-l3" href="#바퀴와-발">바퀴와 발</a><a class="toc-l2" href="#실물과-맞추기">실물과 맞추기</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

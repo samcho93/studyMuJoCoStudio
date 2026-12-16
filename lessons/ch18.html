@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. 실습 5 — 이동 로봇과 환경 꾸미기 · MuJoCo Studio 강좌</title>
+<meta name="description" content="free 관절, 바퀴·캐스터, 텍스처·재질·카메라·하늘, 장애물과 경사로로 완성된 장면을 만듭니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" class="active" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch18">
+  <div class="lesson-head">
+    <div class="crumbs">PART 4 MJCF 파일 만들기 실습 &middot; 약 45분</div>
+    <h1><span class="lesson-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</h1>
+    <p class="lede">free 관절, 바퀴·캐스터, 텍스처·재질·카메라·하늘, 장애물과 경사로로 완성된 장면을 만듭니다.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="이번-실습에서-만드는-것">이번 실습에서 만드는 것<a class="anchor" href="#이번-실습에서-만드는-것">#</a></h2>
+<p>두 바퀴 + 캐스터로 움직이는 <strong>차동 구동(differential drive) 로버</strong>와, 그 로버가 달릴 <strong>꾸며진 환경</strong>(하늘, 체커 바닥, 그림자, 장애물, 경사로, 따라가는 카메라)을 만듭니다.</p>
+<div class="table-wrap"><table><thead><tr><th>결과 파일</th><th>내용</th></tr></thead><tbody><tr><td><code>examples/ex06_rover.xml</code></td><td>visual·asset·material, 바퀴 클래스(condim 4), velocity 구동기, IMU 센서, 추적 카메라</td></tr></tbody></table></div>
+<p class="cta-row"><a class="ghost-btn cta" href="../examples/ex06_rover.xml">ex06_rover.xml 완성본</a></p>
+<p>배우는 것: <code>&lt;visual&gt;</code> 조명·그림자 품질, skybox·checker 텍스처, <code>&lt;material&gt;</code> 의 반사·광택, 원기둥 바퀴 <code>zaxis</code>, <code>condim=&quot;4&quot;</code>, 마찰 없는 캐스터, <code>&lt;velocity&gt;</code> 구동기와 forcerange, <code>velocimeter</code>·<code>gyro</code> 센서, <code>mode=&quot;track&quot;</code> 카메라, 기운 박스로 경사로 만들기.</p>
+<hr>
+<h2 id="1단계-환경-하늘-바닥-조명">1단계 — 환경: 하늘, 바닥, 조명<a class="anchor" href="#1단계-환경-하늘-바닥-조명">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;mujoco model=&quot;diff_drive_rover&quot;&gt;
+  &lt;compiler angle=&quot;degree&quot; autolimits=&quot;true&quot;/&gt;
+  &lt;option timestep=&quot;0.002&quot; integrator=&quot;implicitfast&quot;/&gt;
+
+  &lt;visual&gt;
+    &lt;headlight ambient=&quot;0.3 0.3 0.3&quot; diffuse=&quot;0.5 0.5 0.5&quot;/&gt;
+    &lt;quality shadowsize=&quot;2048&quot;/&gt;
+  &lt;/visual&gt;
+
+  &lt;asset&gt;
+    &lt;texture name=&quot;sky&quot; type=&quot;skybox&quot; builtin=&quot;gradient&quot; rgb1=&quot;0.55 0.7 0.9&quot; rgb2=&quot;0.1 0.15 0.25&quot;
+             width=&quot;256&quot; height=&quot;256&quot;/&gt;
+    &lt;texture name=&quot;checker&quot; type=&quot;2d&quot; builtin=&quot;checker&quot; rgb1=&quot;0.82 0.82 0.82&quot; rgb2=&quot;0.68 0.68 0.7&quot;
+             width=&quot;512&quot; height=&quot;512&quot;/&gt;
+    &lt;material name=&quot;ground&quot; texture=&quot;checker&quot; texrepeat=&quot;8 8&quot; reflectance=&quot;0.1&quot;/&gt;
+    &lt;material name=&quot;body&quot; rgba=&quot;0.15 0.45 0.85 1&quot; specular=&quot;0.5&quot; shininess=&quot;0.6&quot;/&gt;
+    &lt;material name=&quot;tire&quot; rgba=&quot;0.08 0.08 0.08 1&quot;/&gt;
+    &lt;material name=&quot;obstacle&quot; rgba=&quot;0.9 0.55 0.15 1&quot;/&gt;
+  &lt;/asset&gt;
+
+  &lt;worldbody&gt;
+    &lt;light pos=&quot;0 0 4&quot; dir=&quot;0 0 -1&quot; directional=&quot;true&quot; castshadow=&quot;true&quot;/&gt;
+    &lt;geom name=&quot;ground&quot; type=&quot;plane&quot; size=&quot;5 5 0.1&quot; material=&quot;ground&quot;/&gt;
+  &lt;/worldbody&gt;
+&lt;/mujoco&gt;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>요소</th><th>효과</th></tr></thead><tbody><tr><td><code>type=&quot;skybox&quot;</code> 텍스처</td><td>배경 하늘. 하나만 정의하면 자동으로 쓰임</td></tr><tr><td><code>builtin=&quot;gradient&quot;</code> / <code>&quot;checker&quot;</code></td><td>파일 없이 만드는 텍스처</td></tr><tr><td><code>texrepeat=&quot;8 8&quot;</code></td><td>바닥에 체커 무늬 반복</td></tr><tr><td><code>reflectance</code></td><td>바닥 반사 (0~1)</td></tr><tr><td><code>specular</code>, <code>shininess</code></td><td>차체 광택</td></tr><tr><td><code>headlight</code></td><td>카메라에 붙은 기본 조명 세기</td></tr><tr><td><code>shadowsize</code></td><td>그림자 해상도</td></tr></tbody></table></div>
+<div class="callout callout-info"><div class="callout-title">화면 설정은 물리에 영향이 없습니다</div><div class="callout-body"><p><code>&lt;visual&gt;</code>, 텍스처, 재질, 조명은 <strong>렌더링에만</strong> 쓰입니다. 같은 모델의 물리 결과는 꾸미든 안 꾸미든 똑같습니다.</p></div></div>
+<h2 id="2단계-장애물과-경사로">2단계 — 장애물과 경사로<a class="anchor" href="#2단계-장애물과-경사로">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">    &lt;geom name=&quot;crate1&quot; type=&quot;box&quot; size=&quot;0.15 0.15 0.15&quot; pos=&quot;1.5 0.6 0.15&quot; material=&quot;obstacle&quot;/&gt;
+    &lt;geom name=&quot;crate2&quot; type=&quot;box&quot; size=&quot;0.15 0.15 0.15&quot; pos=&quot;1.5 -0.7 0.15&quot; material=&quot;obstacle&quot;/&gt;
+    &lt;!-- 12° 경사로: +x 쪽 끝이 바닥에 닿게 놓는다 (z = 0.5·sin12° − 0.02·cos12° ≈ 0.085) --&gt;
+    &lt;geom name=&quot;ramp&quot; type=&quot;box&quot; size=&quot;0.5 0.4 0.02&quot; pos=&quot;-1.5 0 0.085&quot; euler=&quot;0 12 0&quot; rgba=&quot;0.5 0.5 0.55 1&quot;/&gt;</code></pre></div>
+<p>경사로는 얇은 박스를 y 축으로 12° 기울인 것입니다. 놓는 높이를 계산하는 것이 요령입니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">박스 반길이 0.5, 반두께 0.02, y 축 +12° 회전
+→ +x 쪽 끝의 아랫면 높이 = z − 0.5·sin12° − 0.02·cos12°  (+x 끝이 내려감)
+→ 이것이 0 이 되려면 z = 0.104 − 0.0196 ≈ 0.085</code></pre></div>
+<div class="callout callout-warn"><div class="callout-title">실제로 겪은 함정 — 경사로 방향</div><div class="callout-body"><p>처음에는 <code>euler=&quot;0 -12 0&quot;</code> 으로 두었더니 로봇 쪽(+x) 끝이 <strong>들려</strong> 있어 로버가 턱에 막혀 못 올라갔습니다. y 축 양의 회전은 +x 쪽을 <strong>아래로</strong> 내립니다(오른손 법칙). 뷰어에서 투명 모드와 바디 프레임 축을 켜면 바로 보입니다.</p></div></div>
+<h2 id="3단계-바퀴-클래스와-구동기-클래스">3단계 — 바퀴 클래스와 구동기 클래스<a class="anchor" href="#3단계-바퀴-클래스와-구동기-클래스">#</a></h2>
+<p><code>&lt;asset&gt;</code> 다음에:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">  &lt;default&gt;
+    &lt;default class=&quot;wheel&quot;&gt;
+      &lt;joint type=&quot;hinge&quot; axis=&quot;0 1 0&quot; damping=&quot;0.01&quot;/&gt;
+      &lt;geom type=&quot;cylinder&quot; size=&quot;0.05 0.015&quot; zaxis=&quot;0 1 0&quot; material=&quot;tire&quot; mass=&quot;0.2&quot;
+            friction=&quot;1.2 0.01 0.001&quot; condim=&quot;4&quot;/&gt;
+    &lt;/default&gt;
+    &lt;default class=&quot;drive&quot;&gt;
+      &lt;velocity kv=&quot;1.5&quot; ctrlrange=&quot;-15 15&quot; forcerange=&quot;-2 2&quot;/&gt;
+    &lt;/default&gt;
+  &lt;/default&gt;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>설정</th><th>이유</th></tr></thead><tbody><tr><td>원기둥 <code>zaxis=&quot;0 1 0&quot;</code></td><td>원기둥 축을 바퀴 축(y)으로 눕힘</td></tr><tr><td><code>condim=&quot;4&quot;</code></td><td>비틀림 마찰 — 제자리 회전 시 바퀴가 바닥을 문지르는 저항</td></tr><tr><td><code>friction=&quot;1.2 …&quot;</code></td><td>고무 타이어</td></tr><tr><td>velocity <code>kv=1.5</code></td><td><code>토크 = 1.5 × (목표 각속도 − 실제 각속도)</code></td></tr><tr><td><code>forcerange=&quot;-2 2&quot;</code></td><td>모터 최대 토크 2 N·m — 장애물에 막히면 무한히 밀지 않음</td></tr></tbody></table></div>
+<h2 id="4단계-로버-바디">4단계 — 로버 바디<a class="anchor" href="#4단계-로버-바디">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">    &lt;body name=&quot;rover&quot; pos=&quot;0 0 0.06&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;camera name=&quot;chase&quot; pos=&quot;-0.9 0 0.45&quot; xyaxes=&quot;0 -1 0 0.45 0 0.9&quot; mode=&quot;track&quot;/&gt;
+      &lt;geom name=&quot;chassis&quot; type=&quot;box&quot; size=&quot;0.14 0.1 0.035&quot; pos=&quot;0 0 0.03&quot; material=&quot;body&quot; mass=&quot;1.5&quot;/&gt;
+      &lt;geom name=&quot;mast&quot; type=&quot;cylinder&quot; size=&quot;0.012 0.06&quot; pos=&quot;0.08 0 0.12&quot; rgba=&quot;0.2 0.2 0.2 1&quot; mass=&quot;0.05&quot;/&gt;
+      &lt;site name=&quot;imu&quot; pos=&quot;0 0 0.03&quot; size=&quot;0.01&quot;/&gt;
+      &lt;geom name=&quot;caster&quot; type=&quot;sphere&quot; size=&quot;0.02&quot; pos=&quot;0.11 0 -0.03&quot; rgba=&quot;0.6 0.6 0.6 1&quot;
+            friction=&quot;0.01 0.001 0.0001&quot; mass=&quot;0.05&quot;/&gt;
+
+      &lt;body name=&quot;wheel_l&quot; pos=&quot;-0.05 0.12 -0.01&quot;&gt;
+        &lt;joint name=&quot;wheel_l&quot; class=&quot;wheel&quot;/&gt;
+        &lt;geom class=&quot;wheel&quot;/&gt;
+      &lt;/body&gt;
+      &lt;body name=&quot;wheel_r&quot; pos=&quot;-0.05 -0.12 -0.01&quot;&gt;
+        &lt;joint name=&quot;wheel_r&quot; class=&quot;wheel&quot;/&gt;
+        &lt;geom class=&quot;wheel&quot;/&gt;
+      &lt;/body&gt;
+    &lt;/body&gt;</code></pre></div>
+<ul><li><strong>바닥에서 시작 높이 0.06</strong>: 바퀴 중심 z = 0.06 − 0.01 = 0.05 = 반지름. 바퀴가 바닥에 딱 닿게(8장 &quot;겹친 채 시작하지 않기&quot;).</li><li><strong>캐스터</strong>: 바퀴처럼 돌지 않는 구를 마찰 0.01 로 두어 미끄러지게 했습니다. 실제 볼 캐스터를 관절 없이 흉내 내는 흔한 방법입니다.</li></ul>
+<p>캐스터 바닥 z = 0.06 − 0.03 − 0.02 = 0.01 이라 처음엔 1 cm 떠 있다가 내려앉습니다.</p>
+<ul><li><strong>추적 카메라</strong>: <code>mode=&quot;track&quot;</code> 은 바디를 따라 <strong>위치만</strong> 움직이고 방향은 고정입니다(<code>trackcom</code> 은 무게중심을 따라감).</li></ul>
+<p><code>xyaxes</code> 로 카메라 x 축(화면 오른쪽)과 y 축(화면 위)을 정했습니다.</p>
+<h2 id="5단계-구동기와-센서">5단계 — 구동기와 센서<a class="anchor" href="#5단계-구동기와-센서">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">  &lt;actuator&gt;
+    &lt;!-- ctrl = 바퀴 목표 각속도 (rad/s). 바퀴 반지름 0.05 m → 10 rad/s ≈ 0.5 m/s --&gt;
+    &lt;velocity name=&quot;left&quot;  joint=&quot;wheel_l&quot; class=&quot;drive&quot;/&gt;
+    &lt;velocity name=&quot;right&quot; joint=&quot;wheel_r&quot; class=&quot;drive&quot;/&gt;
+  &lt;/actuator&gt;
+
+  &lt;sensor&gt;
+    &lt;framepos name=&quot;pos&quot; objtype=&quot;site&quot; objname=&quot;imu&quot;/&gt;   &lt;!-- [0..2] 월드 위치 --&gt;
+    &lt;velocimeter name=&quot;vel&quot; site=&quot;imu&quot;/&gt;                   &lt;!-- [3..5] 로봇 좌표계 속도 --&gt;
+    &lt;gyro name=&quot;gyro&quot; site=&quot;imu&quot;/&gt;                         &lt;!-- [6..8] 각속도, [8] = yaw rate --&gt;
+    &lt;jointvel name=&quot;wl&quot; joint=&quot;wheel_l&quot;/&gt;                  &lt;!-- [9] --&gt;
+    &lt;jointvel name=&quot;wr&quot; joint=&quot;wheel_r&quot;/&gt;                  &lt;!-- [10] --&gt;
+  &lt;/sensor&gt;</code></pre></div>
+<p><code>velocimeter</code> 는 <strong>site 좌표계</strong> 기준이라 <code>[3]</code> 이 곧 &quot;로봇 앞 방향 속도&quot;입니다. 3차원 센서 셋이 이어지므로 인덱스를 주석으로 꼭 적어 두세요.</p>
+<hr>
+<h2 id="6단계-달려-보기">6단계 — 달려 보기<a class="anchor" href="#6단계-달려-보기">#</a></h2>
+<h3 id="차동-구동-기구학">차동 구동 기구학<a class="anchor" href="#차동-구동-기구학">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">v (전진 속도)  = R · (ω_L + ω_R) / 2
+ω (회전 속도)  = R · (ω_R − ω_L) / W        R = 0.05 m (바퀴 반지름), W = 0.24 m (바퀴 간격)</code></pre></div>
+<h3 id="실측-파이썬-3초">실측 (파이썬, 3초)<a class="anchor" href="#실측-파이썬-3초">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>ctrl [왼, 오른]</th><th>이론</th><th>결과</th></tr></thead><tbody><tr><td>[10, 10]</td><td>0.5 m/s 직진</td><td><strong>1.054 m / 3 s = 0.438 m/s</strong></td></tr><tr><td>[−5, 5]</td><td>2.08 rad/s 제자리 회전</td><td><strong>gyro z = 1.315 rad/s</strong></td></tr><tr><td>[−10, −10] 후진</td><td>경사로를 오름</td><td><strong>최고 높이 z = 0.285 m</strong> (경사로 꼭대기 근처)</td></tr></tbody></table></div>
+<p>이론보다 느린 이유: 바퀴 토크가 <code>kv × 속도 오차</code> 라서 굴림 저항·캐스터 마찰을 이기려면 <strong>오차가 남아야</strong> 합니다 (P 제어의 정상상태 오차). 회전에서는 condim 4 의 비틀림 마찰과 캐스터가 옆으로 끌리는 저항이 더해집니다. 정확한 속도가 필요하면 센서로 재서 보정합니다 — 21장의 정속 주행(PI) 제어가 바로 이것입니다.</p>
+<h3 id="studio-스크립트로-달리기">Studio 스크립트로 달리기<a class="anchor" href="#studio-스크립트로-달리기">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">// ex06_rover — [지속(s), 왼쪽, 오른쪽 바퀴 목표 rad/s]
+const PLAN = [[1, 0, 0], [3, 10, 10], [1.5, -5, 5], [3, 10, 10], [2, 0, 0], [6, -10, -10]];
+const total = PLAN.reduce((a, p) =&gt; a + p[0], 0);
+let last = 0;
+function control(model, data, t) {
+  if (model.nu !== 2) return;
+  let tt = t % total, i = 0;
+  while (tt &gt; PLAN[i][0]) { tt -= PLAN[i][0]; i++; }
+  data.ctrl[0] = PLAN[i][1]; data.ctrl[1] = PLAN[i][2];
+  if (t - last &gt; 1) { last = t; console.log(&#x27;t=&#x27; + t.toFixed(1), &#x27;v=&#x27; + data.sensordata[3].toFixed(2), &#x27;yaw rate=&#x27; + data.sensordata[8].toFixed(2)); }
+}</code></pre></div>
+<p><code>console.log</code> 는 브라우저 개발자 도구(F12) 콘솔에 나옵니다. 그래프 탭에 <code>vel[0]</code> 과 <code>gyro[2]</code> 를 띄워도 됩니다.</p>
+<hr>
+<div class="callout callout-task"><div class="callout-title">도전 과제</div><div class="callout-body"><ol><li><strong>카메라 바꾸기</strong>: chase 카메라의 <code>mode</code> 를 <code>trackcom</code>, <code>fixed</code> 로 바꿔 보세요.</li><li><strong>바퀴 형상</strong>: 바퀴를 <code>sphere</code> 로 바꾸면 회전 속도가 이론에 가까워지나요? condim 을 3 으로 바꾸면?</li><li><strong>IMU 추가</strong>: <code>&lt;accelerometer name=&quot;acc&quot; site=&quot;imu&quot;/&gt;</code> 를 넣고, 장애물에 부딪힐 때 가속도가 어떻게 튀는지 그래프로 보세요. 인덱스가 어떻게 바뀌나요?</li><li><strong>지형</strong>: 라이브러리의 <strong>높이맵 지형</strong> 을 열어 <code>&lt;hfield&gt;</code> 사용법을 보고, 이 로버를 그 지형에 올려 보세요.</li><li><strong>거리 센서</strong>: mast 에 앞을 보는 site 를 달고 <code>&lt;rangefinder&gt;</code> 로 장애물까지 거리를 재서, 30 cm 안이면 멈추는 스크립트를 만들어 보세요. (site 의 z 축 방향을 재므로 <code>zaxis=&quot;1 0 0&quot;</code> 으로 앞을 보게 합니다.)</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>skybox·checker 텍스처와 재질로 환경을 꾸밀 수 있고, 그것이 물리에 영향이 없음을 안다.</li><li>바퀴 클래스(zaxis, condim 4)와 velocity 구동기(kv, forcerange)를 설계할 수 있다.</li><li>캐스터를 마찰 낮은 구로 흉내 내는 방법을 안다.</li><li>차동 구동 기구학과, 실측이 이론보다 느린 이유를 설명할 수 있다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch17.html"><span>이전</span>실습 4 — default 클래스로 로봇팔</a><a class="pager-next" href="ch19.html"><span>다음</span>컨트롤러 스크립트</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#이번-실습에서-만드는-것">이번 실습에서 만드는 것</a><a class="toc-l2" href="#1단계-환경-하늘-바닥-조명">1단계 — 환경: 하늘, 바닥, 조명</a><a class="toc-l2" href="#2단계-장애물과-경사로">2단계 — 장애물과 경사로</a><a class="toc-l2" href="#3단계-바퀴-클래스와-구동기-클래스">3단계 — 바퀴 클래스와 구동기 클래스</a><a class="toc-l2" href="#4단계-로버-바디">4단계 — 로버 바디</a><a class="toc-l2" href="#5단계-구동기와-센서">5단계 — 구동기와 센서</a><a class="toc-l2" href="#6단계-달려-보기">6단계 — 달려 보기</a><a class="toc-l3" href="#차동-구동-기구학">차동 구동 기구학</a><a class="toc-l3" href="#실측-파이썬-3초">실측 (파이썬, 3초)</a><a class="toc-l3" href="#studio-스크립트로-달리기">Studio 스크립트로 달리기</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

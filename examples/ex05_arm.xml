@@ -1,0 +1,107 @@
+<mujoco model="arm3_gripper">
+  <!-- 실습 4: default 클래스로 만든 3축 로봇팔 + 평행 그리퍼 -->
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+
+  <default>
+    <!-- 모든 hinge 관절의 공통 속성 -->
+    <default class="arm_joint">
+      <joint type="hinge" damping="2" armature="0.05" range="-150 150"/>
+    </default>
+    <!-- 링크 외형 -->
+    <default class="link">
+      <geom type="capsule" size="0.035" rgba="0.85 0.85 0.88 1" density="1200"/>
+    </default>
+    <!-- 관절 모터 덮개 (시각 전용: 충돌 없음, 질량 없음) -->
+    <default class="cover">
+      <geom type="cylinder" size="0.05 0.045" rgba="0.95 0.5 0.1 1"
+            contype="0" conaffinity="0" mass="0" group="1"/>
+    </default>
+    <!-- 손가락 -->
+    <default class="finger">
+      <joint type="slide" axis="0 1 0" range="0 0.04" damping="5"/>
+      <geom type="box" size="0.01 0.008 0.04" rgba="0.2 0.2 0.22 1" friction="1.5 0.02 0.001" mass="0.05"/>
+    </default>
+    <!-- 위치 서보: ctrl = 목표 각도(라디안) -->
+    <default class="servo">
+      <position kp="150" kv="10" ctrlrange="-2.6 2.6" forcerange="-60 60"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.25 0.27 0.3" rgb2="0.32 0.34 0.38" width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="6 6"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.5 -1 2" dir="-0.3 0.5 -1"/>
+    <geom name="floor" type="plane" size="2 2 0.1" material="grid"/>
+    <geom name="table" type="box" size="0.25 0.25 0.1" pos="0.45 0 0.1" rgba="0.55 0.4 0.25 1"/>
+
+    <!-- 받침대 : world 에 고정 -->
+    <geom name="pedestal" type="cylinder" size="0.08 0.1" pos="0 0 0.1" rgba="0.2 0.2 0.22 1"/>
+
+    <body name="turret" pos="0 0 0.2">
+      <joint name="yaw" class="arm_joint" axis="0 0 1"/>
+      <!-- 받침대 윗면(z=0.2) 바로 위에 띄워 둔다. 겹치면 마찰 때문에 회전이 막힌다 -->
+      <geom class="link" type="cylinder" size="0.06 0.03" pos="0 0 0.032"/>
+
+      <body name="upper" pos="0 0 0.08">
+        <joint name="shoulder" class="arm_joint" axis="0 1 0" range="-90 90"/>
+        <geom class="cover" zaxis="0 1 0"/>
+        <geom class="link" fromto="0 0 0  0 0 0.3"/>
+
+        <body name="fore" pos="0 0 0.3">
+          <joint name="elbow" class="arm_joint" axis="0 1 0"/>
+          <geom class="cover" zaxis="0 1 0"/>
+          <geom class="link" fromto="0 0 0  0.28 0 0"/>
+
+          <body name="hand" pos="0.28 0 0" euler="0 90 0">
+            <geom type="box" size="0.02 0.05 0.015" rgba="0.3 0.3 0.32 1" mass="0.1"/>
+            <site name="grip_center" pos="0 0 0.06" size="0.01" rgba="1 0 0 1"/>
+            <body name="finger_l" pos="0 0.012 0.05">
+              <joint name="finger_l" class="finger"/>
+              <geom class="finger"/>
+            </body>
+            <body name="finger_r" pos="0 -0.012 0.05">
+              <joint name="finger_r" class="finger" axis="0 -1 0"/>
+              <geom class="finger"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- 집어 올릴 블록 -->
+    <body name="block" pos="0.45 0 0.225">
+      <freejoint/>
+      <geom type="box" size="0.02 0.02 0.025" rgba="0.2 0.7 0.3 1" mass="0.05" friction="1.5 0.02 0.001"/>
+    </body>
+  </worldbody>
+
+  <!-- 두 손가락이 항상 같은 만큼 벌어지도록 묶기 -->
+  <equality>
+    <joint joint1="finger_r" joint2="finger_l" polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position name="yaw"      joint="yaw"      class="servo"/>
+    <position name="shoulder" joint="shoulder" class="servo"/>
+    <position name="elbow"    joint="elbow"    class="servo"/>
+    <!-- 손가락: 0 = 닫힘, 0.04 = 열림 -->
+    <position name="grip" joint="finger_l" kp="300" kv="10" ctrlrange="0 0.04" forcerange="-20 20"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="q_yaw" joint="yaw"/>
+    <jointpos name="q_shoulder" joint="shoulder"/>
+    <jointpos name="q_elbow" joint="elbow"/>
+    <framepos name="grip_pos" objtype="site" objname="grip_center"/>
+  </sensor>
+
+  <keyframe>
+    <!-- qpos: yaw shoulder elbow finger_l finger_r | block(x y z qw qx qy qz) -->
+    <key name="ready" qpos="0 0.4 0.6 0.04 0.04  0.45 0 0.225 1 0 0 0"
+         ctrl="0 0.4 0.6 0.04"/>
+  </keyframe>
+</mujoco>

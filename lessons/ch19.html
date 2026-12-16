@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19. 컨트롤러 스크립트 · MuJoCo Studio 강좌</title>
+<meta name="description" content="control(model, data, t) API, 개루프·PD·제어 주기·상태 기계·키보드 조종 패턴.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" class="active" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch19">
+  <div class="lesson-head">
+    <div class="crumbs">PART 5 제어와 모델 가져오기 &middot; 약 35분</div>
+    <h1><span class="lesson-no">19</span>컨트롤러 스크립트</h1>
+    <p class="lede">control(model, data, t) API, 개루프·PD·제어 주기·상태 기계·키보드 조종 패턴.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="스크립트의-자리">스크립트의 자리<a class="anchor" href="#스크립트의-자리">#</a></h2>
+<p>플레이그라운드 <strong>스크립트</strong> 탭의 JavaScript 함수는 2장의 시뮬레이션 루프에서 &quot;1) 입력을 정한다&quot;에 해당합니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">매 물리 스텝:   control(model, data, t)  →  mj_step(model, data)
+                  └ data.ctrl 을 채운다       └ dt 만큼 진행</code></pre></div>
+<p>기본 timestep 0.002 s 이면 <strong>초당 500 번</strong> 호출됩니다.</p>
+<hr>
+<h2 id="기본-형태와-쓸-수-있는-값">기본 형태와 쓸 수 있는 값<a class="anchor" href="#기본-형태와-쓸-수-있는-값">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">function control(model, data, t) {
+  // data.ctrl[i] 에 쓰면 i 번째 액추에이터 입력
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>이름</th><th>뜻</th></tr></thead><tbody><tr><td><code>t</code>, <code>data.time</code></td><td>시뮬레이션 시간(초)</td></tr><tr><td><code>data.ctrl[i]</code></td><td>액추에이터 입력 (쓰기). 길이 <code>model.nu</code></td></tr><tr><td><code>data.qpos[i]</code>, <code>data.qvel[i]</code></td><td>일반화 위치·속도</td></tr><tr><td><code>data.sensordata[i]</code></td><td>센서 값 (선언 순서대로)</td></tr><tr><td><code>model.nu</code>, <code>model.nsensor</code></td><td>액추에이터 수, 센서 수</td></tr><tr><td><code>model.opt.timestep</code></td><td>물리 스텝</td></tr><tr><td><code>model.actuator_ctrlrange</code>, <code>model.jnt_qposadr</code>, <code>model.actuator_trnid</code> …</td><td>MjModel 배열 (PD 템플릿이 사용)</td></tr></tbody></table></div>
+<p>사용 순서: 작성(또는 템플릿 선택) → <strong>적용</strong> (Ctrl+S) → 재생. 오류가 나면 스크립트가 멈추고 패널에 메시지가 뜹니다.</p>
+<div class="callout callout-warn"><div class="callout-title">세 가지 규칙</div><div class="callout-body"><ol><li><strong>스텝을 건너는 상태는 함수 밖 변수에.</strong> 함수 안 변수는 매번 새로 만들어집니다.</li><li><strong>리셋해도 함수 밖 변수는 남을 수 있습니다.</strong> <code>t</code> 가 이전보다 작아지면 리셋된 것으로 보고 초기화하세요.</li><li><strong>다른 모델에서 실행되지 않게</strong> <code>if (model.nu !== 2) return;</code> 처럼 첫 줄에서 모델을 확인하세요. 템플릿들이 모두 이렇게 합니다.</li></ol></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">let last = -1, integ = 0;
+function wasReset(t) {           // 시간이 거꾸로 가면 리셋된 것
+  const r = t &lt; last; last = t; return r;
+}
+function control(model, data, t) {
+  if (wasReset(t)) integ = 0;
+  // ...
+}</code></pre></div>
+<hr>
+<h2 id="패턴-1-카트폴-세우기-상태-되먹임">패턴 1 — 카트폴 세우기 (상태 되먹임)<a class="anchor" href="#패턴-1-카트폴-세우기-상태-되먹임">#</a></h2>
+<p>16장의 <code>ex04_cartpole.xml</code> 을 열고 다음을 적용합니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">// sensordata: [0] cart_x  [1] pole_th  [2] cart_v  [3] pole_w
+const K = { th: 60, w: 12, x: 2, v: 4 };
+function control(model, data, t) {
+  if (model.nu !== 1) return;
+  const [x, th, v, w] = data.sensordata;
+  data.ctrl[0] = K.th * th + K.w * w + K.x * x + K.v * v;
+}</code></pre></div>
+<p>리셋하면 키프레임 <code>tilted</code>(0.1 rad 기울어짐)에서 시작해 막대가 바로 섭니다. 재생 중에 <strong>Ctrl+드래그</strong> 로 막대를 툭 쳐 보세요. 다시 섭니다. 그래프에 <code>pole_th</code> 와 <code>ctrl</code> 을 띄워 반응을 봅니다.</p>
+<h2 id="패턴-2-제어-주기-분리-zero-order-hold">패턴 2 — 제어 주기 분리 (zero-order hold)<a class="anchor" href="#패턴-2-제어-주기-분리-zero-order-hold">#</a></h2>
+<p>실물 제어기는 보통 50~1000 Hz 로 돌고 그 사이에는 명령을 유지합니다. 같은 조건으로 시험하려면:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">const CONTROL_DT = 0.02;     // 50 Hz
+let lastT = -1, u = 0;
+function control(model, data, t) {
+  if (model.nu !== 1) return;
+  if (t &lt; lastT) lastT = -1;                       // 리셋 대비
+  if (t - lastT &gt;= CONTROL_DT - 1e-9) {
+    lastT = t;
+    const [x, th, v, w] = data.sensordata;
+    u = 60 * th + 12 * w + 2 * x + 4 * v;
+  }
+  data.ctrl[0] = u;                                // 다음 갱신까지 유지
+}</code></pre></div>
+<p><code>CONTROL_DT</code> 를 0.05, 0.1 로 늘려 보세요. 어느 주기부터 카트폴이 넘어지나요? <strong>제어 주기가 성능의 한계</strong>를 정한다는 것을 직접 확인할 수 있습니다.</p>
+<h2 id="패턴-3-순서표-개루프-궤적">패턴 3 — 순서표 (개루프 궤적)<a class="anchor" href="#패턴-3-순서표-개루프-궤적">#</a></h2>
+<p>17장의 집어 옮기기, 18장의 로버 주행이 이 패턴입니다. <code>t</code> 로 현재 구간을 찾고 구간 사이를 부드럽게 잇습니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">const PLAN = [[2, 0.0], [2, 1.0], [2, -1.0]];   // [지속, 목표]
+const total = PLAN.reduce((a, p) =&gt; a + p[0], 0);
+function control(model, data, t) {
+  let tt = t % total, i = 0;
+  while (tt &gt; PLAN[i][0]) { tt -= PLAN[i][0]; i++; }
+  data.ctrl[0] = PLAN[i][1];
+}</code></pre></div>
+<h2 id="패턴-4-상태-기계-조건으로-다음-단계">패턴 4 — 상태 기계 (조건으로 다음 단계)<a class="anchor" href="#패턴-4-상태-기계-조건으로-다음-단계">#</a></h2>
+<p>시간이 아니라 <strong>센서 조건</strong>으로 다음 단계로 넘어갑니다. 실제 로봇 미션 대부분이 이 형태입니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">// ex06_rover: 앞으로 가다가 1 m 가면 돌고, 90° 돌면 다시 직진
+let state = &#x27;go&#x27;, x0 = 0, yaw0 = 0, yaw = 0, last = -1;
+function control(model, data, t) {
+  if (model.nu !== 2) return;
+  const dt = t - last; if (dt &lt; 0) { state = &#x27;go&#x27;; yaw = 0; x0 = 0; } last = t;
+  yaw += data.sensordata[8] * Math.max(dt, 0);        // 자이로 적분 → 방향
+  const x = data.sensordata[0];
+  if (state === &#x27;go&#x27;) {
+    data.ctrl[0] = data.ctrl[1] = 10;
+    if (Math.abs(x - x0) &gt; 1) { state = &#x27;turn&#x27;; yaw0 = yaw; console.log(&#x27;turn at&#x27;, t.toFixed(2)); }
+  } else {
+    data.ctrl[0] = -5; data.ctrl[1] = 5;
+    if (yaw - yaw0 &gt; Math.PI / 2) { state = &#x27;go&#x27;; x0 = x; console.log(&#x27;go at&#x27;, t.toFixed(2)); }
+  }
+}</code></pre></div>
+<p>(간단히 하려고 x 좌표만 봤습니다. 방향이 바뀐 뒤에는 x 대신 이동 거리를 쓰는 것이 맞습니다 — 고쳐 보세요.)</p>
+<h2 id="패턴-5-키보드-조종">패턴 5 — 키보드 조종<a class="anchor" href="#패턴-5-키보드-조종">#</a></h2>
+<p>궤도 차량 템플릿 <strong>키보드 조종</strong> 이 쓰는 방식입니다. <code>window</code> 에 키 상태를 저장해 둡니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">const keys = window.__keys || (window.__keys = {});
+if (!window.__keysOn) {
+  window.__keysOn = true;
+  addEventListener(&#x27;keydown&#x27;, (e) =&gt; { keys[e.key.toLowerCase()] = true; });
+  addEventListener(&#x27;keyup&#x27;,   (e) =&gt; { keys[e.key.toLowerCase()] = false; });
+}
+function control(model, data, t) {
+  if (model.nu !== 2) return;
+  const fwd = (keys.w ? 10 : 0) - (keys.s ? 10 : 0);
+  const turn = (keys.a ? 5 : 0) - (keys.d ? 5 : 0);
+  data.ctrl[0] = fwd - turn; data.ctrl[1] = fwd + turn;
+}</code></pre></div>
+<p>Space·→·F 는 플레이그라운드 단축키라 피했습니다. <strong>3D 뷰를 한 번 클릭</strong>한 뒤 W/A/S/D 로 운전합니다.</p>
+<hr>
+<h2 id="디버깅">디버깅<a class="anchor" href="#디버깅">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>용도</th></tr></thead><tbody><tr><td><code>console.log</code> (F12 콘솔)</td><td>값 확인. <strong>1초에 한 번 정도로 제한</strong>하세요 — 매 스텝 찍으면 초당 500 줄</td></tr><tr><td>그래프 탭</td><td>신호 추이. ctrl 과 센서를 함께</td></tr><tr><td>기록 (CSV)</td><td>정밀 분석, 파이썬과 비교</td></tr><tr><td>속도 0.1x, ⏭ 스텝</td><td>짧은 순간 관찰</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">파이썬과 같은 결과가 나오는지</div><div class="callout-body"><p>MuJoCo 는 결정적이므로, 같은 모델·같은 시작 상태·같은 제어 법칙이면 Studio 의 결과와 파이썬 <code>mujoco</code> 의 결과가 같아야 합니다. 16장 카트폴을 Studio 에서 10초 녹화해 CSV 의 마지막 값과 <code>cartpole_balance.py</code> 의 출력을 비교해 보세요. (Studio 는 화면 주사율에 맞춰 스텝을 묶어 돌리지만 물리 스텝 자체는 같습니다.)</p></div></div>
+<div class="callout callout-task"><div class="callout-title">실습 과제</div><div class="callout-body"><ol><li>패턴 2 로 카트폴이 넘어지기 시작하는 제어 주기를 찾으세요.</li><li>패턴 4 의 로버가 정사각형을 그리도록 고치세요. (힌트: 각 변의 시작 위치를 저장하고 <code>Math.hypot</code> 로 거리)</li><li>17장의 로봇팔에 키보드 조종(패턴 5)을 붙여 보세요: Q/E 로 yaw, W/S 로 어깨, 스페이스 대신 G 로 그리퍼.</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li><code>control(model, data, t)</code> 의 세 가지 규칙(함수 밖 상태, 리셋 처리, 모델 확인)을 지킬 수 있다.</li><li>상태 되먹임, 제어 주기 분리, 순서표, 상태 기계, 키보드 다섯 패턴을 구분해 쓸 수 있다.</li><li>console.log 를 제한해서 쓰는 이유를 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch18.html"><span>이전</span>실습 5 — 이동 로봇과 환경 꾸미기</a><a class="pager-next" href="ch20.html"><span>다음</span>모델 가져오기와 도구 모음</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#스크립트의-자리">스크립트의 자리</a><a class="toc-l2" href="#기본-형태와-쓸-수-있는-값">기본 형태와 쓸 수 있는 값</a><a class="toc-l2" href="#패턴-1-카트폴-세우기-상태-되먹임">패턴 1 — 카트폴 세우기 (상태 되먹임)</a><a class="toc-l2" href="#패턴-2-제어-주기-분리-zero-order-hold">패턴 2 — 제어 주기 분리 (zero-order hold)</a><a class="toc-l2" href="#패턴-3-순서표-개루프-궤적">패턴 3 — 순서표 (개루프 궤적)</a><a class="toc-l2" href="#패턴-4-상태-기계-조건으로-다음-단계">패턴 4 — 상태 기계 (조건으로 다음 단계)</a><a class="toc-l2" href="#패턴-5-키보드-조종">패턴 5 — 키보드 조종</a><a class="toc-l2" href="#디버깅">디버깅</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

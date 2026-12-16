@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. 실습 3 — 구동기와 센서: 카트폴 · MuJoCo Studio 강좌</title>
+<meta name="description" content="slide·hinge 관절, motor 구동기, 센서를 붙여 카트폴을 만들고 스크립트로 세워 봅니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" class="active" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch16">
+  <div class="lesson-head">
+    <div class="crumbs">PART 4 MJCF 파일 만들기 실습 &middot; 약 40분</div>
+    <h1><span class="lesson-no">16</span>실습 3 — 구동기와 센서: 카트폴</h1>
+    <p class="lede">slide·hinge 관절, motor 구동기, 센서를 붙여 카트폴을 만들고 스크립트로 세워 봅니다.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="이번-실습에서-만드는-것">이번 실습에서 만드는 것<a class="anchor" href="#이번-실습에서-만드는-것">#</a></h2>
+<p>제어 공학의 &quot;Hello, World&quot; 인 <strong>카트폴(도립진자)</strong> 을 만듭니다. 레일 위를 움직이는 카트에 막대가 경첩으로 달려 있고, 카트를 밀어서 막대를 거꾸로 세워야 합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>결과 파일</th><th>내용</th></tr></thead><tbody><tr><td><code>examples/ex04_cartpole.xml</code></td><td>slide + hinge 관절, motor 구동기, 센서 4개, 키프레임</td></tr><tr><td><code>scripts/cartpole_balance.py</code></td><td>파이썬으로 세워 보기 (19장에서 Studio 스크립트로도)</td></tr></tbody></table></div>
+<p class="cta-row"><a class="ghost-btn cta" href="../examples/ex04_cartpole.xml">ex04_cartpole.xml 완성본</a></p>
+<p>배우는 것: <code>slide</code> 관절과 range, 시각 전용 geom(<code>contype/conaffinity=&quot;0&quot;</code>), <code>&lt;actuator&gt;&lt;motor&gt;</code> 와 gear·ctrlrange, 센서 순서와 <code>sensordata</code> 인덱스, <code>implicitfast</code>, 제어 루프.</p>
+<hr>
+<h2 id="1단계-레일과-카트">1단계 — 레일과 카트<a class="anchor" href="#1단계-레일과-카트">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;mujoco model=&quot;cartpole&quot;&gt;
+  &lt;compiler angle=&quot;degree&quot;/&gt;
+  &lt;option timestep=&quot;0.002&quot; integrator=&quot;implicitfast&quot;/&gt;
+
+  &lt;worldbody&gt;
+    &lt;light pos=&quot;0 -2 3&quot; dir=&quot;0 0.5 -1&quot;/&gt;
+    &lt;geom name=&quot;floor&quot; type=&quot;plane&quot; size=&quot;3 1 0.1&quot; pos=&quot;0 0 -0.1&quot; rgba=&quot;0.9 0.9 0.9 1&quot;/&gt;
+    &lt;geom name=&quot;rail&quot; type=&quot;capsule&quot; fromto=&quot;-1.5 0 0  1.5 0 0&quot; size=&quot;0.01&quot;
+          contype=&quot;0&quot; conaffinity=&quot;0&quot; rgba=&quot;0.4 0.4 0.4 1&quot;/&gt;
+
+    &lt;body name=&quot;cart&quot; pos=&quot;0 0 0&quot;&gt;
+      &lt;joint name=&quot;slider&quot; type=&quot;slide&quot; axis=&quot;1 0 0&quot; range=&quot;-1.4 1.4&quot; damping=&quot;0.5&quot;/&gt;
+      &lt;geom name=&quot;cart_geom&quot; type=&quot;box&quot; size=&quot;0.12 0.08 0.05&quot; mass=&quot;1&quot; rgba=&quot;0.2 0.4 0.8 1&quot;
+            contype=&quot;0&quot; conaffinity=&quot;0&quot;/&gt;
+    &lt;/body&gt;
+  &lt;/worldbody&gt;
+&lt;/mujoco&gt;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>포인트</th><th>설명</th></tr></thead><tbody><tr><td><code>type=&quot;slide&quot; axis=&quot;1 0 0&quot;</code></td><td>x 축 직선 운동. qpos 는 미터</td></tr><tr><td><code>range=&quot;-1.4 1.4&quot;</code></td><td>레일 끝. <code>autolimits</code> 덕분에 range 만 써도 제한이 켜짐</td></tr><tr><td><code>damping=&quot;0.5&quot;</code></td><td>레일 마찰 흉내</td></tr><tr><td>레일·카트 <code>contype=&quot;0&quot; conaffinity=&quot;0&quot;</code></td><td><strong>충돌을 끔.</strong> 카트는 레일에 &quot;얹힌&quot; 게 아니라 slide 관절로 붙어 있으므로 접촉 계산이 필요 없음</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">관절이 접촉을 대신한다</div><div class="callout-body"><p>실물 카트는 바퀴로 레일 위를 구르지만, 시뮬레이션에서는 <strong>slide 관절 하나</strong>가 &quot;레일 위에서만 움직인다&quot;를 정확히 표현합니다. 바퀴·레일 접촉을 모델링하면 느리고 덜 안정적입니다. 무엇을 관절로, 무엇을 접촉으로 표현할지 고르는 것이 모델링 실력입니다.</p></div></div>
+<h2 id="2단계-막대">2단계 — 막대<a class="anchor" href="#2단계-막대">#</a></h2>
+<p><code>cart_geom</code> 다음에 넣습니다 (카트 바디 <strong>안</strong>).</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">      &lt;body name=&quot;pole&quot; pos=&quot;0 0 0&quot;&gt;
+        &lt;joint name=&quot;hinge&quot; type=&quot;hinge&quot; axis=&quot;0 1 0&quot; damping=&quot;0.01&quot;/&gt;
+        &lt;geom name=&quot;pole_geom&quot; type=&quot;capsule&quot; fromto=&quot;0 0 0  0 0 0.6&quot; size=&quot;0.02&quot; mass=&quot;0.2&quot;
+              rgba=&quot;0.9 0.5 0.1 1&quot; contype=&quot;0&quot; conaffinity=&quot;0&quot;/&gt;
+      &lt;/body&gt;</code></pre></div>
+<p>막대는 위로 0.6 m. <code>qpos = 0</code> 이 <strong>똑바로 선 상태</strong>입니다. 그대로 재생하면? 완벽하게 균형 잡힌 상태라 쓰러지지 않습니다(수치 오차가 쌓이기 전까지). 그래서 다음 단계에서 살짝 기운 시작 상태를 만듭니다.</p>
+<p>축 방향 점검: y 축 오른손 법칙으로, <strong>θ &gt; 0 이면 막대 끝이 +x 쪽</strong>으로 기웁니다. 뷰어 슬라이더로 확인하세요.</p>
+<h2 id="3단계-구동기">3단계 — 구동기<a class="anchor" href="#3단계-구동기">#</a></h2>
+<p><code>&lt;/worldbody&gt;</code> 다음에:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">  &lt;actuator&gt;
+    &lt;motor name=&quot;push&quot; joint=&quot;slider&quot; gear=&quot;1&quot; ctrlrange=&quot;-20 20&quot;/&gt;
+  &lt;/actuator&gt;</code></pre></div>
+<ul><li><code>motor</code> : <code>force = gear × ctrl</code> → ctrl 이 곧 <strong>힘(N)</strong>.</li><li><code>ctrlrange=&quot;-20 20&quot;</code> : 실물 모터의 최대 추력.</li></ul>
+<p>플레이그라운드 <strong>제어</strong> 탭에 <code>push</code> 슬라이더가 생깁니다.</p>
+<h2 id="4단계-센서">4단계 — 센서<a class="anchor" href="#4단계-센서">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">  &lt;sensor&gt;
+    &lt;jointpos name=&quot;cart_x&quot;   joint=&quot;slider&quot;/&gt;  &lt;!-- sensordata[0] --&gt;
+    &lt;jointpos name=&quot;pole_th&quot;  joint=&quot;hinge&quot;/&gt;   &lt;!-- sensordata[1] --&gt;
+    &lt;jointvel name=&quot;cart_v&quot;   joint=&quot;slider&quot;/&gt;  &lt;!-- sensordata[2] --&gt;
+    &lt;jointvel name=&quot;pole_w&quot;   joint=&quot;hinge&quot;/&gt;   &lt;!-- sensordata[3] --&gt;
+  &lt;/sensor&gt;</code></pre></div>
+<p>각 센서가 1차원이라 선언 순서대로 0, 1, 2, 3 번 칸이 됩니다. <strong>주석으로 인덱스를 적어 두는 습관</strong>이 제어 코드를 쓸 때 큰 도움이 됩니다.</p>
+<h2 id="5단계-기운-채로-시작">5단계 — 기운 채로 시작<a class="anchor" href="#5단계-기운-채로-시작">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">  &lt;keyframe&gt;
+    &lt;key name=&quot;tilted&quot; qpos=&quot;0 0.1&quot;/&gt;   &lt;!-- 카트 0 m, 막대 0.1 rad(5.7°) --&gt;
+  &lt;/keyframe&gt;</code></pre></div>
+<p>이제 플레이그라운드에서 리셋하면 0.1 rad 기운 채 시작해, <strong>0.6 초 만에</strong> 넘어갑니다(|θ| &gt; 1 rad).</p>
+<h3 id="구조-확인">구조 확인<a class="anchor" href="#구조-확인">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-bash">python scripts/inspect_model.py examples/ex04_cartpole.xml</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">  nq=2  nv=2  nu=1  nbody=3  ngeom=4  nsensordata=4  timestep=0.002
+  총 질량 = 1.2 kg
+  slider  slide  qpos[0]   hinge  hinge  qpos[1]
+  push    ctrl[0]  -20 .. 20
+  cart_x [0]  pole_th [1]  cart_v [2]  pole_w [3]</code></pre></div>
+<hr>
+<h2 id="6단계-세워-보기-상태-되먹임">6단계 — 세워 보기: 상태 되먹임<a class="anchor" href="#6단계-세워-보기-상태-되먹임">#</a></h2>
+<p>넘어지려는 쪽으로 카트를 밀면 됩니다. 막대가 +x 로 기울면(θ &gt; 0) 카트를 +x 로 밀어 막대 밑을 받칩니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">F = K_θ·θ + K_ω·ω + K_x·x + K_v·v</code></pre></div>
+<p>네 이득을 하나씩 켜 보며 10초 동안 시뮬레이션한 결과(파이썬, <code>tilted</code> 에서 시작):</p>
+<div class="table-wrap"><table><thead><tr><th>이득 (K_θ, K_ω, K_x, K_v)</th><th>결과</th></tr></thead><tbody><tr><td>(0, 0, 0, 0)</td><td>0.6 s 에 넘어짐</td></tr><tr><td>(60, 0, 0, 0)</td><td>막대는 서 있지만 카트가 계속 흘러감 (10초에 0.5 m, 0.06 m/s 로 진행 중)</td></tr><tr><td>(60, 12, 0, 0)</td><td>카트가 점점 빨라지다 <strong>레일 끝(1.4 m)에 부딪혀</strong> 4.9 s 에 넘어짐</td></tr><tr><td><strong>(60, 12, 2, 4)</strong></td><td><strong>10초 뒤 θ = −0.0005 rad, x = −0.004 m — 제자리에 섬</strong></td></tr><tr><td>(20, 4, 1, 2)</td><td>역시 섬 (더 부드럽게, 카트 이동 최대 0.32 m)</td></tr><tr><td>(60, 12, −2, −4)</td><td>위치 이득 부호를 반대로: 2.5 s 에 넘어짐</td></tr></tbody></table></div>
+<div class="callout callout-info"><div class="callout-title">직관과 다른 부호</div><div class="callout-body"><p>카트를 원점으로 돌려보내려면 K_x 가 <strong>양수</strong> 입니다. &quot;카트가 +x 에 있으면 +x 로 더 민다&quot;? 직관과 반대지만 맞습니다. 카트를 −x 로 보내려면 먼저 막대를 −x 로 기울여야 하고, 그러려면 카트를 잠깐 +x 로 밀어야 합니다. 이런 &quot;반대로 먼저 움직이기&quot;가 도립진자를 어렵고 재미있게 만드는 점입니다. 부호를 바꾼 마지막 줄이 넘어지는 것이 그 증거입니다.</p></div></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-bash">cd scripts
+python cartpole_balance.py</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">t= 2.00s  x=+0.245 m  θ=-0.0105 rad  F=-0.14 N
+t= 4.00s  x=+0.088 m  θ=+0.0020 rad  F=-0.02 N
+t=10.00s  x=-0.004 m  θ=-0.0005 rad  F=-0.00 N
+최대 기울기 0.100 rad, 마지막 θ = -0.0005 rad</code></pre></div>
+<p>같은 제어기를 Studio 스크립트로 옮기는 것은 19장에서 합니다.</p>
+<hr>
+<div class="callout callout-task"><div class="callout-title">도전 과제</div><div class="callout-body"><ol><li><strong>구동기 바꾸기</strong>: <code>motor</code> 를 <code>&lt;velocity joint=&quot;slider&quot; kv=&quot;20&quot; ctrlrange=&quot;-3 3&quot;/&gt;</code> 로 바꾸면 ctrl 의 의미가 <strong>목표 속도(m/s)</strong> 가 됩니다. 제어 탭 슬라이더로 세우기가 더 쉬워지나요?</li><li><strong>센서 잡음</strong>: <code>pole_th</code> 에 <code>noise=&quot;0.01&quot;</code> 을 주고 파이썬 스크립트를 다시 돌려 보세요. 어느 이득이 잡음에 민감한가요?</li><li><strong>무거운 막대</strong>: 막대 <code>mass</code> 를 1 로 바꾸면 같은 이득으로 서나요? <code>ctrlrange</code> 가 부족해지는지도 보세요.</li><li><strong>스윙업</strong>: 막대를 아래로 늘어뜨린 키프레임(<code>qpos=&quot;0 3.1416&quot;</code>)에서 시작해 에너지를 넣어 세우는 제어기에 도전해 보세요 (힌트: 막대 에너지가 목표보다 작으면 ω 방향으로 카트를 흔든다).</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>slide 관절이 바퀴-레일 접촉을 대신할 수 있다는 것을 안다.</li><li>motor 구동기에서 ctrl 이 힘이라는 것과 ctrlrange 의 역할을 안다.</li><li>sensordata 인덱스를 센서 선언 순서로 계산할 수 있다.</li><li>카트폴 상태 되먹임의 네 이득이 각각 무엇을 잡는지 설명할 수 있다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch15.html"><span>이전</span>실습 2 — 관절: 단진자와 이중 진자</a><a class="pager-next" href="ch17.html"><span>다음</span>실습 4 — default 클래스로 로봇팔</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#이번-실습에서-만드는-것">이번 실습에서 만드는 것</a><a class="toc-l2" href="#1단계-레일과-카트">1단계 — 레일과 카트</a><a class="toc-l2" href="#2단계-막대">2단계 — 막대</a><a class="toc-l2" href="#3단계-구동기">3단계 — 구동기</a><a class="toc-l2" href="#4단계-센서">4단계 — 센서</a><a class="toc-l2" href="#5단계-기운-채로-시작">5단계 — 기운 채로 시작</a><a class="toc-l3" href="#구조-확인">구조 확인</a><a class="toc-l2" href="#6단계-세워-보기-상태-되먹임">6단계 — 세워 보기: 상태 되먹임</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

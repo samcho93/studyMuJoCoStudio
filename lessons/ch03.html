@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03. MjModel·MjData와 일반화 좌표 · MuJoCo Studio 강좌</title>
+<meta name="description" content="변하지 않는 모델과 변하는 상태의 분리, qpos·qvel 의 크기와 배치, 바디 트리와 좌표 프레임, 쿼터니언.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" class="active" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch03">
+  <div class="lesson-head">
+    <div class="crumbs">PART 1 MuJoCo 이해하기 &middot; 약 30분</div>
+    <h1><span class="lesson-no">03</span>MjModel·MjData와 일반화 좌표</h1>
+    <p class="lede">변하지 않는 모델과 변하는 상태의 분리, qpos·qvel 의 크기와 배치, 바디 트리와 좌표 프레임, 쿼터니언.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="두-개의-큰-구조체">두 개의 큰 구조체<a class="anchor" href="#두-개의-큰-구조체">#</a></h2>
+<p>MuJoCo 의 모든 것은 두 구조체로 나뉩니다.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th><code>mjModel</code> (파이썬 <code>MjModel</code>)</th><th><code>mjData</code> (파이썬 <code>MjData</code>)</th></tr></thead><tbody><tr><td>무엇</td><td>변하지 않는 <strong>설계도</strong></td><td>매 순간 변하는 <strong>상태와 계산 결과</strong></td></tr><tr><td>예</td><td>바디 질량, 관절 축, geom 크기, timestep, 액추에이터 이득</td><td>관절 각도·속도, 시간, 접촉 목록, 센서 값, 모터 명령</td></tr><tr><td>만드는 법</td><td>MJCF 를 <strong>컴파일</strong></td><td>모델로부터 생성</td></tr><tr><td>Studio 에서</td><td>컨트롤러의 <code>model</code> 인자</td><td>컨트롤러의 <code>data</code> 인자</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-python">m = mujoco.MjModel.from_xml_path(&quot;arm.xml&quot;)   # XML → 컴파일 → 모델
+d = mujoco.MjData(m)                          # 모델에 맞는 빈 상태</code></pre></div>
+<div class="callout callout-tip"><div class="callout-title">컴파일이라는 말</div><div class="callout-body"><p>MJCF 는 사람이 읽기 좋은 형식이고, <code>mjModel</code> 은 엔진이 계산하기 좋은 배열 묶음입니다. 그 사이의 변환 — 기본값 채우기, 단위 변환(도 → 라디안), geom 으로부터 질량·관성 계산, 메시 볼록 껍질 만들기 — 을 <strong>컴파일</strong>이라고 부릅니다. MJCF 에 오류가 있으면 이 단계에서 걸립니다.</p></div></div>
+<hr>
+<h2 id="상태-변수-qpos-qvel-act-ctrl">상태 변수: qpos, qvel, act, ctrl<a class="anchor" href="#상태-변수-qpos-qvel-act-ctrl">#</a></h2>
+<p>시뮬레이션을 되감거나 저장하려면 무엇을 저장해야 할까요? 다음이 전부입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>이름</th><th>길이</th><th>뜻</th></tr></thead><tbody><tr><td><code>time</code></td><td>1</td><td>시뮬레이션 시간</td></tr><tr><td><code>qpos</code></td><td><code>nq</code></td><td>일반화 <strong>위치</strong></td></tr><tr><td><code>qvel</code></td><td><code>nv</code></td><td>일반화 <strong>속도</strong></td></tr><tr><td><code>act</code></td><td><code>na</code></td><td>액추에이터 내부 상태(필터·근육이 있을 때만)</td></tr><tr><td><code>ctrl</code></td><td><code>nu</code></td><td>제어 입력 (상태라기보다 입력)</td></tr></tbody></table></div>
+<p>나머지(<code>xpos</code>, <code>contact</code>, <code>sensordata</code> …)는 모두 이것들로부터 <strong>다시 계산할 수 있는 값</strong>입니다.</p>
+<hr>
+<h2 id="관절-종류와-qpos-qvel-크기">관절 종류와 qpos·qvel 크기<a class="anchor" href="#관절-종류와-qpos-qvel-크기">#</a></h2>
+<p><code>nq</code> 와 <code>nv</code> 가 다를 수 있다는 점이 처음에 헷갈립니다.</p>
+<div class="table-wrap"><table><thead><tr><th>관절</th><th>자유도</th><th>qpos 칸</th><th>qvel 칸</th><th>qpos 내용</th></tr></thead><tbody><tr><td><code>hinge</code> (회전)</td><td>1</td><td>1</td><td>1</td><td>각도 (rad)</td></tr><tr><td><code>slide</code> (직선)</td><td>1</td><td>1</td><td>1</td><td>변위 (m)</td></tr><tr><td><code>ball</code> (구면)</td><td>3</td><td><strong>4</strong></td><td>3</td><td>쿼터니언 <code>w x y z</code></td></tr><tr><td><code>free</code> (자유)</td><td>6</td><td><strong>7</strong></td><td>6</td><td>위치 <code>x y z</code> + 쿼터니언 <code>w x y z</code></td></tr></tbody></table></div>
+<p>회전은 쿼터니언(4개)으로 저장하지만 각속도는 3개라서 칸 수가 어긋납니다.</p>
+<h3 id="인덱스는-선언-순서대로-쌓인다">인덱스는 선언 순서대로 쌓인다<a class="anchor" href="#인덱스는-선언-순서대로-쌓인다">#</a></h3>
+<p><code>examples/ex05_arm.xml</code>(17장의 로봇팔)을 <code>scripts/inspect_model.py</code> 로 보면:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">모델: ../examples/ex05_arm.xml
+  nq=12  nv=11  nu=4  nbody=8  ngeom=12  nsensordata=6  timestep=0.002
+
+관절            종류    qpos 칸        qvel 칸
+  yaw            hinge   [0..0]       [0..0]
+  shoulder       hinge   [1..1]       [1..1]
+  elbow          hinge   [2..2]       [2..2]
+  finger_l       slide   [3..3]       [3..3]
+  finger_r       slide   [4..4]       [4..4]
+  (joint 5)      free    [5..11]       [5..10]</code></pre></div>
+<p>팔 관절 5개 뒤에 집을 블록의 <code>free</code> 관절이 7칸을 차지합니다. 만약 블록을 <strong>팔보다 먼저</strong> 선언했다면 팔의 <code>yaw</code> 는 <code>qpos[7]</code> 이 됩니다. 이 때문에:</p>
+<div class="callout callout-warn"><div class="callout-title">인덱스를 외우지 마세요</div><div class="callout-body"><p>스크립트에서 <code>qpos[3]</code> 처럼 숫자를 박아 두면, 모델에 물체 하나를 앞쪽에 추가하는 순간 조용히 다른 관절을 읽게 됩니다. 파이썬에서는 이름으로 찾고(<code>m.joint(&quot;elbow&quot;).qposadr</code>), Studio 스크립트에서는 <strong>센서를 붙여 <code>sensordata</code> 로 읽는</strong> 습관이 안전합니다(5장, 19장).</p></div></div>
+<hr>
+<h2 id="바디-트리와-좌표-프레임">바디 트리와 좌표 프레임<a class="anchor" href="#바디-트리와-좌표-프레임">#</a></h2>
+<p>MJCF 의 <code>&lt;body&gt;</code> 는 <strong>나무 구조</strong>입니다. 최상위는 언제나 움직이지 않는 <code>world</code> 바디입니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">world
+├─ floor (geom)
+├─ turret ── joint yaw
+│   └─ upper ── joint shoulder
+│       └─ fore ── joint elbow
+│           └─ hand
+│               ├─ finger_l ── joint finger_l
+│               └─ finger_r ── joint finger_r
+└─ block ── freejoint</code></pre></div>
+<ul><li>자식 바디의 <code>pos</code>, <code>quat</code> 는 <strong>부모 바디 프레임 기준</strong>입니다.</li><li>관절은 &quot;자기 바디가 부모에 대해 어떻게 움직일 수 있는가&quot;를 정합니다. 관절이 없는 바디는 부모에</li></ul>
+<p><strong>용접</strong>된 것과 같습니다.</p>
+<ul><li>관절의 <code>pos</code> 는 회전 중심(바디 프레임 기준), <code>axis</code> 는 회전축 방향입니다.</li></ul>
+<p>컴파일·계산이 끝나면 <code>mjData</code> 에 <strong>월드 좌표</strong> 결과가 들어 있습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>필드</th><th>뜻</th></tr></thead><tbody><tr><td><code>xpos</code>, <code>xquat</code>, <code>xmat</code></td><td>각 바디 프레임의 월드 위치·방향</td></tr><tr><td><code>xipos</code>, <code>ximat</code></td><td>각 바디 <strong>질량 중심</strong>의 월드 위치·관성 주축</td></tr><tr><td><code>geom_xpos</code>, <code>geom_xmat</code></td><td>각 geom 의 월드 위치·방향</td></tr><tr><td><code>site_xpos</code>, <code>site_xmat</code></td><td>각 site 의 월드 위치·방향</td></tr></tbody></table></div>
+<hr>
+<h2 id="좌표계와-회전-표현">좌표계와 회전 표현<a class="anchor" href="#좌표계와-회전-표현">#</a></h2>
+<ul><li>MuJoCo 는 <strong>Z 가 위</strong>입니다. 중력은 기본 <code>0 0 -9.81</code>. 많은 CAD·glTF 는 Y 가 위라서 가져올 때</li></ul>
+<p>돌려야 합니다(20장).</p>
+<ul><li>단위는 강제되지 않지만 관례적으로 <strong>SI 단위</strong>(m, kg, s, N)를 씁니다.</li></ul>
+<p>MJCF 에서 방향을 적는 방법은 여러 가지이고, 컴파일하면 모두 쿼터니언이 됩니다.</p>
+<div class="table-wrap"><table><thead><tr><th>속성</th><th>예</th><th>뜻</th></tr></thead><tbody><tr><td><code>quat</code></td><td><code>quat=&quot;0.707 0 0 0.707&quot;</code></td><td>쿼터니언 <strong>w x y z</strong> (w 가 맨 앞!)</td></tr><tr><td><code>euler</code></td><td><code>euler=&quot;0 90 0&quot;</code></td><td>오일러 각 (기본 순서 <code>xyz</code>, 단위는 <code>compiler angle</code>)</td></tr><tr><td><code>axisangle</code></td><td><code>axisangle=&quot;0 0 1 90&quot;</code></td><td>축 + 각도</td></tr><tr><td><code>zaxis</code></td><td><code>zaxis=&quot;0 1 0&quot;</code></td><td>로컬 z 축을 이 방향으로 (원기둥 눕힐 때 편리)</td></tr><tr><td><code>xyaxes</code></td><td><code>xyaxes=&quot;0 -1 0 0 0 1&quot;</code></td><td>로컬 x, y 축 지정 (카메라에 자주)</td></tr></tbody></table></div>
+<div class="callout callout-danger"><div class="callout-title">쿼터니언 순서</div><div class="callout-body"><p>ROS, SciPy, three.js, Unity 는 쿼터니언을 <strong>x y z w</strong> 로 쓰는 경우가 많습니다. MuJoCo 는 <strong>w x y z</strong> 입니다. 섞으면 모델이 엉뚱한 방향으로 돌아갑니다. MuJoCo Studio 의 도구 모음 → <strong>회전 변환기</strong> 는 MuJoCo 순서로 출력합니다.</p></div></div>
+<div class="callout callout-warn"><div class="callout-title">각도 단위</div><div class="callout-body"><p>MJCF 는 기본이 <strong>도(degree)</strong> 입니다(<code>&lt;compiler angle=&quot;degree&quot;/&gt;</code>). 하지만 <code>qpos</code>, 관절 범위의 컴파일 결과, 센서 값, 키프레임의 <code>qpos</code> 는 모두 <strong>라디안</strong>입니다. URDF 에서 변환한 MJCF 는 보통 <code>angle=&quot;radian&quot;</code> 이 붙어 있으니 직접 고칠 때 단위를 확인하세요.</p></div></div>
+<div class="callout callout-task"><div class="callout-title">실습 — Studio 에서 nq, nv 확인하기</div><div class="callout-body"><ol><li>MuJoCo Studio 라이브러리에서 <strong>6축 로봇팔 + 그리퍼</strong> 를 <strong>뷰어</strong>로 엽니다.</li><li>왼쪽 <strong>모델 정보</strong> 의 <code>자유도 nq / nv</code> 를 확인합니다. 이 모델은 <code>29 / 26</code> 입니다.</li><li>팔과 손가락의 관절은 hinge·slide 뿐인데 왜 nq 와 nv 가 3 차이 날까요? 모델 트리에서 free 관절을 가진 바디를 찾아 보세요. (힌트: 테이블 위 블록 세 개)</li></ol></div></div>
+<figure class="shot"><img src="../assets/img/viewer.jpg" alt="뷰어의 모델 정보"><figcaption>뷰어 — 왼쪽 위 모델 정보에 nq / nv / nu 가, 아래에 바디 트리가 보입니다</figcaption></figure>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>mjModel 과 mjData 에 각각 무엇이 들어 있는지 예를 들 수 있다.</li><li>free 관절이 qpos 7칸·qvel 6칸을 차지하는 이유를 안다.</li><li>MuJoCo 쿼터니언 순서(w x y z)와 MJCF 각도 기본 단위(도)를 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch02.html"><span>이전</span>시뮬레이션 루프와 시간 적분</a><a class="pager-next" href="ch04.html"><span>다음</span>접촉과 제약: 소프트 제약 모델</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#두-개의-큰-구조체">두 개의 큰 구조체</a><a class="toc-l2" href="#상태-변수-qpos-qvel-act-ctrl">상태 변수: qpos, qvel, act, ctrl</a><a class="toc-l2" href="#관절-종류와-qpos-qvel-크기">관절 종류와 qpos·qvel 크기</a><a class="toc-l3" href="#인덱스는-선언-순서대로-쌓인다">인덱스는 선언 순서대로 쌓인다</a><a class="toc-l2" href="#바디-트리와-좌표-프레임">바디 트리와 좌표 프레임</a><a class="toc-l2" href="#좌표계와-회전-표현">좌표계와 회전 표현</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

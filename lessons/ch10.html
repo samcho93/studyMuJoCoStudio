@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. MuJoCo Studio 시작하기 · MuJoCo Studio 강좌</title>
+<meta name="description" content="Studio 의 화면 구성, 워크스페이스·자동 저장·내보내기, 파일 경로 규칙, 단축키.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" class="active" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch10">
+  <div class="lesson-head">
+    <div class="crumbs">PART 3 MuJoCo Studio 기본 &middot; 약 20분</div>
+    <h1><span class="lesson-no">10</span>MuJoCo Studio 시작하기</h1>
+    <p class="lede">Studio 의 화면 구성, 워크스페이스·자동 저장·내보내기, 파일 경로 규칙, 단축키.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="mujoco-studio-란">MuJoCo Studio 란<a class="anchor" href="#mujoco-studio-란">#</a></h2>
+<p><strong>MuJoCo Studio</strong> 는 브라우저에서 동작하는 올인원 MuJoCo 도구입니다.</p>
+<p class="cta-row"><a class="ghost-btn cta" href="https://samcho93.github.io/mujoco-studio/">MuJoCo Studio 열기</a></p>
+<ul><li>공식 MuJoCo WebAssembly(<code>@mujoco/mujoco</code> 4.1.0)를 쓰므로 <strong>데스크톱과 같은 엔진</strong>이 브라우저에서 돕니다.</li><li>설치, 파이썬, 계정이 필요 없습니다. 크롬·엣지·파이어폭스 최신판이면 됩니다.</li><li>작업은 브라우저 저장소(IndexedDB)에 자동 저장됩니다.</li></ul>
+<hr>
+<h2 id="화면-구성">화면 구성<a class="anchor" href="#화면-구성">#</a></h2>
+<figure class="shot"><img src="../assets/img/home.jpg" alt="MuJoCo Studio 홈"><figcaption>홈 — 왼쪽 사이드바, 상단 바, 도구 카드, 현재 워크스페이스</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>영역</th><th>내용</th></tr></thead><tbody><tr><td><strong>왼쪽 사이드바</strong></td><td>홈 · 뷰어 · 플레이그라운드 · MJCF 에디터 · URDF → MJCF · CAD 임포트 · 에셋 라이브러리 · 도구 모음 · 도움말</td></tr><tr><td><strong>상단 바</strong></td><td>현재 프로젝트 이름, <strong>열기</strong>(파일·zip), <strong>폴더</strong>(폴더째 열기), <strong>저장</strong>(내 컬렉션), <strong>내보내기</strong>(zip), <strong>도움말</strong></td></tr><tr><td><strong>홈</strong></td><td>가이드 투어, 5분 빠른 시작, 현재 워크스페이스(뷰어·시뮬레이션·편집 바로가기), 샘플</td></tr></tbody></table></div>
+<p>각 패널 제목 옆의 <strong>?</strong> 버튼은 그 패널의 도움말을 엽니다. <strong>F1</strong> 키는 현재 페이지 도움말입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>페이지</th><th>이 강좌에서</th></tr></thead><tbody><tr><td>뷰어</td><td>11장</td></tr><tr><td>플레이그라운드</td><td>12장, 19장</td></tr><tr><td>MJCF 에디터</td><td>13장, PART 4 전체</td></tr><tr><td>URDF → MJCF, CAD 임포트</td><td>20장</td></tr><tr><td>에셋 라이브러리</td><td>곳곳 (예제 모델), 20장 (온라인)</td></tr><tr><td>도구 모음</td><td>7장, 20장</td></tr></tbody></table></div>
+<hr>
+<h2 id="핵심-개념-워크스페이스">핵심 개념: 워크스페이스<a class="anchor" href="#핵심-개념-워크스페이스">#</a></h2>
+<p>모든 페이지는 하나의 <strong>워크스페이스(현재 프로젝트)</strong> 를 공유합니다. 워크스페이스는 메인 XML 하나와 그 모델이 참조하는 메시·텍스처·include 파일을 묶은 <strong>가상 파일 묶음</strong>입니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">뷰어에서 연 모델 ─▶ 플레이그라운드에서 그대로 실행 ─▶ 에디터에서 수정 ─▶ 다시 실행 ─▶ zip 내보내기
+                       (모두 같은 워크스페이스)</code></pre></div>
+<ul><li>페이지를 옮겨도 모델이 유지됩니다.</li><li>새로 고침하거나 브라우저를 다시 열어도 마지막 프로젝트가 복원됩니다.</li><li>XML 이 여러 개면 <strong>메인 파일</strong>로 지정된 하나가 컴파일됩니다(에디터 파일 목록에서 지정).</li></ul>
+<hr>
+<h2 id="모델-불러오기">모델 불러오기<a class="anchor" href="#모델-불러오기">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>언제</th></tr></thead><tbody><tr><td>상단 <strong>열기</strong></td><td><code>.xml</code>, <code>.urdf</code>, <code>.zip</code> 파일</td></tr><tr><td>상단 <strong>폴더</strong></td><td>메시가 있는 모델 폴더 전체</td></tr><tr><td>창에 <strong>드래그 앤 드롭</strong></td><td>파일·zip·폴더 모두</td></tr><tr><td><strong>에셋 라이브러리</strong> 카드</td><td>내장 예제 34종, 내 컬렉션, Menagerie</td></tr><tr><td>URDF·CAD 변환 결과</td><td>&quot;에디터/플레이그라운드에서 열기&quot;</td></tr></tbody></table></div>
+<div class="callout callout-warn"><div class="callout-title">메시가 있는 모델은 폴더째로</div><div class="callout-body"><p>XML 하나만 끌어 놓으면 <code>&lt;mesh file=&quot;...&quot;&gt;</code> 가 가리키는 파일을 찾지 못해 컴파일 오류가 납니다. <strong>폴더</strong> 버튼이나 zip 으로 여세요.</p></div></div>
+<h3 id="파일-경로-규칙">파일 경로 규칙<a class="anchor" href="#파일-경로-규칙">#</a></h3>
+<p>MuJoCo 의 규칙이 그대로 적용됩니다.</p>
+<ol><li><code>file=&quot;...&quot;</code> 는 <strong>메인 XML 이 있는 폴더 기준</strong> 상대경로입니다.</li><li><code>&lt;compiler meshdir=&quot;meshes&quot; texturedir=&quot;textures&quot;/&gt;</code> 가 있으면 그 폴더 안에서 찾습니다.</li><li><strong>대소문자를 구분</strong>합니다. <code>Base.STL</code> ≠ <code>base.stl</code>.</li><li>절대경로(<code>C:\...</code>)는 쓸 수 없습니다.</li></ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">my_robot/
+├─ robot.xml        ← 메인 파일
+├─ meshes/  base.stl, link1.obj
+└─ textures/ wood.png</code></pre></div>
+<hr>
+<h2 id="저장과-내보내기">저장과 내보내기<a class="anchor" href="#저장과-내보내기">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>동작</th><th>어디서</th><th>결과</th></tr></thead><tbody><tr><td>자동 저장</td><td>항상</td><td>현재 워크스페이스를 이 브라우저에</td></tr><tr><td><strong>저장</strong></td><td>상단 바</td><td>내 컬렉션(라이브러리)에 사본 보관</td></tr><tr><td><strong>내보내기</strong></td><td>상단 바</td><td>워크스페이스 전체를 폴더 구조 그대로 <strong>zip</strong></td></tr><tr><td>파일 / zip</td><td>에디터 툴바</td><td>편집 중인 XML 하나 / 전체 zip</td></tr></tbody></table></div>
+<div class="callout callout-danger"><div class="callout-title">자동 저장은 이 브라우저에만 있습니다</div><div class="callout-body"><p>브라우저 데이터를 지우거나, 시크릿 창을 닫거나, 다른 PC 에서 열면 볼 수 없습니다. 중요한 작업은 <strong>zip 으로 내보내</strong> 두세요. 내보낸 zip 은 파이썬 <code>mujoco</code> 나 데스크톱 MuJoCo 에서도 그대로 열립니다.</p></div></div>
+<hr>
+<h2 id="3d-뷰-조작-모든-페이지-공통">3D 뷰 조작 (모든 페이지 공통)<a class="anchor" href="#3d-뷰-조작-모든-페이지-공통">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>조작</th><th>동작</th></tr></thead><tbody><tr><td>왼쪽 드래그</td><td>회전</td></tr><tr><td>오른쪽 드래그</td><td>이동 (pan)</td></tr><tr><td>휠</td><td>확대·축소</td></tr><tr><td>클릭</td><td>바디 선택</td></tr><tr><td>더블클릭</td><td>그 점으로 회전 중심 이동</td></tr><tr><td><strong>F</strong></td><td>모델 전체가 보이게 맞춤</td></tr><tr><td><strong>Ctrl + 왼쪽 드래그</strong></td><td>(플레이그라운드) 바디를 끌어 힘 가하기</td></tr></tbody></table></div>
+<h2 id="단축키">단축키<a class="anchor" href="#단축키">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody><tr><td>Space</td><td>재생 / 일시정지 (플레이그라운드)</td></tr><tr><td>→</td><td>한 스텝 (일시정지 중)</td></tr><tr><td>Backspace</td><td>리셋</td></tr><tr><td>Ctrl + S</td><td>적용 (에디터, 스크립트)</td></tr><tr><td>F1 또는 ?</td><td>현재 페이지 도움말</td></tr></tbody></table></div>
+<div class="callout callout-info"><div class="callout-title">단축키가 안 먹을 때</div><div class="callout-body"><p>에디터나 숫자 입력란에 커서가 있으면 Space·Backspace 가 글자 입력으로 처리됩니다. <strong>3D 뷰를 한 번 클릭</strong>한 뒤 단축키를 누르세요.</p></div></div>
+<hr>
+<h2 id="도움말-센터">도움말 센터<a class="anchor" href="#도움말-센터">#</a></h2>
+<p>사이드바의 <strong>도움말</strong> 에는 도구별 사용법, MuJoCo 핵심 개념, MJCF 요소 사전, 문제 해결 FAQ 가 있고 한국어·영어 키워드로 검색됩니다. 이 강좌와 함께 사전처럼 쓰세요.</p>
+<div class="callout callout-task"><div class="callout-title">실습 — 5분 투어</div><div class="callout-body"><ol><li>MuJoCo Studio 홈에서 <strong>가이드 투어</strong> 를 끝까지 따라갑니다.</li><li><strong>에셋 라이브러리</strong> → 기본 에셋 → <strong>카트폴 (도립진자)</strong> 의 <strong>뷰어</strong> 버튼을 누릅니다.</li><li>사이드바에서 <strong>플레이그라운드</strong> 로 이동해 같은 모델이 열려 있는 것을 확인하고 Space 로 재생합니다.</li><li><strong>MJCF 에디터</strong> 로 이동해 막대 geom 의 <code>rgba</code> 를 <code>&quot;1 0 0 1&quot;</code> 로 바꾸고 Ctrl+S.</li><li>상단 <strong>내보내기</strong> 로 zip 을 받아 압축을 풀어 봅니다. 무엇이 들어 있나요?</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>워크스페이스가 모든 페이지에 공유된다는 것을 안다.</li><li>메시가 있는 모델을 여는 올바른 방법(폴더·zip)을 안다.</li><li>자동 저장의 한계와 zip 내보내기의 필요성을 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch09.html"><span>이전</span>모델 개발 워크플로</a><a class="pager-next" href="ch11.html"><span>다음</span>뷰어로 모델 검사하기</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#mujoco-studio-란">MuJoCo Studio 란</a><a class="toc-l2" href="#화면-구성">화면 구성</a><a class="toc-l2" href="#핵심-개념-워크스페이스">핵심 개념: 워크스페이스</a><a class="toc-l2" href="#모델-불러오기">모델 불러오기</a><a class="toc-l3" href="#파일-경로-규칙">파일 경로 규칙</a><a class="toc-l2" href="#저장과-내보내기">저장과 내보내기</a><a class="toc-l2" href="#3d-뷰-조작-모든-페이지-공통">3D 뷰 조작 (모든 페이지 공통)</a><a class="toc-l2" href="#단축키">단축키</a><a class="toc-l2" href="#도움말-센터">도움말 센터</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

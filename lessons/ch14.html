@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. 실습 1 — 첫 MJCF: 떨어지는 물체 · MuJoCo Studio 강좌</title>
+<meta name="description" content="빈 파일에서 시작해 바닥·조명·상자·구를 만들고, 마찰과 반발을 바꿔 보며 MJCF 의 뼈대를 익힙니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" class="active" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch14">
+  <div class="lesson-head">
+    <div class="crumbs">PART 4 MJCF 파일 만들기 실습 &middot; 약 35분</div>
+    <h1><span class="lesson-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</h1>
+    <p class="lede">빈 파일에서 시작해 바닥·조명·상자·구를 만들고, 마찰과 반발을 바꿔 보며 MJCF 의 뼈대를 익힙니다.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="이번-실습에서-만드는-것">이번 실습에서 만드는 것<a class="anchor" href="#이번-실습에서-만드는-것">#</a></h2>
+<p>바닥 위로 상자·공·캡슐을 떨어뜨리는 장면을 <strong>빈 파일에서부터</strong> 씁니다. 그다음 마찰과 반발이 다른 물체들을 나란히 놓고 4장의 개념을 눈으로 확인합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>결과 파일</th><th>내용</th></tr></thead><tbody><tr><td><code>examples/ex01_falling.xml</code></td><td>바닥, 조명, 자유 낙하 물체 3개</td></tr><tr><td><code>examples/ex01b_friction_bounce.xml</code></td><td>경사판 위 마찰 비교 + 반발 비교</td></tr></tbody></table></div>
+<p class="cta-row"><a class="ghost-btn cta" href="../examples/ex01_falling.xml">ex01_falling.xml 완성본</a></p>
+<p>배우는 것: <code>&lt;mujoco&gt;</code> 골격, <code>&lt;worldbody&gt;</code>, <code>&lt;geom&gt;</code> 의 type·size·rgba, <code>&lt;light&gt;</code>, <code>&lt;body&gt;</code> 와 <code>&lt;freejoint&gt;</code>, <code>pos</code>·<code>euler</code>, 질량 자동 계산, <code>friction</code>, <code>solref</code>.</p>
+<hr>
+<h2 id="1단계-빈-모델">1단계 — 빈 모델<a class="anchor" href="#1단계-빈-모델">#</a></h2>
+<p>13장의 준비대로 에디터를 비우고 다음을 붙여 넣습니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;mujoco model=&quot;falling_objects&quot;&gt;
+  &lt;worldbody&gt;
+  &lt;/worldbody&gt;
+&lt;/mujoco&gt;</code></pre></div>
+<p>적용하면 콘솔에 오류가 없고, 미리보기에는 아무것도 없습니다. <strong>유효한 MJCF 의 최소 형태</strong>입니다.</p>
+<h2 id="2단계-바닥과-조명">2단계 — 바닥과 조명<a class="anchor" href="#2단계-바닥과-조명">#</a></h2>
+<p><code>&lt;worldbody&gt;</code> 안에 넣습니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">    &lt;light name=&quot;sun&quot; pos=&quot;0 0 3&quot; dir=&quot;0 0 -1&quot; directional=&quot;true&quot;/&gt;
+    &lt;geom name=&quot;floor&quot; type=&quot;plane&quot; size=&quot;2 2 0.1&quot; rgba=&quot;0.8 0.8 0.8 1&quot;/&gt;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>속성</th><th>뜻</th></tr></thead><tbody><tr><td><code>type=&quot;plane&quot;</code></td><td>무한 평면. 충돌은 무한, 그리기는 <code>size</code> 의 앞 두 값(반폭) 만큼</td></tr><tr><td><code>size=&quot;2 2 0.1&quot;</code></td><td>4 m × 4 m 로 그림, 세 번째 값은 격자 간격</td></tr><tr><td><code>rgba</code></td><td>빨강 초록 파랑 투명도 (0~1). 도구 모음 <strong>색상 변환</strong>으로 HEX 를 바꿀 수 있음</td></tr><tr><td><code>directional=&quot;true&quot;</code></td><td>태양광처럼 평행한 빛</td></tr></tbody></table></div>
+<p>바닥은 <code>&lt;body&gt;</code> 없이 worldbody 에 바로 넣었습니다. <strong>world 에 붙은 geom 은 움직이지 않습니다.</strong></p>
+<h2 id="3단계-떨어지는-상자">3단계 — 떨어지는 상자<a class="anchor" href="#3단계-떨어지는-상자">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">    &lt;body name=&quot;box&quot; pos=&quot;0 0 1&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;geom type=&quot;box&quot; size=&quot;0.1 0.1 0.1&quot; rgba=&quot;0.9 0.3 0.2 1&quot;/&gt;
+    &lt;/body&gt;</code></pre></div>
+<ul><li><code>pos=&quot;0 0 1&quot;</code> : 바닥 위 1 m 에 바디 프레임을 둡니다.</li><li><code>&lt;freejoint/&gt;</code> : 6자유도 — 이것이 없으면 상자는 공중에 <strong>용접</strong>된 채로 있습니다.</li><li><code>size=&quot;0.1 0.1 0.1&quot;</code> : 반쪽 크기 → <strong>20 cm 정육면체</strong>.</li></ul>
+<p>▶ 플레이그라운드에서 재생해 보세요. 상자가 떨어져 바닥에 멈춥니다.</p>
+<div class="callout callout-info"><div class="callout-title">확인 — 얼마나 무겁고, 언제 닿나</div><div class="callout-body"><p>질량을 쓰지 않았으므로 MuJoCo 가 <code>부피 × 1000 kg/m³</code> 로 계산합니다. 0.2³ × 1000 = <strong>8 kg</strong>. 뷰어에서 box 바디를 누르면 질량 8 이 보입니다. 상자 바닥면은 0.9 m 높이에서 떨어지므로 <code>√(2·0.9/9.81)</code> ≈ <strong>0.43 s</strong> 에 닿습니다. 파이썬으로 확인한 첫 접촉 시각도 0.430 s 였습니다.</p></div></div>
+<h2 id="4단계-공과-캡슐">4단계 — 공과 캡슐<a class="anchor" href="#4단계-공과-캡슐">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">    &lt;body name=&quot;ball&quot; pos=&quot;0.3 0 1.5&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;geom type=&quot;sphere&quot; size=&quot;0.08&quot; rgba=&quot;0.2 0.5 0.9 1&quot;/&gt;
+    &lt;/body&gt;
+
+    &lt;body name=&quot;pill&quot; pos=&quot;-0.3 0 1.2&quot; euler=&quot;0 30 0&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;geom type=&quot;capsule&quot; size=&quot;0.05 0.12&quot; rgba=&quot;0.3 0.8 0.4 1&quot;/&gt;
+    &lt;/body&gt;</code></pre></div>
+<ul><li>캡슐 <code>size=&quot;반지름 반길이&quot;</code>. 원통 부분 길이가 0.24 m, 끝의 반구까지 0.34 m.</li><li><code>euler=&quot;0 30 0&quot;</code> : y 축으로 30° 기울여 시작합니다(MJCF 기본 단위는 도).</li></ul>
+<p>재생하면 캡슐이 비스듬히 떨어져 구르다가 상자 모서리에 기대어 멈춥니다(3초 뒤 캡슐 중심 높이 0.102 m — 누워 있다면 0.05 m).</p>
+<h2 id="5단계-물리-옵션-명시">5단계 — 물리 옵션 명시<a class="anchor" href="#5단계-물리-옵션-명시">#</a></h2>
+<p><code>&lt;worldbody&gt;</code> 위에 넣습니다. 기본값과 같지만 <strong>명시해 두면 읽는 사람이 헷갈리지 않습니다.</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">  &lt;option timestep=&quot;0.002&quot; gravity=&quot;0 0 -9.81&quot;/&gt;</code></pre></div>
+<p>이제 <code>ex01_falling.xml</code> 과 같아졌습니다. 컴파일 크기: <strong>nq = 21, nv = 18</strong> (free 관절 3개 × 7/6).</p>
+<hr>
+<h2 id="확장-마찰과-반발-비교-장면">확장 — 마찰과 반발 비교 장면<a class="anchor" href="#확장-마찰과-반발-비교-장면">#</a></h2>
+<p class="cta-row"><a class="ghost-btn cta" href="../examples/ex01b_friction_bounce.xml">ex01b_friction_bounce.xml 완성본</a></p>
+<h3 id="경사판">경사판<a class="anchor" href="#경사판">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">    &lt;!-- 판의 마찰은 아주 낮게: 접촉 마찰은 두 geom 중 큰 값을 쓰므로 상자 쪽 값이 결정하게 한다 --&gt;
+    &lt;geom name=&quot;ramp&quot; type=&quot;box&quot; size=&quot;0.6 0.5 0.02&quot; pos=&quot;0 -0.8 0.3&quot; euler=&quot;20 0 0&quot;
+          friction=&quot;0.01 0.005 0.0001&quot; rgba=&quot;0.6 0.5 0.4 1&quot;/&gt;</code></pre></div>
+<p>world 에 붙은 박스를 x 축으로 20° 기울였습니다. <strong>판의 마찰을 0.01 로 낮춘 것이 핵심</strong>입니다(4장 함정).</p>
+<h3 id="마찰만-다른-상자-세-개">마찰만 다른 상자 세 개<a class="anchor" href="#마찰만-다른-상자-세-개">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">    &lt;body name=&quot;ice&quot; pos=&quot;-0.3 -0.8 0.42&quot; euler=&quot;20 0 0&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;geom type=&quot;box&quot; size=&quot;0.05 0.05 0.05&quot; friction=&quot;0.1 0.005 0.0001&quot; rgba=&quot;0.6 0.9 1 1&quot;/&gt;
+    &lt;/body&gt;
+    &lt;!-- wood: friction 0.3,  rubber: friction 0.9 (같은 형식) --&gt;</code></pre></div>
+<p>상자도 판과 같이 20° 기울여 판면에 나란히, 살짝 위에서 시작합니다.</p>
+<p>경사면에서 미끄러지는 조건은 <code>μ &lt; tan(경사각)</code> 입니다. tan 20° ≈ 0.36 이므로:</p>
+<div class="table-wrap"><table><thead><tr><th>상자</th><th>μ</th><th>예측</th><th>1.5초 동안 이동 (실측)</th></tr></thead><tbody><tr><td>ice</td><td>0.1</td><td>빠르게 미끄러짐</td><td><strong>0.943 m</strong></td></tr><tr><td>wood</td><td>0.3</td><td>천천히 미끄러짐</td><td><strong>0.715 m</strong></td></tr><tr><td>rubber</td><td>0.9</td><td>멈춤</td><td><strong>0.048 m</strong> (판에 내려앉는 거리)</td></tr></tbody></table></div>
+<div class="callout callout-warn"><div class="callout-title">판 마찰을 기본값(1)으로 두면?</div><div class="callout-body"><p>세 상자가 모두 0.049 m 만 움직이고 멈춥니다. 접촉 마찰이 큰 값인 판의 1 로 정해지기 때문입니다. 실제로 이 실습을 만들며 처음 겪은 결과입니다. 직접 판의 friction 을 지워 확인해 보세요.</p></div></div>
+<h3 id="반발만-다른-공-세-개">반발만 다른 공 세 개<a class="anchor" href="#반발만-다른-공-세-개">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">    &lt;body name=&quot;ball_soft&quot; pos=&quot;-0.4 0.6 1&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;geom type=&quot;sphere&quot; size=&quot;0.06&quot; solref=&quot;0.02 1&quot; rgba=&quot;0.9 0.3 0.3 1&quot;/&gt;
+    &lt;/body&gt;
+    &lt;!-- ball_mid: solref=&quot;0.02 0.3&quot;,  ball_bouncy: solref=&quot;-10000 -3&quot; --&gt;</code></pre></div>
+<p>첫 충돌 뒤 다시 올라간 최고 높이(실측):</p>
+<div class="table-wrap"><table><thead><tr><th>공</th><th>solref</th><th>튀어 오른 최고 높이</th></tr></thead><tbody><tr><td>ball_soft</td><td><code>0.02 1</code> (기본)</td><td>0.070 m (공 중심, 바닥 접촉 높이 0.06)</td></tr><tr><td>ball_mid</td><td><code>0.02 0.3</code></td><td>0.093 m</td></tr><tr><td>ball_bouncy</td><td><code>-10000 -3</code></td><td><strong>0.918 m</strong></td></tr></tbody></table></div>
+<p>기본 형식(시간상수·감쇠비)으로는 감쇠비를 낮춰도 거의 안 튑니다. 많이 튀게 하려면 <strong>음수(강성·감쇠 직접) 형식</strong>을 씁니다.</p>
+<p><code>timestep=&quot;0.001&quot;</code> 로 둔 이유: bouncy 공은 강성이 커서 2 ms 로는 충돌 순간이 거칠어집니다(8장).</p>
+<hr>
+<div class="callout callout-task"><div class="callout-title">도전 과제</div><div class="callout-body"><ol><li><strong>도미노</strong>: 얇은 박스(<code>size=&quot;0.01 0.05 0.1&quot;</code>) 10개를 x 축으로 0.12 m 간격으로 세우고, 첫 번째를 Ctrl+드래그로 밀어 보세요. 간격을 0.15, 0.2 로 바꾸면? (라이브러리의 <strong>도미노</strong> 와 비교)</li><li><strong>질량 지정</strong>: 상자에 <code>mass=&quot;0.5&quot;</code> 를 주고 bouncy 공과 부딪히게 배치해 보세요.</li><li><strong>euler vs quat</strong>: 캡슐의 <code>euler=&quot;0 30 0&quot;</code> 을 같은 회전의 <code>quat</code> 로 바꿔 보세요. 도구 모음 <strong>회전 변환기</strong>를 쓰면 됩니다. (답: <code>0.966 0 0.259 0</code>)</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li><code>&lt;freejoint&gt;</code> 가 없으면 바디가 공중에 고정되는 이유를 안다.</li><li>geom size 가 반쪽 크기이고, 질량이 부피 × 1000 으로 계산된다는 것을 확인했다.</li><li>경사면 실험에서 판의 마찰을 낮춰야 하는 이유를 설명할 수 있다.</li><li>solref 음수 형식으로 반발을 만들 수 있다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch13.html"><span>이전</span>MJCF 에디터 사용법</a><a class="pager-next" href="ch15.html"><span>다음</span>실습 2 — 관절: 단진자와 이중 진자</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#이번-실습에서-만드는-것">이번 실습에서 만드는 것</a><a class="toc-l2" href="#1단계-빈-모델">1단계 — 빈 모델</a><a class="toc-l2" href="#2단계-바닥과-조명">2단계 — 바닥과 조명</a><a class="toc-l2" href="#3단계-떨어지는-상자">3단계 — 떨어지는 상자</a><a class="toc-l2" href="#4단계-공과-캡슐">4단계 — 공과 캡슐</a><a class="toc-l2" href="#5단계-물리-옵션-명시">5단계 — 물리 옵션 명시</a><a class="toc-l2" href="#확장-마찰과-반발-비교-장면">확장 — 마찰과 반발 비교 장면</a><a class="toc-l3" href="#경사판">경사판</a><a class="toc-l3" href="#마찰만-다른-상자-세-개">마찰만 다른 상자 세 개</a><a class="toc-l3" href="#반발만-다른-공-세-개">반발만 다른 공 세 개</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

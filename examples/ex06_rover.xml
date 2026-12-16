@@ -1,0 +1,75 @@
+<mujoco model="diff_drive_rover">
+  <!-- 실습 5: 차동 구동 이동 로봇 + 꾸며진 환경 -->
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+
+  <visual>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.5 0.5 0.5"/>
+    <quality shadowsize="2048"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.55 0.7 0.9" rgb2="0.1 0.15 0.25" width="256" height="256"/>
+    <texture name="checker" type="2d" builtin="checker" rgb1="0.82 0.82 0.82" rgb2="0.68 0.68 0.7" width="512" height="512"/>
+    <material name="ground" texture="checker" texrepeat="8 8" reflectance="0.1"/>
+    <material name="body" rgba="0.15 0.45 0.85 1" specular="0.5" shininess="0.6"/>
+    <material name="tire" rgba="0.08 0.08 0.08 1"/>
+    <material name="obstacle" rgba="0.9 0.55 0.15 1"/>
+  </asset>
+
+  <default>
+    <default class="wheel">
+      <joint type="hinge" axis="0 1 0" damping="0.01"/>
+      <geom type="cylinder" size="0.05 0.015" zaxis="0 1 0" material="tire" mass="0.2"
+            friction="1.2 0.01 0.001" condim="4"/>
+    </default>
+    <default class="drive">
+      <velocity kv="1.5" ctrlrange="-15 15" forcerange="-2 2"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1" directional="true" castshadow="true"/>
+    <geom name="ground" type="plane" size="5 5 0.1" material="ground"/>
+
+    <!-- 장애물과 경사로 -->
+    <geom name="crate1" type="box" size="0.15 0.15 0.15" pos="1.5 0.6 0.15" material="obstacle"/>
+    <geom name="crate2" type="box" size="0.15 0.15 0.15" pos="1.5 -0.7 0.15" material="obstacle"/>
+    <!-- 12° 경사로: +x 쪽 끝이 바닥에 닿게 놓는다 (z = 0.5·sin12° − 0.02·cos12° ≈ 0.085) -->
+    <geom name="ramp" type="box" size="0.5 0.4 0.02" pos="-1.5 0 0.085" euler="0 12 0" rgba="0.5 0.5 0.55 1"/>
+
+    <body name="rover" pos="0 0 0.06">
+      <freejoint/>
+      <camera name="chase" pos="-0.9 0 0.45" xyaxes="0 -1 0 0.45 0 0.9" mode="track"/>
+      <geom name="chassis" type="box" size="0.14 0.1 0.035" pos="0 0 0.03" material="body" mass="1.5"/>
+      <geom name="mast" type="cylinder" size="0.012 0.06" pos="0.08 0 0.12" rgba="0.2 0.2 0.2 1" mass="0.05"/>
+      <site name="imu" pos="0 0 0.03" size="0.01"/>
+      <!-- 앞쪽 캐스터: 마찰이 거의 없는 구 -->
+      <geom name="caster" type="sphere" size="0.02" pos="0.11 0 -0.03" rgba="0.6 0.6 0.6 1"
+            friction="0.01 0.001 0.0001" mass="0.05"/>
+
+      <body name="wheel_l" pos="-0.05 0.12 -0.01">
+        <joint name="wheel_l" class="wheel"/>
+        <geom class="wheel"/>
+      </body>
+      <body name="wheel_r" pos="-0.05 -0.12 -0.01">
+        <joint name="wheel_r" class="wheel"/>
+        <geom class="wheel"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- ctrl = 바퀴 목표 각속도 (rad/s). 바퀴 반지름 0.05 m → 10 rad/s ≈ 0.5 m/s -->
+    <velocity name="left"  joint="wheel_l" class="drive"/>
+    <velocity name="right" joint="wheel_r" class="drive"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="pos" objtype="site" objname="imu"/>   <!-- [0..2] -->
+    <velocimeter name="vel" site="imu"/>                   <!-- [3..5] 로봇 좌표계 -->
+    <gyro name="gyro" site="imu"/>                         <!-- [6..8] -->
+    <jointvel name="wl" joint="wheel_l"/>                  <!-- [9] -->
+    <jointvel name="wr" joint="wheel_r"/>                  <!-- [10] -->
+  </sensor>
+</mujoco>

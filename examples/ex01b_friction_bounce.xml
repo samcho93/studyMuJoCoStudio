@@ -1,0 +1,41 @@
+<mujoco model="friction_and_bounce">
+  <!-- 실습 1 확장: 기울어진 판 위의 마찰 비교 + 반발(solref) 비교 -->
+  <option timestep="0.001"/>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="3 3 0.1" rgba="0.85 0.85 0.85 1"/>
+
+    <!-- 20도 기운 판 (world 에 고정된 geom) -->
+    <!-- 판의 마찰은 아주 낮게: 접촉 마찰은 두 geom 중 큰 값을 쓰므로 상자 쪽 값이 결정하게 한다 -->
+    <geom name="ramp" type="box" size="0.6 0.5 0.02" pos="0 -0.8 0.3" euler="20 0 0" friction="0.01 0.005 0.0001" rgba="0.6 0.5 0.4 1"/>
+
+    <!-- 마찰계수만 다른 세 상자 : tan(20°)=0.36 보다 작으면 미끄러진다 -->
+    <body name="ice" pos="-0.3 -0.8 0.42" euler="20 0 0">
+      <freejoint/>
+      <geom type="box" size="0.05 0.05 0.05" friction="0.1 0.005 0.0001" rgba="0.6 0.9 1 1"/>
+    </body>
+    <body name="wood" pos="0 -0.8 0.42" euler="20 0 0">
+      <freejoint/>
+      <geom type="box" size="0.05 0.05 0.05" friction="0.3 0.005 0.0001" rgba="0.8 0.6 0.3 1"/>
+    </body>
+    <body name="rubber" pos="0.3 -0.8 0.42" euler="20 0 0">
+      <freejoint/>
+      <geom type="box" size="0.05 0.05 0.05" friction="0.9 0.005 0.0001" rgba="0.2 0.2 0.2 1"/>
+    </body>
+
+    <!-- solref 의 감쇠비만 다른 세 공 : 감쇠비가 작을수록 더 튄다 -->
+    <body name="ball_soft" pos="-0.4 0.6 1">
+      <freejoint/>
+      <geom type="sphere" size="0.06" solref="0.02 1" rgba="0.9 0.3 0.3 1"/>
+    </body>
+    <body name="ball_mid" pos="0 0.6 1">
+      <freejoint/>
+      <geom type="sphere" size="0.06" solref="0.02 0.3" rgba="0.9 0.7 0.2 1"/>
+    </body>
+    <body name="ball_bouncy" pos="0.4 0.6 1">
+      <freejoint/>
+      <geom type="sphere" size="0.06" solref="-10000 -3" rgba="0.3 0.8 0.3 1"/>
+    </body>
+  </worldbody>
+</mujoco>

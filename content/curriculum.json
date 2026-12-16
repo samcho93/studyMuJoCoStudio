@@ -1,0 +1,66 @@
+{
+  "title": "MuJoCo Studio",
+  "parts": [
+    {
+      "no": "PART 1",
+      "title": "MuJoCo 이해하기",
+      "desc": "MuJoCo 가 무엇이고 안에서 무슨 계산을 하는지 — 시간 적분, 일반화 좌표, 소프트 접촉, 구동기 모델을 개념부터 잡습니다.",
+      "lessons": ["ch01", "ch02", "ch03", "ch04", "ch05"]
+    },
+    {
+      "no": "PART 2",
+      "title": "기술적 접근",
+      "desc": "MJCF 문법, 질량·관성·충돌 형상 설계, 안정적인 시뮬레이션의 조건, 모델을 단계적으로 키우고 검증하는 방법론.",
+      "lessons": ["ch06", "ch07", "ch08", "ch09"]
+    },
+    {
+      "no": "PART 3",
+      "title": "MuJoCo Studio 기본",
+      "desc": "설치 없이 브라우저에서 돌아가는 MuJoCo Studio 의 워크스페이스, 뷰어, 플레이그라운드, MJCF 에디터를 익힙니다.",
+      "lessons": ["ch10", "ch11", "ch12", "ch13"]
+    },
+    {
+      "no": "PART 4",
+      "title": "MJCF 파일 만들기 실습",
+      "desc": "빈 파일에서 시작해 떨어지는 상자, 진자, 카트폴, 로봇팔, 이동 로봇까지 — MJCF 를 한 줄씩 직접 써서 완성합니다.",
+      "lessons": ["ch14", "ch15", "ch16", "ch17", "ch18"]
+    },
+    {
+      "no": "PART 5",
+      "title": "제어와 모델 가져오기",
+      "desc": "컨트롤러 스크립트로 로봇을 움직이고, URDF·CAD·Menagerie 로 남이 만든 모델을 가져와 다듬습니다.",
+      "lessons": ["ch19", "ch20"]
+    },
+    {
+      "no": "PART 6",
+      "title": "프로젝트와 확장",
+      "desc": "궤도 차량 자율 주행과 로봇 거북이 프로젝트로 전 과정을 묶고, 파이썬 MuJoCo 로 이어 가는 길을 봅니다.",
+      "lessons": ["ch21", "ch22", "ch23"]
+    }
+  ],
+  "lessons": {
+    "ch01": {"no": "01", "title": "MuJoCo란 무엇인가", "summary": "다관절·접촉 동역학 엔진 MuJoCo 의 탄생 배경, 설계 철학, 다른 물리 엔진과의 차이, 쓰이는 곳을 정리합니다.", "minutes": 20, "tags": ["개요", "역사"]},
+    "ch02": {"no": "02", "title": "시뮬레이션 루프와 시간 적분", "summary": "mj_step 한 번에 일어나는 계산 순서, 운동 방정식, timestep 과 적분기(Euler·implicitfast·RK4)의 선택 기준.", "minutes": 30, "tags": ["mj_step", "적분기"]},
+    "ch03": {"no": "03", "title": "MjModel·MjData와 일반화 좌표", "summary": "변하지 않는 모델과 변하는 상태의 분리, qpos·qvel 의 크기와 배치, 바디 트리와 좌표 프레임, 쿼터니언.", "minutes": 30, "tags": ["qpos", "좌표계"]},
+    "ch04": {"no": "04", "title": "접촉과 제약: 소프트 제약 모델", "summary": "MuJoCo 가 접촉을 '조금 파고드는 부드러운 제약'으로 푸는 방식과 solref·solimp·condim·마찰 원뿔의 의미.", "minutes": 35, "tags": ["접촉", "solref"]},
+    "ch05": {"no": "05", "title": "구동기·센서·텐던·등식 구속", "summary": "force = gain·ctrl + bias 로 통일된 구동기 모델, 센서 데이터의 배치, 텐던과 equality 로 만드는 기구.", "minutes": 30, "tags": ["actuator", "sensor"]},
+    "ch06": {"no": "06", "title": "MJCF 문법 완전 정리", "summary": "MJCF 의 최상위 요소, 바디 트리 문법, default 클래스 상속, compiler 옵션, include 로 파일 나누기.", "minutes": 35, "tags": ["MJCF", "문법"]},
+    "ch07": {"no": "07", "title": "질량·관성·충돌 형상 설계", "summary": "geom 으로부터 질량을 얻는 법, inertial 을 직접 주는 법, 시각용과 충돌용 형상을 나누는 법.", "minutes": 30, "tags": ["관성", "충돌"]},
+    "ch08": {"no": "08", "title": "안정적인 시뮬레이션의 조건", "summary": "모델이 터지거나 떨리거나 뚫고 지나가는 원인과 처방 — timestep, armature, damping, 질량비, 솔버 설정.", "minutes": 30, "tags": ["안정성", "디버깅"]},
+    "ch09": {"no": "09", "title": "모델 개발 워크플로", "summary": "기구학 → 정역학 → 동역학 → 제어 순서로 모델을 키우며 검증하는 방법, 실물과 맞추는 관점.", "minutes": 25, "tags": ["방법론", "검증"]},
+    "ch10": {"no": "10", "title": "MuJoCo Studio 시작하기", "summary": "Studio 의 화면 구성, 워크스페이스·자동 저장·내보내기, 파일 경로 규칙, 단축키.", "minutes": 20, "tags": ["Studio", "워크스페이스"]},
+    "ch11": {"no": "11", "title": "뷰어로 모델 검사하기", "summary": "모델 정보·트리·속성, 관절 슬라이더로 기구학 확인, 보기 옵션으로 COM·관절 축·충돌 형상 보기.", "minutes": 20, "tags": ["뷰어", "검사"]},
+    "ch12": {"no": "12", "title": "플레이그라운드: 시뮬레이션과 관찰", "summary": "재생 제어, 액추에이터 조종, 바디 끌기, 물리 옵션 실험, 실시간 그래프, CSV 기록.", "minutes": 30, "tags": ["플레이그라운드", "그래프"]},
+    "ch13": {"no": "13", "title": "MJCF 에디터 사용법", "summary": "파일 목록, 적용·자동 적용, 스니펫, 요소 레퍼런스, 오류 콘솔 읽기, 정규화와 내보내기.", "minutes": 20, "tags": ["에디터"]},
+    "ch14": {"no": "14", "title": "실습 1 — 첫 MJCF: 떨어지는 물체", "summary": "빈 파일에서 시작해 바닥·조명·상자·구를 만들고, 마찰과 반발을 바꿔 보며 MJCF 의 뼈대를 익힙니다.", "minutes": 35, "tags": ["실습", "geom"]},
+    "ch15": {"no": "15", "title": "실습 2 — 관절: 단진자와 이중 진자", "summary": "hinge 관절로 진자를 만들고, 주기를 이론값과 비교하고, 이중 진자로 혼돈을 관찰합니다.", "minutes": 35, "tags": ["실습", "joint"]},
+    "ch16": {"no": "16", "title": "실습 3 — 구동기와 센서: 카트폴", "summary": "slide·hinge 관절, motor 구동기, 센서를 붙여 카트폴을 만들고 스크립트로 세워 봅니다.", "minutes": 40, "tags": ["실습", "actuator"]},
+    "ch17": {"no": "17", "title": "실습 4 — default 클래스로 로봇팔", "summary": "default 클래스로 속성을 묶어 3축 로봇팔과 그리퍼를 만들고, 키프레임과 position 서보를 붙입니다.", "minutes": 45, "tags": ["실습", "default"]},
+    "ch18": {"no": "18", "title": "실습 5 — 이동 로봇과 환경 꾸미기", "summary": "free 관절, 바퀴·캐스터, 텍스처·재질·카메라·하늘, 장애물과 경사로로 완성된 장면을 만듭니다.", "minutes": 45, "tags": ["실습", "asset"]},
+    "ch19": {"no": "19", "title": "컨트롤러 스크립트", "summary": "control(model, data, t) API, 개루프·PD·제어 주기·상태 기계·키보드 조종 패턴.", "minutes": 35, "tags": ["스크립트", "제어"]},
+    "ch20": {"no": "20", "title": "모델 가져오기와 도구 모음", "summary": "URDF 변환, CAD 조립, Menagerie 가져오기, 메시·텍스처·스킨, 모델 분석기와 계산기.", "minutes": 35, "tags": ["URDF", "CAD"]},
+    "ch21": {"no": "21", "title": "프로젝트 1 — 궤도 차량 자율 주행", "summary": "차동 조향 궤도 차량을 키보드·자이로 보정·속도 PI·웨이포인트 순으로 제어합니다.", "minutes": 40, "tags": ["프로젝트", "궤도"]},
+    "ch22": {"no": "22", "title": "프로젝트 2 — 로봇 거북이", "summary": "4족 보행 걸음 설계, 잔디 위 발자국, 배 아래 궤도로 달리는 궤도 거북이까지 모델을 진화시킵니다.", "minutes": 40, "tags": ["프로젝트", "보행"]},
+    "ch23": {"no": "23", "title": "파이썬 MuJoCo로 이어가기 · 용어집", "summary": "Studio 에서 만든 모델을 파이썬 mujoco 로 돌리고 분석하는 법, 그리고 강좌 전체 용어집.", "minutes": 30, "tags": ["Python", "용어집"]}
+  }
+}

@@ -1,0 +1,31 @@
+<mujoco model="double_pendulum">
+  <!-- 실습 2 확장: 이중 진자. 바디 안에 바디를 넣어 사슬을 만든다 -->
+  <compiler angle="degree"/>
+  <option timestep="0.0005" integrator="RK4"/>
+
+  <default>
+    <joint type="hinge" axis="0 1 0" damping="0"/>
+    <geom type="capsule" size="0.02" rgba="0.3 0.5 0.9 1"/>
+  </default>
+
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0.5 -1"/>
+    <body name="link1" pos="0 0 1.2">
+      <joint name="j1"/>
+      <geom fromto="0 0 0  0 0 -0.4" mass="1"/>
+      <body name="link2" pos="0 0 -0.4">
+        <joint name="j2"/>
+        <geom fromto="0 0 0  0 0 -0.4" mass="1" rgba="0.9 0.4 0.2 1"/>
+        <site name="tip" pos="0 0 -0.4" size="0.02"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <sensor>
+    <framepos name="tip_pos" objtype="site" objname="tip"/>
+  </sensor>
+
+  <keyframe>
+    <key name="up" qpos="2.5 0.3"/>
+  </keyframe>
+</mujoco>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. 프로젝트 2 — 로봇 거북이 · MuJoCo Studio 강좌</title>
+<meta name="description" content="4족 보행 걸음 설계, 잔디 위 발자국, 배 아래 궤도로 달리는 궤도 거북이까지 모델을 진화시킵니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" class="active" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch22">
+  <div class="lesson-head">
+    <div class="crumbs">PART 6 프로젝트와 확장 &middot; 약 40분</div>
+    <h1><span class="lesson-no">22</span>프로젝트 2 — 로봇 거북이</h1>
+    <p class="lede">4족 보행 걸음 설계, 잔디 위 발자국, 배 아래 궤도로 달리는 궤도 거북이까지 모델을 진화시킵니다.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="프로젝트-목표">프로젝트 목표<a class="anchor" href="#프로젝트-목표">#</a></h2>
+<p>라이브러리의 <strong>로봇 거북이</strong> 세 모델로 다리 보행, 접촉 압력 해석, 그리고 &quot;다리는 흉내만 내고 궤도로 달리는&quot; 혼합 설계를 분석하고 직접 제어합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>특징</th><th>구동기</th></tr></thead><tbody><tr><td>로봇 거북이 (방사거북)</td><td>기본 형상 + 볼록 메시 등껍질, 4족 보행</td><td>위치 서보 15개</td></tr><tr><td>로봇 거북이 (실사 메시)</td><td>같은 관절에 실사 스킨 메시(<code>&lt;skin&gt;</code>), 잔디 발자국</td><td>위치 서보 15개</td></tr><tr><td>궤도 거북이 (배 아래 궤도)</td><td>실사 거북이 배 아래 궤도, 다리는 공중에서 걷는 흉내</td><td>서보 15개 + 궤도 2개 = 17개</td></tr></tbody></table></div>
+<figure class="shot"><img src="../assets/img/tortoise-full.jpg" alt="로봇 거북이"><figcaption>로봇 거북이 (실사 메시) — 잔디 위에 발자국을 남기며 걷는다</figcaption></figure>
+<hr>
+<h2 id="1단계-다리-구조와-구동기-순서">1단계 — 다리 구조와 구동기 순서<a class="anchor" href="#1단계-다리-구조와-구동기-순서">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">액추에이터 15개 (모두 position 서보)
+ 0  1  2   앞왼  : 어깨 yaw, 어깨 pitch, 팔꿈치
+ 3  4  5   앞오른: 어깨 yaw, 어깨 pitch, 팔꿈치
+ 6  7  8   뒤왼  : 고관절 yaw, 고관절 pitch, 무릎
+ 9 10 11   뒤오른: 고관절 yaw, 고관절 pitch, 무릎
+12 13 14   목    : yaw, pitch, extend(넣고 빼기, slide −0.07 .. 0.02 m)</code></pre></div>
+<ul><li>다리 하나가 3자유도: <strong>yaw</strong>(발을 앞뒤로), <strong>pitch</strong>(다리를 들기), <strong>팔꿈치/무릎</strong>(아래 기둥을 수직으로 유지).</li><li>뒷다리는 앞다리를 거울처럼 뒤집은 구조(넓적다리가 뒤로 거의 수평, 무릎에서 꺾인 기둥).</li><li>목은 hinge 2개 + <strong>slide 1개</strong> — 등껍질 속으로 쏙 들어갑니다.</li><li>발은 <strong>타원체</strong> geom (7장: 박스 발보다 안정), 각 발에 <code>touch</code> 센서.</li><li>총 질량 <strong>20.0 kg</strong> (9장: 질량을 먼저 확정).</li></ul>
+<p>뷰어에서 관절 슬라이더로 다리 하나씩 움직여 이 표를 확인하세요(11장).</p>
+<h2 id="2단계-걸음새-gait-이해">2단계 — 걸음새 (gait) 이해<a class="anchor" href="#2단계-걸음새-gait-이해">#</a></h2>
+<p>템플릿 <strong>로봇 거북이 걷기</strong> 는 실제 거북이 영상과 같은 <strong>측면 순서 걸음(lateral sequence)</strong> 입니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">한 주기 4초, 한 번에 한 다리만 공중 (swing 25 %)
+  위상 0.00  왼뒤  →  0.25  왼앞  →  0.50  오른뒤  →  0.75  오른앞</code></pre></div>
+<p>각 다리의 위상 함수:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">function phase(t, leg) {           // [앞뒤 -1..1, 들기 0..1]
+  const u = ((t / PERIOD) + OFFSET[leg]) % 1;
+  if (u &lt; SWING) { const s = u / SWING; return [-Math.cos(Math.PI * s), Math.sin(Math.PI * s)]; } // 공중: 뒤→앞, 들었다 내림
+  const s = (u - SWING) / (1 - SWING);
+  return [1 - 2 * s, 0];                                                                        // 땅: 앞→뒤로 밀기
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>구간</th><th>발의 움직임</th><th>몸</th></tr></thead><tbody><tr><td>swing (25 %)</td><td>들어서 앞으로 (반 코사인)</td><td>세 다리로 지지</td></tr><tr><td>stance (75 %)</td><td>땅을 디딘 채 뒤로 일정 속도</td><td>앞으로 나아감</td></tr></tbody></table></div>
+<p>세 다리가 항상 땅에 있으므로 <strong>정적으로 안정</strong>합니다. 빠른 걸음(<code>TROT</code>)은 대각선 두 다리씩 들어 주기가 2초로 짧아집니다.</p>
+<h3 id="걸음-템플릿-7종">걸음 템플릿 7종<a class="anchor" href="#걸음-템플릿-7종">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>템플릿</th><th>걸음</th></tr></thead><tbody><tr><td>로봇 거북이 걷기</td><td>측면 순서, 4초</td></tr><tr><td>뒤로 걷기</td><td>보폭 배율 −1</td></tr><tr><td>제자리 회전</td><td>왼쪽 다리 뒤로, 오른쪽 다리 앞으로</td></tr><tr><td>원 그리며 걷기</td><td>좌우 보폭 차이</td></tr><tr><td>빠른 걸음 (대각)</td><td>trot, 2초</td></tr><tr><td>숨었다가 다시 걷기</td><td>다리 들고 목 집어넣기(crouch)</td></tr><tr><td>순찰 미션</td><td>순서표로 위 동작 조합</td></tr></tbody></table></div>
+<div class="callout callout-task"><div class="callout-title">실습 — 걸음 파라미터 실험</div><div class="callout-body"><ol><li><strong>로봇 거북이 (실사 메시)</strong> 를 플레이그라운드로 열고 <strong>로봇 거북이 걷기</strong> 템플릿을 적용합니다.</li><li><code>PERIOD</code> 를 4 → 2.5 로 줄여 보세요. 더 빨라지나요, 넘어지나요?</li><li><code>SWING</code> 을 0.25 → 0.4 로 늘리면 두 다리가 동시에 공중에 있는 순간이 생깁니다. 몸이 어떻게 흔들리나요?</li><li>그래프에 발 touch 센서 4개를 함께 띄워 어느 순간 어느 발이 떠 있는지 확인합니다.</li></ol></div></div>
+<hr>
+<h2 id="3단계-발자국-접촉-압력-해석">3단계 — 발자국: 접촉 압력 해석<a class="anchor" href="#3단계-발자국-접촉-압력-해석">#</a></h2>
+<p>실사 메시 모델은 잔디 위를 걸으면 <strong>발이 누른 압력만큼</strong> 발자국이 남습니다. MuJoCo 바닥은 변형되지 않으므로, Studio 가 엔진이 계산한 <strong>실제 접촉력</strong>으로 압력을 구해 그립니다(12장 <code>studio:prints</code>).</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;custom&gt;
+  &lt;text name=&quot;studio:prints&quot;
+        data=&quot;ground=grass_field geoms=front_l_foot,front_r_foot,hind_l_foot,hind_r_foot
+              kpa=20 min=3 res=1024 color=0.36,0.47,0.2 soil=0.33,0.3,0.18 fade=0&quot;/&gt;
+&lt;/custom&gt;</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">압력 = (발 geom 과 바닥 사이 법선 접촉력의 합) ÷ (발바닥 면적 π·a·b)     a, b = 발 타원체의 반축</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>설정</th><th>뜻</th></tr></thead><tbody><tr><td><code>min=3</code></td><td>3 kPa 아래는 흔적 없음</td></tr><tr><td><code>kpa=20</code></td><td>20 kPa 에서 가장 진함 (풀이 완전히 눕고 흙이 보임)</td></tr><tr><td><code>fade=0</code></td><td>영구. 양수면 풀이 다시 서는 반감기(초)</td></tr></tbody></table></div>
+<h3 id="손으로-계산해-보기">손으로 계산해 보기<a class="anchor" href="#손으로-계산해-보기">#</a></h3>
+<p>20 kg 거북이가 세 발로 서 있다면 발 하나가 받는 힘은 약 <code>20 × 9.81 / 3 ≈ 65 N</code>. 발바닥 반축이 a = b = 3 cm 라면 면적은 <code>π × 0.03²≈ 0.0028 m²</code>, 압력은 <strong>약 23 kPa</strong> — <code>kpa=20</code> 근처라 진한 자국이 납니다. 실제로는 걸음 중 하중이 앞뒤 다리로 옮겨 다니므로 자국마다 진하기가 다르고, 발이 미끄러지면 끌린 자국이 됩니다.</p>
+<div class="callout callout-info"><div class="callout-title">시뮬레이션 + 후처리</div><div class="callout-body"><p>엔진은 접촉력이라는 <strong>물리량</strong>을 정확히 주고, 그것을 어떻게 보여 줄지는 응용이 정합니다. 발자국은 렌더링만 바꾸므로 물리 결과에는 영향이 없습니다. 같은 방법으로 접촉력 데이터를 CSV 로 기록해 지면 압력 분포를 분석할 수도 있습니다.</p></div></div>
+<hr>
+<h2 id="4단계-궤도-거북이-혼합-설계">4단계 — 궤도 거북이: 혼합 설계<a class="anchor" href="#4단계-궤도-거북이-혼합-설계">#</a></h2>
+<figure class="shot"><img src="../assets/img/tortoise-tracked.jpg" alt="궤도 거북이"><figcaption>궤도 거북이 — 배 아래 궤도는 반쯤 가려지고, 발은 바닥 바로 위에 떠 있다</figcaption></figure>
+<p>&quot;다리로 걷는 모습&quot;과 &quot;궤도의 안정적인 이동&quot;을 함께 얻기 위한 설계입니다. MJCF 에서 쓰인 기법:</p>
+<div class="table-wrap"><table><thead><tr><th>요구</th><th>기법</th><th>배운 장</th></tr></thead><tbody><tr><td>궤도가 배 아래 반쯤 숨고 바닥에 닿기</td><td>궤도 바퀴 반지름 3.1 cm, 길이 43 cm, 배 아래 높이 조정</td><td>7장</td></tr><tr><td>같은 쪽 바퀴 5개가 함께</td><td>equality joint</td><td>5장</td></tr><tr><td>다리는 땅에 닿지 않게</td><td>다리·발 geom 충돌 끄기 (<code>contype/conaffinity</code>)</td><td>4장</td></tr><tr><td>걸음 동작을 그대로 줘도 발이 뜨게</td><td><strong>서보 0점 옮기기</strong>: <code>&lt;general biastype=&quot;affine&quot;&gt;</code> 로 ctrl=0 이 &quot;살짝 접은 자세&quot;</td><td>5장</td></tr><tr><td>이동</td><td>velocity 구동기 2개 (ctrl[15], ctrl[16])</td><td>5장</td></tr><tr><td>벨트 그림</td><td><code>studio:track</code> (톱니 벨트, 실제 바퀴는 숨김)</td><td>12장</td></tr></tbody></table></div>
+<h3 id="서보-0점-옮기기-다시-보기">서보 0점 옮기기 다시 보기<a class="anchor" href="#서보-0점-옮기기-다시-보기">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">&lt;general gainprm=&quot;300&quot; biastype=&quot;affine&quot; biasprm=&quot;300·q0  -300  -15&quot;/&gt;
+force = 300·ctrl + 300·q0 − 300·q − 15·q̇  =  300·(ctrl + q0 − q) − 15·q̇</code></pre></div>
+<p><code>biasprm[0]</code> 에 <code>kp × q0</code> 를 넣으면 목표 자세가 q0 만큼 옮겨집니다(다리마다 접는 각도 q0 가 다름). 그래서 <strong>원래 거북이의 걸음 코드(ctrl 이 0 근처에서 흔들리는 값)를 그대로</strong> 줘도, 다리는 접힌 자세 주변에서 흔들려 발이 바닥 위 약 1 cm 에 뜹니다. 코드 재사용을 위한 모델 쪽 해결책입니다.</p>
+<h3 id="다리-흉내를-이동에-맞추기">다리 흉내를 이동에 맞추기<a class="anchor" href="#다리-흉내를-이동에-맞추기">#</a></h3>
+<p>템플릿 <strong>궤도 거북이: 키보드 조종</strong> 의 <code>mimic(data, t, v, w)</code> 는 실제 속도에 따라 걸음 종류(전진/후진/좌회전/우회전)와 빠르기를 고릅니다. 걸음 위상을 <strong>시간이 아니라 이동량으로</strong> 진행시키므로 멈추면 다리도 멈춥니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">_ph += dt * Math.min(2.5, mag / STEP_V);          // 이동 속도에 비례해 위상 진행
+legs(data.ctrl, _ph * g.period / 2, g, Math.min(1, mag / 0.04));</code></pre></div>
+<hr>
+<h2 id="5단계-내-미션-만들기-과제">5단계 — 내 미션 만들기 (과제)<a class="anchor" href="#5단계-내-미션-만들기-과제">#</a></h2>
+<p><strong>궤도 거북이</strong> 로 다음을 하는 스크립트를 작성하세요. <strong>궤도 거북이: 순찰 미션</strong> 템플릿의 <code>PLAN</code> 형식을 출발점으로 쓰면 됩니다.</p>
+<ol><li>1 m 직진 (0.12 m/s) — 다리는 걷는 흉내</li><li>멈춰서 3초간 두리번 (<code>look</code>)</li><li>오른쪽으로 90° 돌기 — 자이로 대신 <code>yaw(data.qpos)</code> 로 판정해 정확히 90° 에서 멈추기 (19장 상태 기계)</li><li>등껍질 속으로 숨기 (<code>crouch</code>) 5초</li><li>처음 위치로 돌아오기 (웨이포인트 추종, 21장)</li></ol>
+<h3 id="더-나아가기">더 나아가기<a class="anchor" href="#더-나아가기">#</a></h3>
+<ul><li><strong>다리 보행 vs 궤도</strong>: 원래 로봇 거북이(다리 보행)와 궤도 거북이를 같은 1 m 직진에 걸리는 시간, 방향 오차로 비교해 보세요.</li><li><strong>경사</strong>: 물리 옵션의 중력 벡터를 <code>1.5 0 -9.69</code> (약 9°) 로 바꿔 경사를 흉내 내고 두 모델이 미끄러지는지 비교하세요.</li><li><strong>발자국 분석</strong>: 실사 메시 모델에서 발 touch 센서를 CSV 로 기록해, 걸음 한 주기 동안 각 발의 하중 변화를 그래프로 그려 보세요.</li></ul>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>거북이 15개 구동기의 순서와 다리 3자유도의 역할을 설명할 수 있다.</li><li>측면 순서 걸음의 위상 구조와 정적 안정성을 안다.</li><li>접촉력 ÷ 면적으로 지면 압력을 계산할 수 있다.</li><li>궤도 거북이의 혼합 설계 기법(충돌 끄기, affine 바이어스로 서보 0점 옮기기, equality 궤도)을 설명할 수 있다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch21.html"><span>이전</span>프로젝트 1 — 궤도 차량 자율 주행</a><a class="pager-next" href="ch23.html"><span>다음</span>파이썬 MuJoCo로 이어가기 · 용어집</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#프로젝트-목표">프로젝트 목표</a><a class="toc-l2" href="#1단계-다리-구조와-구동기-순서">1단계 — 다리 구조와 구동기 순서</a><a class="toc-l2" href="#2단계-걸음새-gait-이해">2단계 — 걸음새 (gait) 이해</a><a class="toc-l3" href="#걸음-템플릿-7종">걸음 템플릿 7종</a><a class="toc-l2" href="#3단계-발자국-접촉-압력-해석">3단계 — 발자국: 접촉 압력 해석</a><a class="toc-l3" href="#손으로-계산해-보기">손으로 계산해 보기</a><a class="toc-l2" href="#4단계-궤도-거북이-혼합-설계">4단계 — 궤도 거북이: 혼합 설계</a><a class="toc-l3" href="#서보-0점-옮기기-다시-보기">서보 0점 옮기기 다시 보기</a><a class="toc-l3" href="#다리-흉내를-이동에-맞추기">다리 흉내를 이동에 맞추기</a><a class="toc-l2" href="#5단계-내-미션-만들기-과제">5단계 — 내 미션 만들기 (과제)</a><a class="toc-l3" href="#더-나아가기">더 나아가기</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

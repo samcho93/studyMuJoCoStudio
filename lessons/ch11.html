@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. 뷰어로 모델 검사하기 · MuJoCo Studio 강좌</title>
+<meta name="description" content="모델 정보·트리·속성, 관절 슬라이더로 기구학 확인, 보기 옵션으로 COM·관절 축·충돌 형상 보기.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" class="active" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch11">
+  <div class="lesson-head">
+    <div class="crumbs">PART 3 MuJoCo Studio 기본 &middot; 약 20분</div>
+    <h1><span class="lesson-no">11</span>뷰어로 모델 검사하기</h1>
+    <p class="lede">모델 정보·트리·속성, 관절 슬라이더로 기구학 확인, 보기 옵션으로 COM·관절 축·충돌 형상 보기.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="뷰어의-역할">뷰어의 역할<a class="anchor" href="#뷰어의-역할">#</a></h2>
+<p>뷰어는 <strong>물리를 돌리지 않고</strong> 모델의 구조와 속성을 확인하는 페이지입니다. 9장의 워크플로에서 1단계(기구학)와 2단계(질량)를 담당합니다. 새 모델을 받았거나, 변환했거나, 직접 썼다면 <strong>플레이그라운드로 가기 전에 반드시 뷰어를 거치세요.</strong></p>
+<figure class="shot"><img src="../assets/img/viewer.jpg" alt="뷰어 화면"><figcaption>뷰어 — 왼쪽 모델 정보·트리, 가운데 3D 뷰와 보기 옵션, 오른쪽 선택 요소 속성, 아래 관절 슬라이더</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>영역</th><th>내용</th></tr></thead><tbody><tr><td>왼쪽</td><td>모델 통계 + 모델 트리</td></tr><tr><td>가운데</td><td>3D 뷰와 <strong>보기 옵션 툴바</strong></td></tr><tr><td>오른쪽</td><td>선택한 바디·관절·geom·사이트의 속성</td></tr><tr><td>아래</td><td>관절 슬라이더, 키프레임 적용</td></tr></tbody></table></div>
+<hr>
+<h2 id="모델-통계-읽기">모델 통계 읽기<a class="anchor" href="#모델-통계-읽기">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>의미</th><th>확인할 것</th></tr></thead><tbody><tr><td>nq / nv</td><td>qpos 길이 / qvel 길이</td><td>free 관절 수 × (7/6) 만큼 차이가 나는가</td></tr><tr><td>nu</td><td>액추에이터 수 (<code>ctrl</code> 길이)</td><td>기대한 모터 수와 같은가</td></tr><tr><td>nbody</td><td>바디 수 (world 포함)</td><td></td></tr><tr><td>ngeom</td><td>geom 수</td><td>너무 많으면 성능 저하</td></tr><tr><td>총 질량</td><td>모든 바디 질량의 합</td><td><strong>실물과 같은가</strong></td></tr><tr><td>timestep</td><td>스텝 간격</td><td>기대한 값인가</td></tr></tbody></table></div>
+<hr>
+<h2 id="모델-트리">모델 트리<a class="anchor" href="#모델-트리">#</a></h2>
+<p>바디의 부모-자식 계층을 그대로 보여 줍니다. 최상위는 항상 <code>world</code> 입니다. 각 바디 아래에는 그 바디에 속한 관절·geom·사이트가 표시됩니다.</p>
+<ul><li>트리에서 클릭 → 3D 뷰에서 하이라이트, 오른쪽에 속성.</li><li>3D 뷰에서 클릭 → 트리에서 선택.</li><li>이름 없는 요소는 <code>geom #3</code> 처럼 인덱스로 보입니다. <strong>이름을 붙이는 습관</strong>이 여기서 빛을 발합니다.</li></ul>
+<h3 id="선택-요소-속성">선택 요소 속성<a class="anchor" href="#선택-요소-속성">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>종류</th><th>보이는 속성</th></tr></thead><tbody><tr><td>바디</td><td>이름, 부모, pos, quat, <strong>질량, 관성(diaginertia), 무게중심</strong></td></tr><tr><td>관절</td><td>종류, 축, range, limited, damping, stiffness, armature</td></tr><tr><td>geom</td><td>종류, 크기, 질량 기여, 마찰, contype/conaffinity, 그룹</td></tr><tr><td>사이트</td><td>위치, 크기, 소속 바디</td></tr></tbody></table></div>
+<p>이 값들은 MJCF 에 쓴 값이 아니라 <strong>컴파일된 결과</strong>입니다. 예를 들어 geom 에서 계산된 질량, 라디안으로 바뀐 range 가 보입니다. &quot;내가 쓴 것이 엔진에 어떻게 들어갔나&quot;를 확인하는 곳입니다.</p>
+<hr>
+<h2 id="보기-옵션-툴바">보기 옵션 툴바<a class="anchor" href="#보기-옵션-툴바">#</a></h2>
+<p>3D 뷰 위의 툴바는 뷰어·플레이그라운드·에디터 미리보기 모두 같습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>보여 주는 것</th><th>언제 쓰나</th></tr></thead><tbody><tr><td>그림자</td><td>광원 그림자</td><td>깊이감. 느린 PC 에서는 끄기</td></tr><tr><td>와이어프레임</td><td>메시 삼각형</td><td>메시 해상도 확인</td></tr><tr><td>투명 모드</td><td>모든 geom 반투명</td><td>안쪽의 축·충돌 형상·겹침</td></tr><tr><td>바디 프레임 축</td><td>바디 로컬 축 (X 빨강, Y 초록, Z 파랑)</td><td>pos/quat 확인</td></tr><tr><td>무게중심(COM)</td><td>바디별 질량 중심</td><td>관성 점검, 넘어지는 원인</td></tr><tr><td>관절 축</td><td>hinge/slide 축 화살표</td><td>axis 부호·위치</td></tr><tr><td>접촉점·접촉력</td><td>접촉 위치와 힘 벡터</td><td>관통·떨림·이상한 접촉</td></tr><tr><td>사이트</td><td><code>&lt;site&gt;</code></td><td>센서·텐던 부착점</td></tr><tr><td>geom 그룹 0~5</td><td>그룹별 표시/숨김</td><td>시각용(2)·충돌용(3) 분리 확인</td></tr><tr><td>카메라 리셋 / 스크린샷</td><td></td><td>보고서용 PNG</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">충돌 형상만 보기</div><div class="callout-body"><p>Menagerie 모델처럼 시각 메시가 그룹 2, 충돌 형상이 그룹 3 인 모델은 <strong>그룹 2 를 끄면</strong> 실제로 부딪히는 형상만 남습니다. &quot;왜 손이 물체에 닿기 전에 멈추지?&quot; 같은 의문이 대부분 여기서 풀립니다.</p></div></div>
+<hr>
+<h2 id="관절-슬라이더-기구학-확인">관절 슬라이더 — 기구학 확인<a class="anchor" href="#관절-슬라이더-기구학-확인">#</a></h2>
+<p>하단 슬라이더는 <strong>물리 없이 qpos 만 바꿉니다</strong> (내부적으로 <code>mj_forward</code>). 중력·충돌·액추에이터는 무시됩니다.</p>
+<ol><li>hinge/slide 관절마다 슬라이더가 생깁니다. range 가 있으면 그 안에서, 없으면 ±π 안에서 움직입니다.</li><li><strong>관절 축</strong> 표시를 켜고 슬라이더를 움직이며 확인합니다.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>증상</th><th>확인할 곳</th></tr></thead><tbody><tr><td>반대로 꺾인다</td><td><code>axis</code> 부호</td></tr><tr><td>엉뚱한 곳을 중심으로 돈다</td><td>관절 <code>pos</code>, 또는 바디 <code>pos</code></td></tr><tr><td>너무 많이/적게 돈다</td><td><code>range</code> 와 각도 단위(도/라디안)</td></tr><tr><td>돌리면 링크가 다른 링크를 통과</td><td>범위를 줄이거나, 충돌을 정할 것</td></tr></tbody></table></div>
+<h2 id="키프레임-적용">키프레임 적용<a class="anchor" href="#키프레임-적용">#</a></h2>
+<p><code>&lt;keyframe&gt;</code> 이 있으면 목록에서 골라 그 자세를 바로 적용합니다. &quot;준비 자세&quot;, &quot;서 있는 자세&quot;가 의도대로인지 확인할 때 씁니다.</p>
+<hr>
+<h2 id="점검-루틴-뷰어-5분-체크">점검 루틴 (뷰어 5분 체크)<a class="anchor" href="#점검-루틴-뷰어-5분-체크">#</a></h2>
+<ol><li>통계: 총 질량, nu, timestep</li><li>트리: 바디 계층이 실물 구조와 같은가, 이름이 붙어 있는가</li><li>관절 축 표시 + 슬라이더: 관절 하나씩 + 방향, 회전 중심, 범위</li><li>COM 표시: 무게중심이 기대 위치인가</li><li>geom 그룹: 충돌 형상이 시각 형상을 적절히 감싸는가</li><li>키프레임: 초기 자세 확인</li></ol>
+<div class="callout callout-task"><div class="callout-title">실습 — 6축 로봇팔 점검</div><div class="callout-body"><ol><li>라이브러리에서 <strong>6축 로봇팔 + 그리퍼</strong> 를 뷰어로 엽니다.</li><li>위의 5분 체크를 순서대로 합니다. 총 질량은 얼마인가요?</li><li>관절 축 표시를 켜고 6개 관절을 하나씩 움직여, 각 관절의 축이 어느 방향인지(z, y …) 표로 적어 봅니다.</li><li>그리퍼 손가락 두 개를 움직여 봅니다. 하나만 움직여도 다른 하나가 따라 움직이나요? (뷰어는 물리를 돌리지 않으므로 equality 구속이 적용되지 않습니다. 플레이그라운드에서는 어떤지 비교해 보세요.)</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>뷰어가 물리를 돌리지 않는다는 것과 그 쓰임을 안다.</li><li>보기 옵션 중 관절 축·COM·접촉점·geom 그룹을 언제 켜는지 안다.</li><li>관절 슬라이더로 축 부호·회전 중심·범위 오류를 찾을 수 있다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch10.html"><span>이전</span>MuJoCo Studio 시작하기</a><a class="pager-next" href="ch12.html"><span>다음</span>플레이그라운드: 시뮬레이션과 관찰</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#뷰어의-역할">뷰어의 역할</a><a class="toc-l2" href="#모델-통계-읽기">모델 통계 읽기</a><a class="toc-l2" href="#모델-트리">모델 트리</a><a class="toc-l3" href="#선택-요소-속성">선택 요소 속성</a><a class="toc-l2" href="#보기-옵션-툴바">보기 옵션 툴바</a><a class="toc-l2" href="#관절-슬라이더-기구학-확인">관절 슬라이더 — 기구학 확인</a><a class="toc-l2" href="#키프레임-적용">키프레임 적용</a><a class="toc-l2" href="#점검-루틴-뷰어-5분-체크">점검 루틴 (뷰어 5분 체크)</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

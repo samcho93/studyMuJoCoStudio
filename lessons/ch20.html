@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20. 모델 가져오기와 도구 모음 · MuJoCo Studio 강좌</title>
+<meta name="description" content="URDF 변환, CAD 조립, Menagerie 가져오기, 메시·텍스처·스킨, 모델 분석기와 계산기.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" class="active" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch20">
+  <div class="lesson-head">
+    <div class="crumbs">PART 5 제어와 모델 가져오기 &middot; 약 35분</div>
+    <h1><span class="lesson-no">20</span>모델 가져오기와 도구 모음</h1>
+    <p class="lede">URDF 변환, CAD 조립, Menagerie 가져오기, 메시·텍스처·스킨, 모델 분석기와 계산기.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="모델을-얻는-네-가지-길">모델을 얻는 네 가지 길<a class="anchor" href="#모델을-얻는-네-가지-길">#</a></h2>
+<p>PART 4 에서는 MJCF 를 직접 썼습니다. 실무에서는 이미 있는 모델을 가져와 고치는 일이 더 많습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>출발점</th><th>Studio 도구</th><th>결과</th></tr></thead><tbody><tr><td>공개 MuJoCo 모델</td><td>에셋 라이브러리 → <strong>온라인</strong></td><td>Menagerie, 공식 예제, GitHub raw URL</td></tr><tr><td>ROS 로봇 (URDF)</td><td><strong>URDF → MJCF</strong></td><td>MuJoCo 내장 파서로 변환 + 후처리</td></tr><tr><td>기구 설계 (STEP, STL …)</td><td><strong>CAD 임포트</strong></td><td>파트를 링크로 묶고 관절을 지정</td></tr><tr><td>직접 작성</td><td>MJCF 에디터</td><td>PART 4</td></tr></tbody></table></div>
+<hr>
+<h2 id="1-에셋-라이브러리">1. 에셋 라이브러리<a class="anchor" href="#1-에셋-라이브러리">#</a></h2>
+<figure class="shot"><img src="../assets/img/library.jpg" alt="에셋 라이브러리"><figcaption>에셋 라이브러리 — 기본 에셋, 내 컬렉션, 온라인 세 탭</figcaption></figure>
+<h3 id="기본-에셋-34종">기본 에셋 (34종)<a class="anchor" href="#기본-에셋-34종">#</a></h3>
+<p>인터넷 없이 바로 쓰는 예제입니다. 카드마다 <strong>뷰어 / 플레이그라운드 / 에디터</strong> 버튼이 있습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>분류</th><th>모델</th><th>이 강좌와 연결</th></tr></thead><tbody><tr><td>기초</td><td>기초 도형 모음, 마찰 경사로, 튀는 공</td><td>4장, 14장</td></tr><tr><td>기구</td><td>단진자, 이중 진자, 카트폴, 4절 링크, 슬라이더-크랭크, 기어 열, 뉴턴의 요람, 스프링-댐퍼, 도르래</td><td>5장, 15·16장</td></tr><tr><td>로봇</td><td>2링크 평면 팔, 6축 팔 + 그리퍼, 차동 구동 로봇, 4족 보행, 평면 이족, 평행 그리퍼</td><td>11장, 17·18장</td></tr><tr><td>궤도·거북이</td><td>궤도형 구동부(+스킨), 로봇 거북이(+스킨), 궤도 거북이</td><td>21·22장</td></tr><tr><td>물리 현상</td><td>도미노, 상자 피라미드, 공 구덩이, 로프, 천(flex), 바람, 팽이</td><td>4·5·6장</td></tr><tr><td>환경</td><td>높이맵 지형, 장애물 코스, 테이블 방</td><td>18장</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">MJCF 를 배우는 가장 빠른 길</div><div class="callout-body"><p>기본 에셋을 <strong>에디터</strong>로 열어 속성을 하나씩 바꿔 보는 것입니다. 34개 모두 짧고 주석이 달린 MJCF 입니다.</p></div></div>
+<h3 id="내-컬렉션">내 컬렉션<a class="anchor" href="#내-컬렉션">#</a></h3>
+<p>직접 만든 모델을 보관합니다(이 브라우저의 IndexedDB). 이름·태그·메모를 달 수 있고, <strong>전체 백업(zip)</strong> 과 <strong>복원</strong>으로 다른 PC 로 옮깁니다. 브라우저 데이터를 지우면 사라지므로 주기적으로 백업하세요.</p>
+<h3 id="온라인">온라인<a class="anchor" href="#온라인">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>출처</th><th>내용</th></tr></thead><tbody><tr><td><strong>MuJoCo Menagerie</strong></td><td>DeepMind 가 관리하는 고품질 로봇: Franka, UR5e, Kinova, Unitree Go2·G1, Shadow Hand …</td></tr><tr><td><strong>MuJoCo 공식 예제</strong></td><td><code>model/</code> 폴더 — 휴머노이드, 천, 복합 객체, 텐던 예제</td></tr><tr><td><strong>GitHub raw URL</strong></td><td>공개 저장소의 아무 MJCF</td></tr></tbody></table></div>
+<p>메인 XML 이 참조하는 <strong>메시·텍스처까지 자동으로</strong> 받습니다. Menagerie 는 보통 로봇만 있는 파일(<code>panda.xml</code>)과 바닥·조명이 포함된 <code>scene.xml</code> 이 있으니 <strong>scene.xml</strong> 을 메인으로 쓰세요(6장 include 관례).</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">https://raw.githubusercontent.com/&lt;사용자&gt;/&lt;저장소&gt;/&lt;브랜치&gt;/&lt;경로&gt;/model.xml</code></pre></div>
+<ul><li><code>github.com/.../blob/...</code> 이 아니라 <strong>raw</strong> 주소여야 합니다.</li><li>Git LFS 로 저장된 큰 메시는 포인터 텍스트만 내려올 수 있습니다 — 저장소 zip 을 받아 직접 여세요.</li></ul>
+<div class="callout callout-warn"><div class="callout-title">라이선스</div><div class="callout-body"><p>가져온 모델의 라이선스는 <strong>각 저장소의 라이선스</strong>를 따릅니다. Menagerie 는 모델마다 다르고 일부는 제조사 CAD 에서 파생되었습니다. 재배포·상업적 사용 전에 반드시 확인하세요.</p></div></div>
+<hr>
+<h2 id="2-urdf-mjcf">2. URDF → MJCF<a class="anchor" href="#2-urdf-mjcf">#</a></h2>
+<figure class="shot"><img src="../assets/img/urdf.jpg" alt="URDF 변환기"><figcaption>URDF → MJCF — 파일 업로드, 변환 옵션, 결과 코드와 미리보기</figcaption></figure>
+<p>변환은 MuJoCo 엔진에 <strong>내장된 URDF 파서</strong>로 컴파일한 뒤 <code>mj_saveLastXML</code> 로 저장하는 방식이라, 공식 <code>compile</code> 도구와 같은 결과를 냅니다. 여기에 바닥·조명·액추에이터 추가 같은 후처리를 더합니다.</p>
+<h3 id="업로드">업로드<a class="anchor" href="#업로드">#</a></h3>
+<ul><li>URDF 와 메시를 <strong>폴더째</strong> 또는 <strong>zip</strong> 으로. <code>package://패키지/meshes/x.stl</code> 경로는 업로드한 파일명과 자동 매칭됩니다.</li><li>메시는 STL·OBJ·MSH. <strong>DAE 는 MuJoCo 가 못 읽으므로</strong> CAD 임포트에서 변환하세요.</li><li><strong>xacro 는 먼저 URDF 로</strong>: <code>xacro robot.urdf.xacro &gt; robot.urdf</code></li></ul>
+<h3 id="옵션">옵션<a class="anchor" href="#옵션">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>옵션</th><th>언제</th></tr></thead><tbody><tr><td>바닥·조명 추가</td><td>바로 시뮬레이션하려면</td></tr><tr><td>베이스 고정 / 자유</td><td>로봇팔은 고정, 이동 로봇·휴머노이드는 자유(freejoint)</td></tr><tr><td>액추에이터 자동 생성</td><td>없음 / motor / position(kp, kv) / velocity</td></tr><tr><td>시각 메시 유지</td><td>URDF visual 을 보존 (기본 변환은 버림). 이때 시각 geom 은 충돌에서 빼기</td></tr><tr><td>고정 링크 병합 (fusestatic)</td><td>fixed 관절 링크를 부모에 합침. 그 프레임이 필요하면 끄기</td></tr><tr><td>관성 보정 (balanceinertia)</td><td><code>A + B &gt;= C</code> 오류가 날 때</td></tr></tbody></table></div>
+<h3 id="변환-후-체크리스트-11장-뷰어-5분-체크와-함께">변환 후 체크리스트 (11장 뷰어 5분 체크와 함께)<a class="anchor" href="#변환-후-체크리스트-11장-뷰어-5분-체크와-함께">#</a></h3>
+<ol><li><strong>각도 단위</strong>: 결과는 <code>&lt;compiler angle=&quot;radian&quot;/&gt;</code>. 직접 고칠 때 도로 쓰지 않기</li><li><strong>질량</strong>: <code>&lt;inertial&gt;</code> 이 없던 링크가 0 이거나 너무 작지 않은지</li><li><strong>충돌</strong>: collision 메시는 볼록 껍질 — 오목한 그리퍼 안쪽이 메워짐</li><li><strong>구동기</strong>: kp·forcerange 가 실물 사양과 맞는지. URDF <code>&lt;limit effort&gt;</code> 확인</li></ol>
+<hr>
+<h2 id="3-cad-임포트">3. CAD 임포트<a class="anchor" href="#3-cad-임포트">#</a></h2>
+<figure class="shot"><img src="../assets/img/cad.jpg" alt="CAD 임포트"><figcaption>CAD 임포트 — 데모 조립품. 파트를 링크로 묶고 관절 축과 기준점을 지정</figcaption></figure>
+<p>SolidWorks·Fusion 360·Inventor·FreeCAD 에서 내보낸 도면을 <strong>움직이는 모델</strong>로 조립합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>형식</th><th>비고</th></tr></thead><tbody><tr><td>STEP, IGES</td><td>어셈블리 트리 유지. 브라우저 안의 OpenCascade 로 메시화 (큰 파일은 시간이 걸림)</td></tr><tr><td>STL, OBJ, PLY, glTF/GLB, 3MF, DAE</td><td>메시</td></tr></tbody></table></div>
+<h3 id="진행-순서">진행 순서<a class="anchor" href="#진행-순서">#</a></h3>
+<ol><li><strong>단위</strong>(대부분 mm)와 <strong>좌표계</strong>(Y-up 이면 Z-up 으로 변환)를 고릅니다. 모델이 거대하거나 점처럼 작으면 단위, 누워 있으면 좌표계.</li><li><strong>함께 움직이는 파트를 묶어 링크(바디) 하나로.</strong> 볼트·브래킷·하우징이 모두 위팔에 붙어 있다면 한 링크.</li><li>링크마다 부모, 관절 종류(fixed/hinge/slide/ball/free), <strong>축</strong>, <strong>기준점</strong>, 범위, 질량 또는 밀도, 색, 충돌 형상을 지정합니다.</li><li><strong>MJCF 생성</strong> → 워크스페이스에 XML 과 <code>meshes/*.stl</code> 이 만들어집니다.</li></ol>
+<div class="callout callout-tip"><div class="callout-title">관절 기준점이 가장 중요합니다</div><div class="callout-body"><p>회전 관절은 <strong>축이 지나는 점</strong>이 정확해야 합니다. 3D 화면에서 샤프트·베어링·핀의 중심을 클릭하거나, 원통 부품의 바운딩박스 중심을 쓰세요. 생성 후 뷰어 슬라이더로 반드시 확인합니다.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>밀도 예 (kg/m³)</th><th></th></tr></thead><tbody><tr><td>알루미늄</td><td>2700</td></tr><tr><td>강철</td><td>7850</td></tr><tr><td>ABS / PLA</td><td>약 1050 / 1240</td></tr></tbody></table></div>
+<p>밀도로 질량을 내려면 메시가 <strong>닫힌(watertight)</strong> 형상이어야 합니다. 얇은 판·열린 표면은 질량을 직접 넣으세요.</p>
+<hr>
+<h2 id="4-도구-모음">4. 도구 모음<a class="anchor" href="#4-도구-모음">#</a></h2>
+<figure class="shot"><img src="../assets/img/tools.jpg" alt="도구 모음"><figcaption>도구 모음 — 관성·회전·단위·색상 변환과 모델·메시 분석기</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>도구</th><th>하는 일</th><th>이 강좌에서</th></tr></thead><tbody><tr><td>관성 계산기</td><td>상자·원기둥·구·캡슐·속 빈 원기둥 → <code>&lt;inertial&gt;</code> 한 줄</td><td>7장</td></tr><tr><td>회전 변환기</td><td>Euler ↔ 쿼터니언(<strong>w x y z</strong>) ↔ axis-angle ↔ 회전행렬</td><td>3장, 14장</td></tr><tr><td>단위 변환</td><td>길이·각도·질량·<strong>토크</strong>(kgf·cm → N·m)</td><td>5장 forcerange</td></tr><tr><td>색상 → rgba</td><td><code>#FF8800</code> → <code>rgba=&quot;1 0.533 0 1&quot;</code></td><td>14장</td></tr><tr><td>모델 분석기</td><td>질량·자유도 요약 + <strong>진단</strong>(질량 0, 범위 없는 관절, 큰 timestep, 극단적 질량비)</td><td>8장</td></tr><tr><td>메시 분석기</td><td>삼각형 수, 바운딩박스(단위 추정), 부피, 질량·관성</td><td>7장, CAD</td></tr></tbody></table></div>
+<div class="callout callout-info"><div class="callout-title">바운딩박스로 단위 추정</div><div class="callout-body"><p>메시 분석기의 바운딩박스가 0.3 이면 미터, 300 이면 밀리미터로 만들어졌을 가능성이 큽니다. mm 메시는 <code>&lt;mesh file=&quot;x.stl&quot; scale=&quot;0.001 0.001 0.001&quot;/&gt;</code> 로 줄입니다.</p></div></div>
+<div class="callout callout-task"><div class="callout-title">실습 — Menagerie 로봇 가져와 점검하기</div><div class="callout-body"><ol><li>라이브러리 → 온라인 → Menagerie 에서 <strong>Franka Emika Panda</strong>(또는 원하는 로봇)를 가져옵니다. 메인 파일이 <code>scene.xml</code> 인지 확인합니다.</li><li>뷰어 5분 체크(11장)를 합니다. geom 그룹 2 를 끄면 무엇이 남나요?</li><li>모델 분석기를 돌려 경고가 있는지 봅니다.</li><li>에디터에서 <code>&lt;include file=&quot;panda.xml&quot;/&gt;</code> 구조를 확인하고, scene.xml 에 17장의 블록을 하나 추가해 보세요.</li><li>플레이그라운드에서 제어 탭 슬라이더로 팔을 움직여 블록을 밀어 봅니다.</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>라이브러리 세 탭의 용도와, Menagerie 의 scene.xml 관례를 안다.</li><li>URDF 변환 옵션(베이스 고정/자유, fusestatic, 시각 메시)과 변환 후 체크리스트를 안다.</li><li>CAD 임포트에서 링크 묶기와 관절 기준점의 중요성을 안다.</li><li>도구 모음 6가지를 언제 쓰는지 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch19.html"><span>이전</span>컨트롤러 스크립트</a><a class="pager-next" href="ch21.html"><span>다음</span>프로젝트 1 — 궤도 차량 자율 주행</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#모델을-얻는-네-가지-길">모델을 얻는 네 가지 길</a><a class="toc-l2" href="#1-에셋-라이브러리">1. 에셋 라이브러리</a><a class="toc-l3" href="#기본-에셋-34종">기본 에셋 (34종)</a><a class="toc-l3" href="#내-컬렉션">내 컬렉션</a><a class="toc-l3" href="#온라인">온라인</a><a class="toc-l2" href="#2-urdf-mjcf">2. URDF → MJCF</a><a class="toc-l3" href="#업로드">업로드</a><a class="toc-l3" href="#옵션">옵션</a><a class="toc-l3" href="#변환-후-체크리스트-11장-뷰어-5분-체크와-함께">변환 후 체크리스트 (11장 뷰어 5분 체크와 함께)</a><a class="toc-l2" href="#3-cad-임포트">3. CAD 임포트</a><a class="toc-l3" href="#진행-순서">진행 순서</a><a class="toc-l2" href="#4-도구-모음">4. 도구 모음</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

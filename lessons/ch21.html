@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21. 프로젝트 1 — 궤도 차량 자율 주행 · MuJoCo Studio 강좌</title>
+<meta name="description" content="차동 조향 궤도 차량을 키보드·자이로 보정·속도 PI·웨이포인트 순으로 제어합니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" class="active" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch21">
+  <div class="lesson-head">
+    <div class="crumbs">PART 6 프로젝트와 확장 &middot; 약 40분</div>
+    <h1><span class="lesson-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</h1>
+    <p class="lede">차동 조향 궤도 차량을 키보드·자이로 보정·속도 PI·웨이포인트 순으로 제어합니다.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="프로젝트-목표">프로젝트 목표<a class="anchor" href="#프로젝트-목표">#</a></h2>
+<p>라이브러리의 <strong>궤도형 구동부 (크롤러)</strong> 모델로, 키보드 운전 → 방향 유지 → 정속 주행 → 경로 추종 → 미션까지 <strong>제어기를 한 층씩 쌓아</strong> 자율 주행을 완성합니다. 지금까지 배운 MJCF 읽기(PART 2·4), 플레이그라운드 관찰(12장), 스크립트 패턴(19장)을 모두 씁니다.</p>
+<figure class="shot"><img src="../assets/img/tracked-drive.jpg" alt="궤도형 구동부"><figcaption>궤도형 구동부 — 알루미늄 프레임, 뒤쪽 모터 2개, 좌우 고무 궤도</figcaption></figure>
+<hr>
+<h2 id="1단계-모델-해부-mjcf-를-읽는다">1단계 — 모델 해부: MJCF 를 읽는다<a class="anchor" href="#1단계-모델-해부-mjcf-를-읽는다">#</a></h2>
+<p>라이브러리에서 <strong>에디터</strong>로 엽니다. 이 모델은 3D 메시(GLB)를 분석해 치수를 재고 <strong>기본 형상으로 다시 만든</strong> 것입니다. 핵심 부분만 보면:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;option timestep=&quot;0.002&quot; integrator=&quot;implicitfast&quot; cone=&quot;elliptic&quot; impratio=&quot;5&quot;/&gt;
+
+&lt;default&gt;
+  &lt;geom contype=&quot;0&quot; conaffinity=&quot;0&quot; density=&quot;0&quot;/&gt;          &lt;!-- 기본: 충돌·질량 없음 (장식) --&gt;
+  &lt;default class=&quot;tread&quot;&gt;                                   &lt;!-- 바퀴 접지면만 충돌 --&gt;
+    &lt;geom contype=&quot;1&quot; conaffinity=&quot;0&quot; group=&quot;2&quot; friction=&quot;1.2 0.01 0.001&quot; mass=&quot;0.6&quot; condim=&quot;4&quot;/&gt;
+  &lt;/default&gt;
+  &lt;default class=&quot;wheel&quot;&gt;&lt;joint axis=&quot;0 1 0&quot; damping=&quot;0.02&quot; armature=&quot;0.01&quot;/&gt;&lt;/default&gt;
+&lt;/default&gt;
+
+&lt;body name=&quot;chassis&quot; pos=&quot;0 0 0.002&quot;&gt;
+  &lt;freejoint/&gt;
+  &lt;inertial pos=&quot;0 0 0.2&quot; mass=&quot;18&quot; diaginertia=&quot;1.1 1.6 2.4&quot;/&gt;   &lt;!-- 차체 질량은 직접 --&gt;
+  ...
+  &lt;body name=&quot;left_sprocket&quot; pos=&quot;-0.365 0.36 0.135&quot;&gt;
+    &lt;joint name=&quot;left_sprocket_spin&quot; class=&quot;wheel&quot;/&gt;
+    &lt;geom class=&quot;tread&quot; type=&quot;cylinder&quot; size=&quot;0.135 0.06&quot; zaxis=&quot;0 1 0&quot;/&gt;
+  &lt;/body&gt;
+  &lt;!-- left_idler, left_road1, left_road2 도 같은 형식 --&gt;
+&lt;/body&gt;
+
+&lt;equality&gt;   &lt;!-- 같은 쪽 바퀴 4개를 하나처럼: 궤도 벨트 흉내 --&gt;
+  &lt;joint joint1=&quot;left_idler_spin&quot; joint2=&quot;left_sprocket_spin&quot; polycoef=&quot;0 1 0 0 0&quot; solref=&quot;0.005 1&quot;/&gt;
+  ...
+&lt;/equality&gt;
+
+&lt;actuator&gt;
+  &lt;velocity name=&quot;left_drive&quot;  joint=&quot;left_sprocket_spin&quot;  kv=&quot;25&quot; ctrlrange=&quot;-12 12&quot; forcerange=&quot;-60 60&quot;/&gt;
+  &lt;velocity name=&quot;right_drive&quot; joint=&quot;right_sprocket_spin&quot; kv=&quot;25&quot; ctrlrange=&quot;-12 12&quot; forcerange=&quot;-60 60&quot;/&gt;
+&lt;/actuator&gt;
+
+&lt;sensor&gt;
+  &lt;framepos    name=&quot;chassis_pos&quot; objtype=&quot;body&quot; objname=&quot;chassis&quot;/&gt;   &lt;!-- [0..2] --&gt;
+  &lt;velocimeter name=&quot;chassis_vel&quot; site=&quot;imu&quot;/&gt;                         &lt;!-- [3..5], [3] = 전진 --&gt;
+  &lt;gyro        name=&quot;chassis_gyro&quot; site=&quot;imu&quot;/&gt;                        &lt;!-- [6..8], [8] = yaw rate --&gt;
+  &lt;jointvel    name=&quot;left_speed&quot;  joint=&quot;left_sprocket_spin&quot;/&gt;         &lt;!-- [9] --&gt;
+  &lt;jointvel    name=&quot;right_speed&quot; joint=&quot;right_sprocket_spin&quot;/&gt;        &lt;!-- [10] --&gt;
+&lt;/sensor&gt;</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>설계 결정</th><th>배운 장</th><th>이유</th></tr></thead><tbody><tr><td>기본 geom 을 충돌·질량 없음으로</td><td>7장</td><td>프레임·모터 등 장식 수십 개가 충돌 계산에 끼지 않게</td></tr><tr><td>바퀴만 <code>contype=1 conaffinity=0</code></td><td>4장</td><td>바퀴끼리·차체와는 안 부딪히고 <strong>바닥·장애물(기본 1,1)과만</strong> 충돌</td></tr><tr><td>차체 <code>&lt;inertial&gt;</code> 직접</td><td>7장</td><td>실물 무게 18 kg 과 무게중심</td></tr><tr><td><code>cone=&quot;elliptic&quot; impratio=&quot;5&quot;</code></td><td>4장</td><td>궤도 마찰을 정확히, 미끄럼 줄이기</td></tr><tr><td>equality + <code>solref=&quot;0.005 1&quot;</code></td><td>5장</td><td>진짜 벨트 대신 바퀴 4개를 단단히 묶음</td></tr><tr><td>velocity 구동기 kv 25, ±60 N·m</td><td>5장</td><td>ctrl = 궤도 각속도(rad/s)</td></tr><tr><td><code>studio:track</code></td><td>12장</td><td>바퀴 둘레에 흘러가는 벨트를 <strong>그리기만</strong> 함</td></tr></tbody></table></div>
+<div class="callout callout-info"><div class="callout-title">실제 궤도는 어디에?</div><div class="callout-body"><p>물리적으로는 <strong>바퀴 4개가 땅을 딛고</strong> 있을 뿐입니다. 벨트 그림(studio:track)은 렌더링이고, 벨트의 효과(같은 쪽이 함께 돈다)는 equality 가 냅니다. 이런 <strong>근사</strong>가 시뮬레이션을 빠르고 안정하게 합니다.</p></div></div>
+<h3 id="차동-조향-공식">차동 조향 공식<a class="anchor" href="#차동-조향-공식">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">왼쪽 궤도 = (v − ω·W/2) / R        R = 0.135 m (바퀴 반지름)
+오른쪽 궤도 = (v + ω·W/2) / R      W = 0.72 m (유효 궤도 간격, 미끄럼 포함)</code></pre></div>
+<p>Studio 의 궤도 템플릿들은 모두 이 공식을 <code>drive(data, v, w)</code> 도우미로 씁니다. 궤도 차량은 회전할 때 궤도가 옆으로 <strong>미끄러지므로</strong> 기하학적 간격(0.72 m 보다 좁은 실제 궤도 중심 간격)이 아닌 <strong>실험으로 맞춘 유효 간격</strong>을 씁니다.</p>
+<hr>
+<h2 id="2단계-손으로-몰기">2단계 — 손으로 몰기<a class="anchor" href="#2단계-손으로-몰기">#</a></h2>
+<ol><li>플레이그라운드 <strong>제어</strong> 탭에서 left_drive / right_drive 를 같은 값 → 직진, 반대 값 → 제자리 회전.</li><li>스크립트 → <strong>궤도 차량: 키보드 조종</strong> 템플릿 → 적용 → 뷰 클릭 → W/A/S/D, Shift 로 빠르게.</li><li>장면의 턱·경사로·울퉁불퉁한 잔디 구역을 지나 보세요. 그래프에 <code>chassis_vel[0]</code> 을 띄우면 오르막에서 속도가 떨어지는 것이 보입니다.</li></ol>
+<h2 id="3단계-방향-유지-자이로-pd">3단계 — 방향 유지 (자이로 PD)<a class="anchor" href="#3단계-방향-유지-자이로-pd">#</a></h2>
+<p>템플릿 <strong>궤도 차량: 직진 유지 (자이로 보정)</strong> 은 &quot;왼쪽 모터가 15 % 약하다&quot;는 외란을 일부러 넣습니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">const CLOSED_LOOP = true, MISMATCH = 0.85;
+const SPEED = 0.8, KP = 3.0, KD = 0.3, LANE_K = 1.0;
+function control(model, data, t) {
+  if (model.nu !== 2) return;
+  const q = data.qpos, th = yaw(q);
+  const ref = CLOSED_LOOP ? clamp(-LANE_K * q[1], -0.5, 0.5) : 0;   // 옆으로 밀리면 차선 쪽을 향함
+  const w = CLOSED_LOOP ? KP * wrap(ref - th) - KD * data.sensordata[8] : 0;
+  drive(data, t &lt; 0.5 ? 0 : SPEED, w);
+  data.ctrl[0] *= MISMATCH;   // 약한 왼쪽 모터 (외란)
+}</code></pre></div>
+<ul><li><code>yaw(q)</code> : free 관절 쿼터니언 <code>qpos[3..6]</code> 에서 방향각을 꺼냅니다(3장).</li><li>방향 오차에 비례(P) + 자이로 각속도로 감쇠(D).</li><li>차선 복귀: y 가 벗어나면 차선 쪽을 향하도록 목표 방향을 기울임 — <strong>바깥 고리(위치) → 안쪽 고리(방향)</strong> 의 계층 제어.</li></ul>
+<p><code>CLOSED_LOOP = false</code> 로 바꿔 비교하세요. 보정 없이는 10초에 약 1 m 옆으로 벗어납니다.</p>
+<h2 id="4단계-정속-주행-속도-pi">4단계 — 정속 주행 (속도 PI)<a class="anchor" href="#4단계-정속-주행-속도-pi">#</a></h2>
+<p>템플릿 <strong>궤도 차량: 정속 주행 (속도 PI 제어)</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">궤도 속도 = 목표/R (앞먹임) + KP·오차 + KI·∫오차</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>항</th><th>역할</th></tr></thead><tbody><tr><td>앞먹임 <code>TARGET / R</code></td><td>평지에서 필요한 궤도 속도를 미리 넣음</td></tr><tr><td><code>KP·e</code></td><td>오차에 즉시 반응</td></tr><tr><td><code>KI·∫e</code></td><td>오르막처럼 <strong>계속되는</strong> 저항을 이김 (18장 로버가 이론보다 느렸던 이유를 해결)</td></tr><tr><td>적분 포화 방지</td><td>적분값을 제한해 장애물에 막혔다 풀릴 때 튀어나가지 않게</td></tr></tbody></table></div>
+<p><code>KI = 0</code> 으로 두고 경사로를 오르며 <code>chassis_vel[0]</code> 그래프를 비교해 보세요.</p>
+<h2 id="5단계-경로-추종-웨이포인트">5단계 — 경로 추종 (웨이포인트)<a class="anchor" href="#5단계-경로-추종-웨이포인트">#</a></h2>
+<p>템플릿 <strong>궤도 차량: 웨이포인트 따라가기</strong>: 목표점 방향과 현재 방향의 차이로 회전하고, 오차가 크면 제자리에서 먼저 돕니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">const err = wrap(Math.atan2(gy - y, gx - x) - th);
+const v = Math.abs(err) &gt; 0.5 ? 0 : SPEED * Math.cos(err) * Math.min(1, dist / 0.6 + 0.2);
+drive(data, v, clamp(KP * err, -1.5, 1.5));</code></pre></div>
+<p><code>POINTS</code> 를 바꿔 장애물을 피해 도는 경로를 만들어 보세요. <strong>슬라럼</strong> 템플릿은 목표 방향을 사인파로 흔드는 변형입니다.</p>
+<hr>
+<h2 id="6단계-내-미션-만들기-과제">6단계 — 내 미션 만들기 (과제)<a class="anchor" href="#6단계-내-미션-만들기-과제">#</a></h2>
+<p>위 층들을 조합해 다음 미션을 수행하는 스크립트를 직접 작성하세요(19장 상태 기계 패턴).</p>
+<ol><li>출발점에서 <strong>정속 0.5 m/s</strong> 로 경사로를 넘어 (2, 0) 까지</li><li>제자리에서 90° 회전 (자이로 적분 또는 yaw 로 판정)</li><li>(2, −2) → (0, −2) → (0, 0) 웨이포인트 순회</li><li>출발점에 돌아오면 정지하고 <code>console.log(&#x27;완료&#x27;, t)</code></li><li>걸린 시간과 최대 경로 이탈(웨이포인트 사이 직선에서 벗어난 거리)을 기록해 비교</li></ol>
+<h3 id="확장-장애물-감지">확장: 장애물 감지<a class="anchor" href="#확장-장애물-감지">#</a></h3>
+<p>MJCF 에디터에서 차체 앞에 거리 센서를 추가해 봅니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;!-- chassis 바디 안, 앞쪽 끝 --&gt;
+&lt;site name=&quot;front_ray&quot; pos=&quot;0.45 0 0.2&quot; zaxis=&quot;1 0 0&quot; size=&quot;0.01&quot;/&gt;
+&lt;!-- &lt;sensor&gt; 맨 끝에 (기존 인덱스가 안 바뀌도록) --&gt;
+&lt;rangefinder name=&quot;front_dist&quot; site=&quot;front_ray&quot;/&gt;   &lt;!-- sensordata[11] --&gt;</code></pre></div>
+<p><code>rangefinder</code> 는 site 의 <strong>z 축</strong> 방향으로 가장 가까운 geom 까지 거리를 재고, 없으면 −1 을 냅니다. 0.6 m 안에 장애물이 있으면 멈추거나 돌아가는 규칙을 미션에 넣어 보세요.</p>
+<div class="callout callout-warn"><div class="callout-title">센서는 맨 끝에 추가</div><div class="callout-body"><p>센서를 중간에 끼우면 뒤 센서들의 인덱스가 밀려 기존 템플릿이 모두 엉뚱한 값을 읽습니다(3장 &quot;인덱스를 외우지 마세요&quot;).</p></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>궤도 차량 MJCF 의 근사(바퀴 + equality + 그림 벨트)를 설명할 수 있다.</li><li>차동 조향 공식과 유효 궤도 간격의 의미를 안다.</li><li>방향 PD, 속도 PI(+앞먹임, 적분 포화 방지), 웨이포인트 추종을 계층으로 쌓을 수 있다.</li><li>rangefinder 를 추가하고 센서 인덱스를 관리할 수 있다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch20.html"><span>이전</span>모델 가져오기와 도구 모음</a><a class="pager-next" href="ch22.html"><span>다음</span>프로젝트 2 — 로봇 거북이</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#프로젝트-목표">프로젝트 목표</a><a class="toc-l2" href="#1단계-모델-해부-mjcf-를-읽는다">1단계 — 모델 해부: MJCF 를 읽는다</a><a class="toc-l3" href="#차동-조향-공식">차동 조향 공식</a><a class="toc-l2" href="#2단계-손으로-몰기">2단계 — 손으로 몰기</a><a class="toc-l2" href="#3단계-방향-유지-자이로-pd">3단계 — 방향 유지 (자이로 PD)</a><a class="toc-l2" href="#4단계-정속-주행-속도-pi">4단계 — 정속 주행 (속도 PI)</a><a class="toc-l2" href="#5단계-경로-추종-웨이포인트">5단계 — 경로 추종 (웨이포인트)</a><a class="toc-l2" href="#6단계-내-미션-만들기-과제">6단계 — 내 미션 만들기 (과제)</a><a class="toc-l3" href="#확장-장애물-감지">확장: 장애물 감지</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuJoCo Studio 강좌</title>
+<meta name="description" content="MuJoCo 의 개념과 기술적 접근부터 MJCF 직접 작성 실습, 브라우저 도구 MuJoCo Studio 로 시뮬레이션·제어·프로젝트까지 다루는 한국어 강좌.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="assets/js/theme.js"></script>
+</head>
+<body class="home">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">MuJoCo &middot; MJCF &middot; WebAssembly &middot; 브라우저 시뮬레이션</div>
+    <h1>MuJoCo <span class="h1-accent">Studio</span> 강좌</h1>
+    <p class="hero-lede">
+      로봇 연구와 강화학습에서 가장 널리 쓰이는 물리 엔진 <b>MuJoCo</b> 를,
+      설치 없이 브라우저에서 돌아가는 <b>MuJoCo Studio</b> 로 배웁니다.
+      엔진이 안에서 무엇을 계산하는지부터 시작해, <b>MJCF 파일을 한 줄씩 직접 써서</b>
+      진자·카트폴·로봇팔·이동 로봇을 만들고, 스크립트로 제어하고, 프로젝트로 완성하는
+      23개 챕터 강좌입니다.
+    </p>
+    <div class="hero-cta">
+      <a class="btn primary" href="lessons/ch01.html">강좌 시작하기</a>
+      <a class="btn" href="lessons/ch14.html">MJCF 실습 바로가기</a>
+      <a class="btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="btn" href="examples/index.html">실습 예제 파일</a>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-text"><span id="progText">0 / 23 챕터 완료</span>
+      <button class="link-btn" id="resetProg" type="button">진행률 초기화</button></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="hero-canvas-wrap hero-img-wrap"><img src="assets/img/hero.jpg" alt="MuJoCo Studio 플레이그라운드의 궤도 거북이"></div>
+    <div class="hero-art-cap">MuJoCo Studio 플레이그라운드 — 배 아래 궤도로 달리는 로봇 거북이 (22장)</div>
+  </div>
+</header>
+
+<section class="facts">
+  <div class="fact"><div class="fact-n">0</div><div class="fact-l">설치할 것 (브라우저만)</div></div>
+  <div class="fact"><div class="fact-n">6</div><div class="fact-l">직접 써 보는 MJCF 예제</div></div>
+  <div class="fact"><div class="fact-n">34</div><div class="fact-l">Studio 내장 모델</div></div>
+  <div class="fact"><div class="fact-n">4.1</div><div class="fact-l">기준 MuJoCo WASM 판</div></div>
+</section>
+
+<section class="roadmap">
+  <h2>학습 로드맵</h2>
+  <div class="road">
+    <div class="road-step"><b>1</b><span>MuJoCo 개념</span></div>
+    <div class="road-step"><b>2</b><span>기술적 접근</span></div>
+    <div class="road-step"><b>3</b><span>Studio 기본</span></div>
+    <div class="road-step"><b>4</b><span>MJCF 작성 실습</span></div>
+    <div class="road-step"><b>5</b><span>제어 &amp; 가져오기</span></div>
+    <div class="road-step"><b>6</b><span>프로젝트</span></div>
+  </div>
+</section>
+
+<section class="curriculum">
+  <h2>커리큘럼</h2>
+  <section class="part"><header class="part-head"><div class="part-no">PART 1</div><div><h3>MuJoCo 이해하기</h3><p>MuJoCo 가 무엇이고 안에서 무슨 계산을 하는지 — 시간 적분, 일반화 좌표, 소프트 접촉, 구동기 모델을 개념부터 잡습니다.</p></div></header><div class="part-list"><a class="lesson-card" href="lessons/ch01.html" data-slug="ch01"><div class="lc-no">01</div><div class="lc-main"><div class="lc-title">MuJoCo란 무엇인가</div><div class="lc-sum">다관절·접촉 동역학 엔진 MuJoCo 의 탄생 배경, 설계 철학, 다른 물리 엔진과의 차이, 쓰이는 곳을 정리합니다.</div><div class="lc-meta"><span class="lc-min">20분</span><span class="tag">개요</span><span class="tag">역사</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch02.html" data-slug="ch02"><div class="lc-no">02</div><div class="lc-main"><div class="lc-title">시뮬레이션 루프와 시간 적분</div><div class="lc-sum">mj_step 한 번에 일어나는 계산 순서, 운동 방정식, timestep 과 적분기(Euler·implicitfast·RK4)의 선택 기준.</div><div class="lc-meta"><span class="lc-min">30분</span><span class="tag">mj_step</span><span class="tag">적분기</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch03.html" data-slug="ch03"><div class="lc-no">03</div><div class="lc-main"><div class="lc-title">MjModel·MjData와 일반화 좌표</div><div class="lc-sum">변하지 않는 모델과 변하는 상태의 분리, qpos·qvel 의 크기와 배치, 바디 트리와 좌표 프레임, 쿼터니언.</div><div class="lc-meta"><span class="lc-min">30분</span><span class="tag">qpos</span><span class="tag">좌표계</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch04.html" data-slug="ch04"><div class="lc-no">04</div><div class="lc-main"><div class="lc-title">접촉과 제약: 소프트 제약 모델</div><div class="lc-sum">MuJoCo 가 접촉을 &#x27;조금 파고드는 부드러운 제약&#x27;으로 푸는 방식과 solref·solimp·condim·마찰 원뿔의 의미.</div><div class="lc-meta"><span class="lc-min">35분</span><span class="tag">접촉</span><span class="tag">solref</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch05.html" data-slug="ch05"><div class="lc-no">05</div><div class="lc-main"><div class="lc-title">구동기·센서·텐던·등식 구속</div><div class="lc-sum">force = gain·ctrl + bias 로 통일된 구동기 모델, 센서 데이터의 배치, 텐던과 equality 로 만드는 기구.</div><div class="lc-meta"><span class="lc-min">30분</span><span class="tag">actuator</span><span class="tag">sensor</span></div></div><div class="lc-check" aria-hidden="true"></div></a></div></section><section class="part"><header class="part-head"><div class="part-no">PART 2</div><div><h3>기술적 접근</h3><p>MJCF 문법, 질량·관성·충돌 형상 설계, 안정적인 시뮬레이션의 조건, 모델을 단계적으로 키우고 검증하는 방법론.</p></div></header><div class="part-list"><a class="lesson-card" href="lessons/ch06.html" data-slug="ch06"><div class="lc-no">06</div><div class="lc-main"><div class="lc-title">MJCF 문법 완전 정리</div><div class="lc-sum">MJCF 의 최상위 요소, 바디 트리 문법, default 클래스 상속, compiler 옵션, include 로 파일 나누기.</div><div class="lc-meta"><span class="lc-min">35분</span><span class="tag">MJCF</span><span class="tag">문법</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch07.html" data-slug="ch07"><div class="lc-no">07</div><div class="lc-main"><div class="lc-title">질량·관성·충돌 형상 설계</div><div class="lc-sum">geom 으로부터 질량을 얻는 법, inertial 을 직접 주는 법, 시각용과 충돌용 형상을 나누는 법.</div><div class="lc-meta"><span class="lc-min">30분</span><span class="tag">관성</span><span class="tag">충돌</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch08.html" data-slug="ch08"><div class="lc-no">08</div><div class="lc-main"><div class="lc-title">안정적인 시뮬레이션의 조건</div><div class="lc-sum">모델이 터지거나 떨리거나 뚫고 지나가는 원인과 처방 — timestep, armature, damping, 질량비, 솔버 설정.</div><div class="lc-meta"><span class="lc-min">30분</span><span class="tag">안정성</span><span class="tag">디버깅</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch09.html" data-slug="ch09"><div class="lc-no">09</div><div class="lc-main"><div class="lc-title">모델 개발 워크플로</div><div class="lc-sum">기구학 → 정역학 → 동역학 → 제어 순서로 모델을 키우며 검증하는 방법, 실물과 맞추는 관점.</div><div class="lc-meta"><span class="lc-min">25분</span><span class="tag">방법론</span><span class="tag">검증</span></div></div><div class="lc-check" aria-hidden="true"></div></a></div></section><section class="part"><header class="part-head"><div class="part-no">PART 3</div><div><h3>MuJoCo Studio 기본</h3><p>설치 없이 브라우저에서 돌아가는 MuJoCo Studio 의 워크스페이스, 뷰어, 플레이그라운드, MJCF 에디터를 익힙니다.</p></div></header><div class="part-list"><a class="lesson-card" href="lessons/ch10.html" data-slug="ch10"><div class="lc-no">10</div><div class="lc-main"><div class="lc-title">MuJoCo Studio 시작하기</div><div class="lc-sum">Studio 의 화면 구성, 워크스페이스·자동 저장·내보내기, 파일 경로 규칙, 단축키.</div><div class="lc-meta"><span class="lc-min">20분</span><span class="tag">Studio</span><span class="tag">워크스페이스</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch11.html" data-slug="ch11"><div class="lc-no">11</div><div class="lc-main"><div class="lc-title">뷰어로 모델 검사하기</div><div class="lc-sum">모델 정보·트리·속성, 관절 슬라이더로 기구학 확인, 보기 옵션으로 COM·관절 축·충돌 형상 보기.</div><div class="lc-meta"><span class="lc-min">20분</span><span class="tag">뷰어</span><span class="tag">검사</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch12.html" data-slug="ch12"><div class="lc-no">12</div><div class="lc-main"><div class="lc-title">플레이그라운드: 시뮬레이션과 관찰</div><div class="lc-sum">재생 제어, 액추에이터 조종, 바디 끌기, 물리 옵션 실험, 실시간 그래프, CSV 기록.</div><div class="lc-meta"><span class="lc-min">30분</span><span class="tag">플레이그라운드</span><span class="tag">그래프</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch13.html" data-slug="ch13"><div class="lc-no">13</div><div class="lc-main"><div class="lc-title">MJCF 에디터 사용법</div><div class="lc-sum">파일 목록, 적용·자동 적용, 스니펫, 요소 레퍼런스, 오류 콘솔 읽기, 정규화와 내보내기.</div><div class="lc-meta"><span class="lc-min">20분</span><span class="tag">에디터</span></div></div><div class="lc-check" aria-hidden="true"></div></a></div></section><section class="part"><header class="part-head"><div class="part-no">PART 4</div><div><h3>MJCF 파일 만들기 실습</h3><p>빈 파일에서 시작해 떨어지는 상자, 진자, 카트폴, 로봇팔, 이동 로봇까지 — MJCF 를 한 줄씩 직접 써서 완성합니다.</p></div></header><div class="part-list"><a class="lesson-card" href="lessons/ch14.html" data-slug="ch14"><div class="lc-no">14</div><div class="lc-main"><div class="lc-title">실습 1 — 첫 MJCF: 떨어지는 물체</div><div class="lc-sum">빈 파일에서 시작해 바닥·조명·상자·구를 만들고, 마찰과 반발을 바꿔 보며 MJCF 의 뼈대를 익힙니다.</div><div class="lc-meta"><span class="lc-min">35분</span><span class="tag">실습</span><span class="tag">geom</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch15.html" data-slug="ch15"><div class="lc-no">15</div><div class="lc-main"><div class="lc-title">실습 2 — 관절: 단진자와 이중 진자</div><div class="lc-sum">hinge 관절로 진자를 만들고, 주기를 이론값과 비교하고, 이중 진자로 혼돈을 관찰합니다.</div><div class="lc-meta"><span class="lc-min">35분</span><span class="tag">실습</span><span class="tag">joint</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch16.html" data-slug="ch16"><div class="lc-no">16</div><div class="lc-main"><div class="lc-title">실습 3 — 구동기와 센서: 카트폴</div><div class="lc-sum">slide·hinge 관절, motor 구동기, 센서를 붙여 카트폴을 만들고 스크립트로 세워 봅니다.</div><div class="lc-meta"><span class="lc-min">40분</span><span class="tag">실습</span><span class="tag">actuator</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch17.html" data-slug="ch17"><div class="lc-no">17</div><div class="lc-main"><div class="lc-title">실습 4 — default 클래스로 로봇팔</div><div class="lc-sum">default 클래스로 속성을 묶어 3축 로봇팔과 그리퍼를 만들고, 키프레임과 position 서보를 붙입니다.</div><div class="lc-meta"><span class="lc-min">45분</span><span class="tag">실습</span><span class="tag">default</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch18.html" data-slug="ch18"><div class="lc-no">18</div><div class="lc-main"><div class="lc-title">실습 5 — 이동 로봇과 환경 꾸미기</div><div class="lc-sum">free 관절, 바퀴·캐스터, 텍스처·재질·카메라·하늘, 장애물과 경사로로 완성된 장면을 만듭니다.</div><div class="lc-meta"><span class="lc-min">45분</span><span class="tag">실습</span><span class="tag">asset</span></div></div><div class="lc-check" aria-hidden="true"></div></a></div></section><section class="part"><header class="part-head"><div class="part-no">PART 5</div><div><h3>제어와 모델 가져오기</h3><p>컨트롤러 스크립트로 로봇을 움직이고, URDF·CAD·Menagerie 로 남이 만든 모델을 가져와 다듬습니다.</p></div></header><div class="part-list"><a class="lesson-card" href="lessons/ch19.html" data-slug="ch19"><div class="lc-no">19</div><div class="lc-main"><div class="lc-title">컨트롤러 스크립트</div><div class="lc-sum">control(model, data, t) API, 개루프·PD·제어 주기·상태 기계·키보드 조종 패턴.</div><div class="lc-meta"><span class="lc-min">35분</span><span class="tag">스크립트</span><span class="tag">제어</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch20.html" data-slug="ch20"><div class="lc-no">20</div><div class="lc-main"><div class="lc-title">모델 가져오기와 도구 모음</div><div class="lc-sum">URDF 변환, CAD 조립, Menagerie 가져오기, 메시·텍스처·스킨, 모델 분석기와 계산기.</div><div class="lc-meta"><span class="lc-min">35분</span><span class="tag">URDF</span><span class="tag">CAD</span></div></div><div class="lc-check" aria-hidden="true"></div></a></div></section><section class="part"><header class="part-head"><div class="part-no">PART 6</div><div><h3>프로젝트와 확장</h3><p>궤도 차량 자율 주행과 로봇 거북이 프로젝트로 전 과정을 묶고, 파이썬 MuJoCo 로 이어 가는 길을 봅니다.</p></div></header><div class="part-list"><a class="lesson-card" href="lessons/ch21.html" data-slug="ch21"><div class="lc-no">21</div><div class="lc-main"><div class="lc-title">프로젝트 1 — 궤도 차량 자율 주행</div><div class="lc-sum">차동 조향 궤도 차량을 키보드·자이로 보정·속도 PI·웨이포인트 순으로 제어합니다.</div><div class="lc-meta"><span class="lc-min">40분</span><span class="tag">프로젝트</span><span class="tag">궤도</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch22.html" data-slug="ch22"><div class="lc-no">22</div><div class="lc-main"><div class="lc-title">프로젝트 2 — 로봇 거북이</div><div class="lc-sum">4족 보행 걸음 설계, 잔디 위 발자국, 배 아래 궤도로 달리는 궤도 거북이까지 모델을 진화시킵니다.</div><div class="lc-meta"><span class="lc-min">40분</span><span class="tag">프로젝트</span><span class="tag">보행</span></div></div><div class="lc-check" aria-hidden="true"></div></a><a class="lesson-card" href="lessons/ch23.html" data-slug="ch23"><div class="lc-no">23</div><div class="lc-main"><div class="lc-title">파이썬 MuJoCo로 이어가기 · 용어집</div><div class="lc-sum">Studio 에서 만든 모델을 파이썬 mujoco 로 돌리고 분석하는 법, 그리고 강좌 전체 용어집.</div><div class="lc-meta"><span class="lc-min">30분</span><span class="tag">Python</span><span class="tag">용어집</span></div></div><div class="lc-check" aria-hidden="true"></div></a></div></section>
+</section>
+
+<footer class="site-foot">
+  <p>MuJoCo Studio 는 공식 MuJoCo WebAssembly 빌드(<code>@mujoco/mujoco</code>)를 브라우저에서 그대로 돌리는 도구입니다.
+  강좌의 개념 설명은 MuJoCo 공식 문서를, 화면 설명은 MuJoCo Studio 의 실제 기능을 근거로 작성했습니다.
+  예제 MJCF 와 파이썬 스크립트는 모두 실제로 컴파일·실행해 확인했습니다.</p>
+  <p class="foot-links">
+    <a href="https://samcho93.github.io/mujoco-studio/" target="_blank" rel="noopener">MuJoCo Studio</a>
+    <a href="https://github.com/samcho93/mujoco-studio" target="_blank" rel="noopener">Studio 저장소</a>
+    <a href="https://mujoco.readthedocs.io/" target="_blank" rel="noopener">MuJoCo 공식 문서</a>
+    <a href="https://github.com/google-deepmind/mujoco" target="_blank" rel="noopener">MuJoCo GitHub</a>
+    <a href="https://github.com/google-deepmind/mujoco_menagerie" target="_blank" rel="noopener">MuJoCo Menagerie</a>
+  </p>
+</footer>
+
+</main>
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>

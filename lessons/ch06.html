@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06. MJCF 문법 완전 정리 · MuJoCo Studio 강좌</title>
+<meta name="description" content="MJCF 의 최상위 요소, 바디 트리 문법, default 클래스 상속, compiler 옵션, include 로 파일 나누기.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" class="active" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch06">
+  <div class="lesson-head">
+    <div class="crumbs">PART 2 기술적 접근 &middot; 약 35분</div>
+    <h1><span class="lesson-no">06</span>MJCF 문법 완전 정리</h1>
+    <p class="lede">MJCF 의 최상위 요소, 바디 트리 문법, default 클래스 상속, compiler 옵션, include 로 파일 나누기.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="mjcf-한눈에">MJCF 한눈에<a class="anchor" href="#mjcf-한눈에">#</a></h2>
+<p>MJCF(MuJoCo XML Format)는 MuJoCo 모델을 적는 XML 입니다. 최상위 태그는 <code>&lt;mujoco&gt;</code> 하나이고, 그 아래에 <strong>섹션</strong>들이 옵니다. 순서는 자유지만 아래 순서로 쓰면 읽기 좋습니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;mujoco model=&quot;이름&quot;&gt;
+  &lt;compiler .../&gt;      &lt;!-- 컴파일 방식: 각도 단위, 메시 폴더, 관성 계산 --&gt;
+  &lt;option .../&gt;        &lt;!-- 물리: timestep, 중력, 적분기, 솔버 --&gt;
+  &lt;size .../&gt;          &lt;!-- 메모리 크기 (거의 안 씀) --&gt;
+  &lt;visual&gt; ... &lt;/visual&gt;   &lt;!-- 화면: 조명, 그림자 품질, 시야 --&gt;
+  &lt;statistic .../&gt;     &lt;!-- 모델 크기·중심 힌트 (초기 카메라) --&gt;
+  &lt;default&gt; ... &lt;/default&gt; &lt;!-- 속성 기본값과 클래스 --&gt;
+  &lt;custom&gt; ... &lt;/custom&gt;   &lt;!-- 사용자 숫자·문자 데이터 --&gt;
+  &lt;extension&gt; ... &lt;/extension&gt; &lt;!-- 플러그인 --&gt;
+  &lt;asset&gt; ... &lt;/asset&gt;     &lt;!-- 메시, 텍스처, 재질, 높이맵, 스킨 --&gt;
+  &lt;worldbody&gt; ... &lt;/worldbody&gt; &lt;!-- ★ 바디 트리 --&gt;
+  &lt;deformable&gt; ... &lt;/deformable&gt; &lt;!-- 플렉스, 스킨 --&gt;
+  &lt;contact&gt; ... &lt;/contact&gt;     &lt;!-- 충돌 쌍 추가/제외 --&gt;
+  &lt;equality&gt; ... &lt;/equality&gt;   &lt;!-- 등식 구속 --&gt;
+  &lt;tendon&gt; ... &lt;/tendon&gt;       &lt;!-- 텐던 --&gt;
+  &lt;actuator&gt; ... &lt;/actuator&gt;   &lt;!-- ★ 액추에이터 --&gt;
+  &lt;sensor&gt; ... &lt;/sensor&gt;       &lt;!-- ★ 센서 --&gt;
+  &lt;keyframe&gt; ... &lt;/keyframe&gt;   &lt;!-- 저장된 상태 --&gt;
+&lt;/mujoco&gt;</code></pre></div>
+<p>최소 모델은 놀랍도록 짧습니다. 아래도 유효한 MJCF 입니다(바닥과 떨어지는 공).</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;mujoco&gt;
+  &lt;worldbody&gt;
+    &lt;geom type=&quot;plane&quot; size=&quot;1 1 0.1&quot;/&gt;
+    &lt;body pos=&quot;0 0 1&quot;&gt;
+      &lt;freejoint/&gt;
+      &lt;geom type=&quot;sphere&quot; size=&quot;0.1&quot;/&gt;
+    &lt;/body&gt;
+  &lt;/worldbody&gt;
+&lt;/mujoco&gt;</code></pre></div>
+<hr>
+<h2 id="worldbody-안의-요소">worldbody 안의 요소<a class="anchor" href="#worldbody-안의-요소">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>요소</th><th>들어가는 곳</th><th>뜻</th></tr></thead><tbody><tr><td><code>&lt;body&gt;</code></td><td>worldbody, body</td><td>강체 하나. 자기 프레임(<code>pos</code>, <code>quat</code>)을 가짐</td></tr><tr><td><code>&lt;joint&gt;</code>, <code>&lt;freejoint&gt;</code></td><td>body</td><td>부모에 대해 이 바디가 움직이는 방식</td></tr><tr><td><code>&lt;geom&gt;</code></td><td>worldbody, body</td><td>모양 — 충돌과 렌더링, 그리고 (기본) 질량</td></tr><tr><td><code>&lt;site&gt;</code></td><td>worldbody, body</td><td>질량·충돌 없는 표시점. 센서·텐던·카메라 부착</td></tr><tr><td><code>&lt;inertial&gt;</code></td><td>body</td><td>질량·관성을 직접 지정 (geom 계산 대신)</td></tr><tr><td><code>&lt;camera&gt;</code></td><td>worldbody, body</td><td>고정 또는 바디를 따라가는 카메라</td></tr><tr><td><code>&lt;light&gt;</code></td><td>worldbody, body</td><td>조명</td></tr><tr><td><code>&lt;frame&gt;</code></td><td>worldbody, body</td><td>묶음 좌표 변환 (자식들의 위치를 한꺼번에 옮김)</td></tr></tbody></table></div>
+<h3 id="geom-종류와-size">geom 종류와 size<a class="anchor" href="#geom-종류와-size">#</a></h3>
+<p><code>size</code> 는 <strong>반쪽 크기(half-size)·반지름</strong> 입니다. 가장 흔한 실수입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>type</th><th>size</th><th>비고</th></tr></thead><tbody><tr><td><code>plane</code></td><td><code>x반폭 y반폭 격자간격</code></td><td>무한 평면 (반폭 0 = 무한). world 에만</td></tr><tr><td><code>sphere</code></td><td><code>반지름</code></td><td></td></tr><tr><td><code>capsule</code></td><td><code>반지름 반길이</code></td><td>또는 <code>fromto</code> + 반지름</td></tr><tr><td><code>ellipsoid</code></td><td><code>rx ry rz</code></td><td></td></tr><tr><td><code>cylinder</code></td><td><code>반지름 반높이</code></td><td>또는 <code>fromto</code></td></tr><tr><td><code>box</code></td><td><code>x반 y반 z반</code></td><td><code>size=&quot;0.1 0.1 0.1&quot;</code> 은 20 cm 정육면체</td></tr><tr><td><code>mesh</code></td><td>(메시가 정함)</td><td><code>mesh=&quot;이름&quot;</code>. 충돌은 볼록 껍질</td></tr><tr><td><code>hfield</code></td><td>(높이맵이 정함)</td><td>지형</td></tr><tr><td><code>sdf</code></td><td></td><td>플러그인 기반 부호 거리장</td></tr></tbody></table></div>
+<p><code>fromto=&quot;x1 y1 z1 x2 y2 z2&quot;</code> 는 capsule·cylinder·box·ellipsoid 를 두 점 사이에 놓습니다. 위치와 방향과 길이를 한 번에 정해 주므로 링크를 만들 때 아주 편합니다.</p>
+<hr>
+<h2 id="default-속성-기본값과-클래스">default — 속성 기본값과 클래스<a class="anchor" href="#default-속성-기본값과-클래스">#</a></h2>
+<p>같은 속성을 매번 반복하지 않도록 기본값을 정합니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;default&gt;
+  &lt;joint damping=&quot;0.5&quot;/&gt;              &lt;!-- 모든 joint 의 기본 damping --&gt;
+  &lt;geom rgba=&quot;0.8 0.8 0.8 1&quot;/&gt;
+
+  &lt;default class=&quot;visual&quot;&gt;            &lt;!-- 이름 붙인 클래스 --&gt;
+    &lt;geom contype=&quot;0&quot; conaffinity=&quot;0&quot; group=&quot;2&quot; mass=&quot;0&quot;/&gt;
+  &lt;/default&gt;
+
+  &lt;default class=&quot;finger&quot;&gt;
+    &lt;joint type=&quot;slide&quot; range=&quot;0 0.04&quot;/&gt;
+    &lt;default class=&quot;fingertip&quot;&gt;       &lt;!-- 중첩: finger 를 상속하고 덧붙임 --&gt;
+      &lt;geom friction=&quot;1.5 0.02 0.001&quot;/&gt;
+    &lt;/default&gt;
+  &lt;/default&gt;
+&lt;/default&gt;</code></pre></div>
+<p>적용 규칙:</p>
+<ol><li>요소에 <code>class=&quot;...&quot;</code> 를 쓰면 그 클래스의 기본값을 씁니다.</li><li>클래스를 안 쓰면 <strong>가장 가까운 조상 바디의 <code>childclass</code></strong>, 그것도 없으면 최상위 기본값을 씁니다.</li><li>요소에 직접 쓴 속성은 언제나 기본값보다 우선합니다.</li><li>중첩 클래스는 부모 클래스를 상속합니다.</li></ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;body name=&quot;hand&quot; childclass=&quot;finger&quot;&gt;   &lt;!-- 이 바디 아래 모든 요소의 기본 클래스 --&gt;
+  &lt;body name=&quot;f1&quot;&gt;&lt;joint name=&quot;f1&quot;/&gt;&lt;geom class=&quot;fingertip&quot; type=&quot;box&quot; size=&quot;.01 .01 .03&quot;/&gt;&lt;/body&gt;
+&lt;/body&gt;</code></pre></div>
+<div class="callout callout-tip"><div class="callout-title">액추에이터도 클래스로</div><div class="callout-body"><p><code>&lt;default class=&quot;servo&quot;&gt;&lt;position kp=&quot;150&quot; kv=&quot;10&quot; forcerange=&quot;-60 60&quot;/&gt;&lt;/default&gt;</code> 를 만들어 두면 <code>&lt;position joint=&quot;elbow&quot; class=&quot;servo&quot;/&gt;</code> 한 줄로 서보를 붙일 수 있습니다. 게인을 바꿀 때도 한 곳만 고치면 됩니다(17장).</p></div></div>
+<hr>
+<h2 id="compiler-컴파일-방식">compiler — 컴파일 방식<a class="anchor" href="#compiler-컴파일-방식">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>속성</th><th>기본</th><th>뜻</th></tr></thead><tbody><tr><td><code>angle</code></td><td><code>degree</code></td><td>MJCF 안 각도 단위. URDF 변환 결과는 보통 <code>radian</code></td></tr><tr><td><code>autolimits</code></td><td><code>true</code></td><td><code>range</code>/<code>ctrlrange</code> 를 쓰면 limited 자동 켜짐</td></tr><tr><td><code>meshdir</code>, <code>texturedir</code>, <code>assetdir</code></td><td></td><td>파일 찾을 폴더 (메인 XML 기준 상대경로)</td></tr><tr><td><code>inertiafromgeom</code></td><td><code>auto</code></td><td>바디 관성을 geom 에서 계산할지</td></tr><tr><td><code>boundmass</code>, <code>boundinertia</code></td><td>0</td><td>최소 질량·관성 강제 (변환 모델 구조용)</td></tr><tr><td><code>balanceinertia</code></td><td>false</td><td>삼각 부등식 위반 관성 보정</td></tr><tr><td><code>fusestatic</code></td><td>false</td><td>관절 없는 자식 바디를 부모에 합침</td></tr><tr><td><code>eulerseq</code></td><td><code>xyz</code></td><td>euler 회전 순서</td></tr></tbody></table></div>
+<h2 id="option-물리">option — 물리<a class="anchor" href="#option-물리">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>속성</th><th>기본</th><th>뜻</th></tr></thead><tbody><tr><td><code>timestep</code></td><td>0.002</td><td>스텝 간격(초)</td></tr><tr><td><code>gravity</code></td><td><code>0 0 -9.81</code></td><td>중력</td></tr><tr><td><code>integrator</code></td><td><code>Euler</code></td><td>적분기 (2장)</td></tr><tr><td><code>solver</code>, <code>iterations</code>, <code>tolerance</code></td><td>Newton, 100, 1e-8</td><td>제약 솔버 (4장)</td></tr><tr><td><code>cone</code>, <code>impratio</code></td><td>pyramidal, 1</td><td>마찰 원뿔 (4장)</td></tr><tr><td><code>wind</code>, <code>density</code>, <code>viscosity</code></td><td>0</td><td>공기 저항·바람 (라이브러리 <strong>바람과 공기 저항</strong>)</td></tr><tr><td><code>&lt;flag .../&gt;</code></td><td></td><td>기능 끄고 켜기: <code>contact=&quot;disable&quot;</code>, <code>gravity=&quot;disable&quot;</code>, <code>energy=&quot;enable&quot;</code> …</td></tr></tbody></table></div>
+<hr>
+<h2 id="asset-재료-창고">asset — 재료 창고<a class="anchor" href="#asset-재료-창고">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;asset&gt;
+  &lt;mesh name=&quot;base&quot; file=&quot;base.stl&quot; scale=&quot;0.001 0.001 0.001&quot;/&gt;   &lt;!-- mm → m --&gt;
+  &lt;texture name=&quot;grid&quot; type=&quot;2d&quot; builtin=&quot;checker&quot; rgb1=&quot;.2 .3 .4&quot; rgb2=&quot;.1 .15 .2&quot; width=&quot;512&quot; height=&quot;512&quot;/&gt;
+  &lt;texture name=&quot;sky&quot; type=&quot;skybox&quot; builtin=&quot;gradient&quot; rgb1=&quot;.6 .8 1&quot; rgb2=&quot;0 0 0&quot; width=&quot;256&quot; height=&quot;256&quot;/&gt;
+  &lt;material name=&quot;grid&quot; texture=&quot;grid&quot; texrepeat=&quot;8 8&quot; reflectance=&quot;0.2&quot;/&gt;
+  &lt;hfield name=&quot;terrain&quot; file=&quot;terrain.png&quot; size=&quot;5 5 0.5 0.1&quot;/&gt;
+&lt;/asset&gt;</code></pre></div>
+<p><code>builtin</code> 텍스처(<code>checker</code>, <code>gradient</code>, <code>flat</code>)는 파일이 없어도 되므로 순수 MJCF 예제에 좋습니다.</p>
+<hr>
+<h2 id="파일-나누기-include">파일 나누기: include<a class="anchor" href="#파일-나누기-include">#</a></h2>
+<p>큰 모델은 나눕니다. MuJoCo Menagerie 의 관례가 좋은 예입니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">panda.xml   ← 로봇만 (재사용)
+scene.xml   ← &lt;include file=&quot;panda.xml&quot;/&gt; + 바닥·조명·물체</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;mujoco model=&quot;scene&quot;&gt;
+  &lt;include file=&quot;panda.xml&quot;/&gt;
+  &lt;worldbody&gt;
+    &lt;geom type=&quot;plane&quot; size=&quot;0 0 0.05&quot;/&gt;
+  &lt;/worldbody&gt;
+&lt;/mujoco&gt;</code></pre></div>
+<p><code>include</code> 는 그 자리에 파일 내용을 붙여 넣는 것과 같습니다. 포함되는 파일도 <code>&lt;mujoco&gt;</code> 로 감쌉니다.</p>
+<hr>
+<h2 id="이름과-참조">이름과 참조<a class="anchor" href="#이름과-참조">#</a></h2>
+<ul><li>같은 <strong>종류</strong> 안에서 이름은 겹치면 안 됩니다(<code>repeated name</code> 오류). 다른 종류끼리는 같아도 됩니다</li></ul>
+<p>— 관절과 액추에이터 이름을 똑같이 <code>elbow</code> 로 두는 것이 흔한 관례입니다.</p>
+<ul><li>참조(<code>joint=&quot;elbow&quot;</code>, <code>mesh=&quot;base&quot;</code>, <code>class=&quot;servo&quot;</code>)는 <strong>이름으로</strong> 합니다.</li><li>이름 없는 요소는 인덱스로만 접근할 수 있으니, 스크립트에서 쓸 것에는 꼭 이름을 붙이세요.</li></ul>
+<div class="callout callout-task"><div class="callout-title">실습 — 정규화로 &quot;숨은 기본값&quot; 보기</div><div class="callout-body"><ol><li>MuJoCo Studio 의 MJCF 에디터에서 위의 <strong>최소 모델</strong>(바닥과 공)을 새 XML 로 붙여 넣고 적용합니다.</li><li>툴바의 <strong>정규화</strong> 를 누릅니다. MuJoCo 가 컴파일한 결과를 다시 XML 로 저장(<code>mj_saveLastXML</code>)해 보여 줍니다.</li><li>무엇이 추가되었는지 보세요. <code>&lt;compiler angle=&quot;radian&quot;/&gt;</code>, geom 의 계산된 값들 … MuJoCo 가 컴파일하며 정한 것들입니다.</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>MJCF 의 주요 섹션과 worldbody 안의 요소를 구분할 수 있다.</li><li>geom <code>size</code> 가 반쪽 크기라는 것과 <code>fromto</code> 의 편리함을 안다.</li><li>default 클래스, 중첩 클래스, childclass 의 적용 규칙을 설명할 수 있다.</li><li>include 로 로봇과 장면을 나누는 관례를 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch05.html"><span>이전</span>구동기·센서·텐던·등식 구속</a><a class="pager-next" href="ch07.html"><span>다음</span>질량·관성·충돌 형상 설계</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#mjcf-한눈에">MJCF 한눈에</a><a class="toc-l2" href="#worldbody-안의-요소">worldbody 안의 요소</a><a class="toc-l3" href="#geom-종류와-size">geom 종류와 size</a><a class="toc-l2" href="#default-속성-기본값과-클래스">default — 속성 기본값과 클래스</a><a class="toc-l2" href="#compiler-컴파일-방식">compiler — 컴파일 방식</a><a class="toc-l2" href="#option-물리">option — 물리</a><a class="toc-l2" href="#asset-재료-창고">asset — 재료 창고</a><a class="toc-l2" href="#파일-나누기-include">파일 나누기: include</a><a class="toc-l2" href="#이름과-참조">이름과 참조</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

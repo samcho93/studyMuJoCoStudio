@@ -1,0 +1,30 @@
+<mujoco model="simple_pendulum">
+  <!-- 실습 2: 단진자. 길이 L = 0.5 m, 질점에 가까운 추 → 주기 T ≈ 2π√(L/g) ≈ 1.42 s -->
+  <compiler angle="degree"/>
+  <option timestep="0.001"/>
+
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0.5 -1"/>
+    <geom type="plane" size="1 1 0.1" pos="0 0 -0.8" rgba="0.9 0.9 0.9 1"/>
+    <!-- 천장 고정점 (시각용) -->
+    <geom type="box" size="0.08 0.04 0.01" pos="0 0 0.01" rgba="0.3 0.3 0.3 1"/>
+
+    <body name="arm" pos="0 0 0">
+      <joint name="swing" type="hinge" axis="0 1 0" damping="0"/>
+      <!-- 가늘고 가벼운 막대 -->
+      <geom type="capsule" fromto="0 0 0  0 0 -0.5" size="0.005" mass="0.001" rgba="0.5 0.5 0.5 1"/>
+      <!-- 끝의 추 -->
+      <geom name="bob" type="sphere" pos="0 0 -0.5" size="0.03" mass="1" rgba="0.9 0.3 0.2 1"/>
+    </body>
+  </worldbody>
+
+  <sensor>
+    <jointpos name="angle" joint="swing"/>
+    <jointvel name="omega" joint="swing"/>
+  </sensor>
+
+  <!-- 30도 들고 시작 (qpos 는 라디안: 30° = 0.5236) -->
+  <keyframe>
+    <key name="start30" qpos="0.5236"/>
+  </keyframe>
+</mujoco>

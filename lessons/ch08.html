@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08. 안정적인 시뮬레이션의 조건 · MuJoCo Studio 강좌</title>
+<meta name="description" content="모델이 터지거나 떨리거나 뚫고 지나가는 원인과 처방 — timestep, armature, damping, 질량비, 솔버 설정.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" class="active" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch08">
+  <div class="lesson-head">
+    <div class="crumbs">PART 2 기술적 접근 &middot; 약 30분</div>
+    <h1><span class="lesson-no">08</span>안정적인 시뮬레이션의 조건</h1>
+    <p class="lede">모델이 터지거나 떨리거나 뚫고 지나가는 원인과 처방 — timestep, armature, damping, 질량비, 솔버 설정.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="증상으로-찾는-원인">증상으로 찾는 원인<a class="anchor" href="#증상으로-찾는-원인">#</a></h2>
+<p>시뮬레이션 문제는 보통 몇 가지 증상으로 나타납니다. 증상부터 보고 원인을 좁히세요.</p>
+<div class="table-wrap"><table><thead><tr><th>증상</th><th>흔한 원인</th><th>처방</th></tr></thead><tbody><tr><td>재생하자마자 <strong>폭발</strong>(NaN, 날아감)</td><td>겹친 채 시작, 너무 큰 timestep, 큰 kv + Euler</td><td>초기 자세 확인, timestep ↓, <code>implicitfast</code></td></tr><tr><td>가만히 있는데 <strong>떨림</strong></td><td>너무 딱딱한 접촉, 질량비, 박스 발</td><td>timestep ↓, solref 시간상수 ↑, 캡슐/구 사용</td></tr><tr><td>바닥을 <strong>뚫고 떨어짐</strong></td><td>충돌 비트 설정, 너무 빠른 물체</td><td>contype/conaffinity 확인, timestep ↓</td></tr><tr><td>관절이 <strong>축 늘어짐</strong></td><td>서보 힘 부족</td><td>kp, forcerange, gear 확인</td></tr><tr><td>물체가 <strong>미끄러짐</strong></td><td>마찰이 큰 값 규칙에 묻힘, condim 3</td><td>바닥 마찰, condim 4, elliptic cone</td></tr><tr><td>계산이 <strong>느림</strong></td><td>접촉 수 폭증, 상세 메시 충돌</td><td>충돌 형상 단순화, contype 로 쌍 줄이기</td></tr><tr><td><strong>실물과 다름</strong></td><td>질량·관성·마찰·armature 차이</td><td>7장의 실물 맞추기 표</td></tr></tbody></table></div>
+<hr>
+<h2 id="1-시작-상태-겹친-채로-시작하지-않기">1. 시작 상태: 겹친 채로 시작하지 않기<a class="anchor" href="#1-시작-상태-겹친-채로-시작하지-않기">#</a></h2>
+<p>가장 흔한 폭발 원인은 <strong>처음부터 geom 이 겹쳐 있는 것</strong>입니다. 겹친 만큼을 소프트 제약이 한 번에 밀어내려다 큰 힘이 생깁니다.</p>
+<ul><li>물체는 바닥보다 <strong>살짝 위</strong>에 놓고 떨어뜨리세요(1~2 mm 라도).</li><li>free 관절 로봇은 키프레임으로 &quot;발이 바닥에 닿은&quot; 자세를 저장해 두세요.</li><li>Studio 보기 옵션의 <strong>접촉점·접촉력</strong> 을 켜고 한 스텝(→ 키)만 진행해 보면 시작부터 접촉이 있는지</li></ul>
+<p>바로 보입니다.</p>
+<hr>
+<h2 id="2-timestep-과-강성의-관계">2. timestep 과 강성의 관계<a class="anchor" href="#2-timestep-과-강성의-관계">#</a></h2>
+<p>강성 k, 질량 m 인 스프링의 고유 주기는 <code>T = 2π√(m/k)</code> 입니다. 명시적 적분은 timestep 이 이 주기보다 충분히 작아야(대략 T/10 이하) 안정합니다. 그래서:</p>
+<ul><li><strong>가벼운 부품</strong>(작은 m)과 <strong>딱딱한 것</strong>(큰 k)이 만나면 주기가 짧아져 작은 timestep 이 필요합니다.</li><li>접촉의 <code>solref</code> 시간상수는 timestep 의 2배 이상이어야 합니다. timestep 을 키울 거면 solref 도</li></ul>
+<p>함께 키우세요.</p>
+<hr>
+<h2 id="3-질량비">3. 질량비<a class="anchor" href="#3-질량비">#</a></h2>
+<p>이어진 두 바디의 질량비가 크면(경험적으로 수백~수천 배 이상) 제약 솔버가 수렴하기 어렵습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>문제</th><th>처방</th></tr></thead><tbody><tr><td>무거운 몸통에 아주 가벼운 손가락</td><td>손가락 질량을 키우거나 관절 <code>armature</code> 추가</td></tr><tr><td>질량 0 에 가까운 장식 바디</td><td>장식은 부모 바디의 geom 으로 (바디 분리 불필요)</td></tr><tr><td>수치 모델(변환된 URDF)의 이상 값</td><td><code>boundmass</code>, <code>boundinertia</code> 로 하한</td></tr></tbody></table></div>
+<hr>
+<h2 id="4-관절에-주는-세-가지-완충재">4. 관절에 주는 세 가지 &quot;완충재&quot;<a class="anchor" href="#4-관절에-주는-세-가지-완충재">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>속성</th><th>물리적 의미</th><th>안정성 효과</th></tr></thead><tbody><tr><td><code>damping</code></td><td>속도에 비례하는 저항 (<code>-c·q̇</code>)</td><td>진동 감쇠. Euler 에서도 암시적으로 처리됨</td></tr><tr><td><code>armature</code></td><td>관절에 더해지는 관성 (로터 관성)</td><td>가벼운 관절의 유효 관성 ↑ → 큰 timestep 허용</td></tr><tr><td><code>frictionloss</code></td><td>쿨롱 마찰 (일정 크기 저항)</td><td>정지 상태에서 미세 흘러내림 방지</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">실물에도 있는 값입니다</div><div class="callout-body"><p>이 셋은 &quot;안정성을 위한 꼼수&quot;가 아니라 실제 감속기·모터에 존재하는 값입니다. 실물 값을 넣으면 시뮬레이션이 더 사실적이면서 더 안정해지는 경우가 많습니다.</p></div></div>
+<hr>
+<h2 id="5-적분기와-솔버-설정">5. 적분기와 솔버 설정<a class="anchor" href="#5-적분기와-솔버-설정">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>설정</th><th>권장</th></tr></thead><tbody><tr><td><code>integrator</code></td><td>로봇은 <code>implicitfast</code>. 접촉 없는 매끄러운 계는 <code>RK4</code></td></tr><tr><td><code>solver</code></td><td><code>Newton</code> (기본)</td></tr><tr><td><code>iterations</code></td><td>기본 100. 수렴 경고가 나면 늘리되, 보통은 모델 문제를 먼저 고침</td></tr><tr><td><code>cone</code></td><td>바퀴·손가락·발처럼 마찰이 중요하면 <code>elliptic</code></td></tr><tr><td><code>impratio</code></td><td>elliptic 과 함께 5~10 → 미끄럼 감소</td></tr><tr><td><code>noslip_iterations</code></td><td>미끄러지면 안 되는 그리퍼에 (계산 비용 ↑)</td></tr></tbody></table></div>
+<hr>
+<h2 id="6-경고-메시지-읽기">6. 경고 메시지 읽기<a class="anchor" href="#6-경고-메시지-읽기">#</a></h2>
+<p>MuJoCo 는 문제를 감지하면 경고를 남깁니다(파이썬은 <code>d.warning</code>, 데스크톱은 화면 표시).</p>
+<div class="table-wrap"><table><thead><tr><th>경고</th><th>뜻</th><th>대개의 원인</th></tr></thead><tbody><tr><td><code>Nan, Inf or huge value in QACC</code> (BADQACC)</td><td>가속도 발산 → 자동 리셋</td><td>폭발. 위 1~5</td></tr><tr><td><code>Too many contacts</code> / constraint buffer full</td><td>접촉·제약 버퍼 초과</td><td>상세 메시 충돌, 겹침</td></tr><tr><td><code>Unstable</code> / <code>Nan</code> in QPOS/QVEL</td><td>상태 발산</td><td>timestep, 강성</td></tr></tbody></table></div>
+<hr>
+<h2 id="7-성능">7. 성능<a class="anchor" href="#7-성능">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>원인</th><th>확인</th><th>처방</th></tr></thead><tbody><tr><td>접촉이 너무 많음</td><td>보기 옵션 접촉점 표시</td><td>볼록 메시를 단순 형상으로, 불필요한 충돌 쌍 제외</td></tr><tr><td>상세 메시 충돌</td><td>메시 분석기로 삼각형 수</td><td>충돌은 단순 형상, 메시는 시각용</td></tr><tr><td>너무 작은 timestep</td><td>실시간 배율</td><td>가능한 가장 큰 안정 timestep</td></tr><tr><td>큰 장면</td><td>nbody, ngeom</td><td><code>contype</code> 비트로 물체끼리 충돌 제외</td></tr></tbody></table></div>
+<p>MuJoCo Studio 상단 상태줄의 <strong>실시간 배율</strong>(예: <code>×1.00 실시간</code>)이 설정 속도보다 낮으면 브라우저가 계산을 못 따라가는 것입니다. 이때 위 표를 순서대로 봅니다.</p>
+<hr>
+<h2 id="디버깅-순서-요약">디버깅 순서 (요약)<a class="anchor" href="#디버깅-순서-요약">#</a></h2>
+<ol><li><strong>모델 분석기</strong>(Studio 도구 모음)로 질량 0, 범위 없는 관절, 질량비 경고 확인</li><li><strong>뷰어</strong>에서 관절 슬라이더로 축·범위 확인 (기구학이 맞아야 동역학을 본다)</li><li><strong>중력 끄고</strong>(물리 옵션) 재생 — 그래도 움직이면 겹침이나 구동 문제</li><li><strong>접촉 끄고</strong> 재생 — 그러면 괜찮다면 접촉 쪽 문제</li><li><strong>액추에이터 0</strong> 으로 두고 재생 — 구동기가 원인인지 분리</li><li>timestep 을 절반으로 — 좋아지면 수치 문제</li></ol>
+<div class="callout callout-task"><div class="callout-title">실습 — 일부러 터뜨려 보기</div><div class="callout-body"><ol><li>14장을 마친 뒤 <code>ex01_falling.xml</code> 을 에디터에 엽니다.</li><li>상자의 <code>pos</code> 를 <code>0 0 0.05</code> 로 바꿔 <strong>바닥에 반쯤 파묻힌 채</strong> 시작하게 합니다. 재생하면 어떻게 되나요?</li><li>원래대로 돌리고, <code>&lt;option timestep=&quot;0.05&quot;/&gt;</code> 로 바꿔 재생합니다.</li><li>접촉점·접촉력 표시를 켜고, 각 경우 처음 몇 스텝을 <strong>→ 키</strong>로 한 스텝씩 보며 무엇이 다른지 관찰합니다.</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>증상(폭발·떨림·관통·처짐·미끄럼)별로 처음 의심할 원인을 말할 수 있다.</li><li>damping, armature, frictionloss 의 물리적 의미와 안정성 효과를 안다.</li><li>중력·접촉·구동을 하나씩 끄며 원인을 분리하는 디버깅 순서를 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch07.html"><span>이전</span>질량·관성·충돌 형상 설계</a><a class="pager-next" href="ch09.html"><span>다음</span>모델 개발 워크플로</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#증상으로-찾는-원인">증상으로 찾는 원인</a><a class="toc-l2" href="#1-시작-상태-겹친-채로-시작하지-않기">1. 시작 상태: 겹친 채로 시작하지 않기</a><a class="toc-l2" href="#2-timestep-과-강성의-관계">2. timestep 과 강성의 관계</a><a class="toc-l2" href="#3-질량비">3. 질량비</a><a class="toc-l2" href="#4-관절에-주는-세-가지-완충재">4. 관절에 주는 세 가지 &quot;완충재&quot;</a><a class="toc-l2" href="#5-적분기와-솔버-설정">5. 적분기와 솔버 설정</a><a class="toc-l2" href="#6-경고-메시지-읽기">6. 경고 메시지 읽기</a><a class="toc-l2" href="#7-성능">7. 성능</a><a class="toc-l2" href="#디버깅-순서-요약">디버깅 순서 (요약)</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05. 구동기·센서·텐던·등식 구속 · MuJoCo Studio 강좌</title>
+<meta name="description" content="force = gain·ctrl + bias 로 통일된 구동기 모델, 센서 데이터의 배치, 텐던과 equality 로 만드는 기구.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" class="active" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch05">
+  <div class="lesson-head">
+    <div class="crumbs">PART 1 MuJoCo 이해하기 &middot; 약 30분</div>
+    <h1><span class="lesson-no">05</span>구동기·센서·텐던·등식 구속</h1>
+    <p class="lede">force = gain·ctrl + bias 로 통일된 구동기 모델, 센서 데이터의 배치, 텐던과 equality 로 만드는 기구.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="구동기-하나의-공식으로-통일">구동기 — 하나의 공식으로 통일<a class="anchor" href="#구동기-하나의-공식으로-통일">#</a></h2>
+<p>MuJoCo 의 모든 액추에이터는 같은 공식으로 힘을 만듭니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">force = gain · ctrl  +  bias
+gain  = gainprm[0]                         (fixed 일 때)
+bias  = biasprm[0] + biasprm[1]·q + biasprm[2]·q̇    (affine 일 때, q·q̇ 는 전달 길이와 그 속도)
+관절에 가해지는 힘 = gear · force</code></pre></div>
+<p><code>&lt;motor&gt;</code>, <code>&lt;position&gt;</code>, <code>&lt;velocity&gt;</code> 같은 태그는 이 공식의 <strong>자주 쓰는 설정에 붙인 이름</strong>일 뿐입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>태그</th><th>gain</th><th>bias</th><th>ctrl 의 의미</th><th>결과</th></tr></thead><tbody><tr><td><code>&lt;motor&gt;</code></td><td>1</td><td>0</td><td>힘·토크 그 자체</td><td><code>force = ctrl</code></td></tr><tr><td><code>&lt;position kp kv&gt;</code></td><td>kp</td><td><code>-kp·q - kv·q̇</code></td><td><strong>목표 위치</strong></td><td><code>force = kp(ctrl - q) - kv·q̇</code> (PD 서보)</td></tr><tr><td><code>&lt;velocity kv&gt;</code></td><td>kv</td><td><code>-kv·q̇</code></td><td><strong>목표 속도</strong></td><td><code>force = kv(ctrl - q̇)</code> (P 속도 제어)</td></tr><tr><td><code>&lt;intvelocity&gt;</code></td><td></td><td></td><td>목표 속도를 적분한 위치</td><td>속도 명령 + 위치 유지</td></tr><tr><td><code>&lt;general&gt;</code></td><td>직접</td><td>직접</td><td>마음대로</td><td>위 모든 것의 일반형</td></tr><tr><td><code>&lt;muscle&gt;</code>, <code>&lt;cylinder&gt;</code> …</td><td></td><td></td><td></td><td>근육, 공압 실린더 등 (활성 동역학 포함)</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">`&lt;general&gt;` 로 서보의 영점 옮기기</div><div class="callout-body"><p><code>&lt;general biastype=&quot;affine&quot; gainprm=&quot;300&quot; biasprm=&quot;-90 -300 -15&quot;/&gt;</code> 는 <code>force = 300·ctrl − 90 − 300·q − 15·q̇ = 300·(ctrl − 0.3 − q) − 15·q̇</code> 이 되어 <strong>ctrl = 0 일 때 목표가 −0.3 rad</strong> 인 서보가 됩니다. 22장의 궤도 거북이가 이 방법으로 다리를 접어 든 자세를 &quot;0&quot;으로 만듭니다.</p></div></div>
+<h3 id="제한-ctrlrange-와-forcerange">제한: ctrlrange 와 forcerange<a class="anchor" href="#제한-ctrlrange-와-forcerange">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>속성</th><th>자르는 대상</th><th>예</th></tr></thead><tbody><tr><td><code>ctrlrange=&quot;lo hi&quot;</code></td><td>입력 <code>ctrl</code></td><td>서보 목표각 ±2.6 rad</td></tr><tr><td><code>forcerange=&quot;lo hi&quot;</code></td><td>출력 힘</td><td>모터 최대 토크 ±60 N·m</td></tr></tbody></table></div>
+<p><code>autolimits=&quot;true&quot;</code>(최근 MuJoCo 의 기본)이면 범위를 적기만 해도 제한이 켜집니다.</p>
+<div class="callout callout-warn"><div class="callout-title">position 서보가 &quot;힘이 없다&quot;면</div><div class="callout-body"><p>kp 가 아무리 커도 <code>forcerange</code> 가 작으면 그 이상 힘을 못 냅니다. 로봇이 주저앉으면 kp, gear, forcerange 를 함께 보세요. 실제 모터의 정격 토크(N·m)를 forcerange 에 넣는 것이 출발점입니다. 도구 모음의 <strong>단위 변환</strong>에서 kgf·cm 를 N·m 로 바꿀 수 있습니다.</p></div></div>
+<h3 id="전달transmission">전달(transmission)<a class="anchor" href="#전달transmission">#</a></h3>
+<p>액추에이터가 무엇을 미는지 정합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>속성</th><th>대상</th></tr></thead><tbody><tr><td><code>joint=&quot;...&quot;</code></td><td>관절 하나 (가장 흔함)</td></tr><tr><td><code>tendon=&quot;...&quot;</code></td><td>텐던 길이 (줄로 당기기)</td></tr><tr><td><code>site=&quot;...&quot;</code></td><td>사이트에 힘·토크 (프로펠러 추력 등)</td></tr><tr><td><code>body=&quot;...&quot;</code></td><td>접착(adhesion) 액추에이터</td></tr></tbody></table></div>
+<hr>
+<h2 id="센서-sensordata-에-차례로">센서 — sensordata 에 차례로<a class="anchor" href="#센서-sensordata-에-차례로">#</a></h2>
+<p>센서는 선언 순서대로 <code>sensordata</code> 배열에 이어 붙습니다. 센서마다 차원이 다릅니다.</p>
+<div class="table-wrap"><table><thead><tr><th>센서</th><th>차원</th><th>붙는 곳</th><th>값</th></tr></thead><tbody><tr><td><code>jointpos</code>, <code>jointvel</code></td><td>1</td><td>joint</td><td>관절 각도/속도</td></tr><tr><td><code>actuatorfrc</code></td><td>1</td><td>actuator</td><td>실제 낸 힘</td></tr><tr><td><code>touch</code></td><td>1</td><td>site</td><td>site 영역 안 접촉 법선력의 합</td></tr><tr><td><code>accelerometer</code>, <code>gyro</code>, <code>velocimeter</code></td><td>3</td><td>site</td><td>센서 좌표계의 선가속도·각속도·선속도 (IMU)</td></tr><tr><td><code>force</code>, <code>torque</code></td><td>3</td><td>site</td><td>바디 사이 힘/토크 (힘 센서)</td></tr><tr><td><code>framepos</code>, <code>framequat</code></td><td>3 / 4</td><td>대상 객체</td><td>월드(또는 기준 프레임) 위치·방향</td></tr><tr><td><code>rangefinder</code></td><td>1</td><td>site</td><td>site z 축 방향 거리 (레이저 거리계)</td></tr><tr><td><code>subtreecom</code></td><td>3</td><td>body</td><td>하위 트리 무게중심</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;sensor&gt;
+  &lt;jointpos name=&quot;cart_x&quot;  joint=&quot;slider&quot;/&gt;   &lt;!-- sensordata[0] --&gt;
+  &lt;jointpos name=&quot;pole_th&quot; joint=&quot;hinge&quot;/&gt;    &lt;!-- sensordata[1] --&gt;
+  &lt;gyro     name=&quot;gyro&quot;    site=&quot;imu&quot;/&gt;       &lt;!-- sensordata[2..4] --&gt;
+&lt;/sensor&gt;</code></pre></div>
+<div class="callout callout-info"><div class="callout-title">센서로 읽는 습관</div><div class="callout-body"><p><code>qpos</code> 를 직접 읽어도 되지만, 센서를 쓰면 (1) 인덱스가 모델 수정에 덜 흔들리고, (2) 실제 로봇의 센서와 같은 형태로 제어기를 짤 수 있고, (3) Studio 의 그래프·CSV 기록에 이름으로 나타납니다. <code>noise</code> 속성으로 잡음을 더할 수도 있습니다(실물 대비 강건성 시험).</p></div></div>
+<hr>
+<h2 id="텐던-줄과-도르래">텐던 — 줄과 도르래<a class="anchor" href="#텐던-줄과-도르래">#</a></h2>
+<p>텐던은 길이를 가진 요소로, 두 종류가 있습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>종류</th><th>정의</th><th>예</th></tr></thead><tbody><tr><td><code>&lt;spatial&gt;</code></td><td>site 들을 잇는 실제 줄 (geom 을 감아 돌 수 있음)</td><td>도르래, 와이어 구동 손가락, 근육</td></tr><tr><td><code>&lt;fixed&gt;</code></td><td>관절 값들의 선형 결합 <code>Σ coef·q</code></td><td>두 관절을 함께 움직이는 차동 기구</td></tr></tbody></table></div>
+<p>텐던에는 <code>stiffness</code>, <code>damping</code>, <code>range</code>(줄이 팽팽해지는 길이 한계)를 줄 수 있고, 액추에이터의 전달 대상이 될 수 있습니다. Studio 라이브러리의 <strong>도르래 (애트우드 기계)</strong> 가 spatial 텐던 예제입니다.</p>
+<hr>
+<h2 id="등식-구속-equality-두-대상을-묶기">등식 구속 (equality) — 두 대상을 묶기<a class="anchor" href="#등식-구속-equality-두-대상을-묶기">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>태그</th><th>하는 일</th><th>예</th></tr></thead><tbody><tr><td><code>&lt;connect&gt;</code></td><td>두 바디의 한 점을 일치 (볼 조인트처럼)</td><td>닫힌 고리 기구(4절 링크)</td></tr><tr><td><code>&lt;weld&gt;</code></td><td>두 바디의 위치·방향을 고정</td><td>물체를 손에 붙이기, 임시 고정</td></tr><tr><td><code>&lt;joint&gt;</code></td><td>관절 값 사이의 다항식 관계 <code>q₁ = a₀ + a₁q₂ + …</code></td><td>그리퍼 두 손가락 연동, <strong>같은 쪽 궤도 바퀴 연동</strong></td></tr><tr><td><code>&lt;tendon&gt;</code></td><td>텐던 길이 사이의 관계</td><td></td></tr><tr><td><code>&lt;flex&gt;</code></td><td>변형체 형태 유지</td><td></td></tr></tbody></table></div>
+<p>바디 트리는 나무 구조라서 <strong>고리</strong>를 만들 수 없습니다. 4절 링크나 평행 링크처럼 고리가 있는 기구는 트리로 한쪽을 만들고 마지막 연결을 <code>&lt;connect&gt;</code> 로 닫습니다(Studio 라이브러리의 <strong>4절 링크</strong>).</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;equality&gt;
+  &lt;!-- 오른쪽 손가락 = 왼쪽 손가락 (계수 0 + 1·q) --&gt;
+  &lt;joint joint1=&quot;finger_r&quot; joint2=&quot;finger_l&quot; polycoef=&quot;0 1 0 0 0&quot;/&gt;
+&lt;/equality&gt;</code></pre></div>
+<p>equality 도 소프트 제약이므로 <code>solref</code> 로 &quot;얼마나 단단히 묶을지&quot;를 정할 수 있고, 아주 약간의 어긋남은 정상입니다. 21장의 궤도 차량은 바퀴 4개를 <code>solref=&quot;0.005 1&quot;</code> 로 단단히 묶어 벨트를 흉내 냅니다.</p>
+<div class="callout callout-task"><div class="callout-title">실습 — 구동기 종류 비교</div><div class="callout-body"><ol><li>MuJoCo Studio 라이브러리에서 <strong>2링크 평면 로봇팔</strong> 을 플레이그라운드로 엽니다.</li><li><strong>제어</strong> 탭의 슬라이더를 움직여 봅니다. 슬라이더 값이 &quot;각도&quot;인지 &quot;토크&quot;인지 MJCF 에디터에서 <code>&lt;actuator&gt;</code> 를 보고 확인합니다.</li><li>에디터에서 <code>&lt;position ...&gt;</code> 의 <code>kp</code> 를 10 배로 키우고, 다시 1/10 로 줄여 반응을 비교합니다.</li><li><strong>그래프</strong> 탭에서 해당 관절의 qpos 를 띄워 오버슈트(목표를 넘어갔다 돌아옴)를 관찰합니다.</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>motor·position·velocity 가 모두 <code>force = gain·ctrl + bias</code> 의 특수한 경우임을 설명할 수 있다.</li><li>ctrlrange 와 forcerange 가 자르는 대상이 다르다는 것을 안다.</li><li>sensordata 에서 센서 값의 위치를 차원으로 계산할 수 있다.</li><li>바디 트리로 만들 수 없는 고리 기구를 equality 로 닫는 이유를 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch04.html"><span>이전</span>접촉과 제약: 소프트 제약 모델</a><a class="pager-next" href="ch06.html"><span>다음</span>MJCF 문법 완전 정리</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#구동기-하나의-공식으로-통일">구동기 — 하나의 공식으로 통일</a><a class="toc-l3" href="#제한-ctrlrange-와-forcerange">제한: ctrlrange 와 forcerange</a><a class="toc-l3" href="#전달transmission">전달(transmission)</a><a class="toc-l2" href="#센서-sensordata-에-차례로">센서 — sensordata 에 차례로</a><a class="toc-l2" href="#텐던-줄과-도르래">텐던 — 줄과 도르래</a><a class="toc-l2" href="#등식-구속-equality-두-대상을-묶기">등식 구속 (equality) — 두 대상을 묶기</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

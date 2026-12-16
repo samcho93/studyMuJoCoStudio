@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01. MuJoCo란 무엇인가 · MuJoCo Studio 강좌</title>
+<meta name="description" content="다관절·접촉 동역학 엔진 MuJoCo 의 탄생 배경, 설계 철학, 다른 물리 엔진과의 차이, 쓰이는 곳을 정리합니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" class="active" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch01">
+  <div class="lesson-head">
+    <div class="crumbs">PART 1 MuJoCo 이해하기 &middot; 약 20분</div>
+    <h1><span class="lesson-no">01</span>MuJoCo란 무엇인가</h1>
+    <p class="lede">다관절·접촉 동역학 엔진 MuJoCo 의 탄생 배경, 설계 철학, 다른 물리 엔진과의 차이, 쓰이는 곳을 정리합니다.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="한-문장으로">한 문장으로<a class="anchor" href="#한-문장으로">#</a></h2>
+<p><strong>MuJoCo(Multi-Joint dynamics with Contact)</strong> 는 *관절이 많은 물체가 서로 부딪히는 상황*을 빠르고 정확하게 계산하도록 설계된 물리 엔진입니다. 이름 그대로 두 가지가 핵심입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>이름의 조각</th><th>뜻</th><th>예</th></tr></thead><tbody><tr><td><strong>Mu</strong>lti-<strong>Jo</strong>int dynamics</td><td>관절로 이어진 여러 몸체의 운동</td><td>로봇팔 6축, 사족 보행 로봇 12축, 사람 손 20여 축</td></tr><tr><td>with <strong>Co</strong>ntact</td><td>접촉과 마찰</td><td>발이 땅을 딛는 것, 손가락이 물체를 쥐는 것</td></tr></tbody></table></div>
+<p>게임 엔진의 물리(Unity PhysX, Bullet 등)도 관절과 충돌을 다룹니다. 그런데 MuJoCo 는 처음부터 <strong>제어 연구용</strong>으로 만들어졌다는 점이 다릅니다. &quot;그럴듯해 보이는 것&quot;보다 &quot;같은 입력이면 같은 결과가 나오고, 미분하고 최적화할 수 있는 것&quot;을 우선했습니다.</p>
+<hr>
+<h2 id="짧은-역사">짧은 역사<a class="anchor" href="#짧은-역사">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>시기</th><th>일</th></tr></thead><tbody><tr><td>2012</td><td>워싱턴 대학교 Emo Todorov 연구실에서 발표 (&quot;MuJoCo: A physics engine for model-based control&quot;, IROS 2012). 상용 라이선스로 배포</td></tr><tr><td>2010년대</td><td>OpenAI Gym 의 연속 제어 과제(HalfCheetah, Hopper, Humanoid …)가 MuJoCo 위에서 만들어지며 <strong>강화학습의 표준 벤치마크 엔진</strong>이 됨</td></tr><tr><td>2021</td><td>Google DeepMind 가 MuJoCo 를 인수하고 무료화</td></tr><tr><td>2022</td><td>Apache 2.0 라이선스로 <strong>소스 공개</strong>. 파이썬 바인딩(<code>pip install mujoco</code>)이 공식 제공</td></tr><tr><td>이후</td><td>GPU·JAX 로 수천 개 환경을 동시에 돌리는 MJX, WebAssembly 빌드(<code>@mujoco/mujoco</code>) 등으로 확장</td></tr></tbody></table></div>
+<div class="callout callout-info"><div class="callout-title">이 강좌의 기준</div><div class="callout-body"><p>MuJoCo Studio 는 공식 WebAssembly 빌드 <strong><code>@mujoco/mujoco</code> 4.1.0</strong> 을 씁니다. 브라우저 안에서 도는 것이 데스크톱 MuJoCo 와 <strong>같은 C 엔진을 컴파일한 것</strong>이므로, 이 강좌에서 만든 MJCF 는 파이썬 <code>mujoco</code> 나 데스크톱 <code>simulate</code> 에서도 그대로 열립니다.</p></div></div>
+<hr>
+<h2 id="설계-철학-무엇을-다르게-했나">설계 철학 — 무엇을 다르게 했나<a class="anchor" href="#설계-철학-무엇을-다르게-했나">#</a></h2>
+<h3 id="1-일반화-좌표-generalized-coordinates">1. 일반화 좌표 (Generalized coordinates)<a class="anchor" href="#1-일반화-좌표-generalized-coordinates">#</a></h3>
+<p>많은 게임 엔진은 몸체 하나하나를 6자유도 강체로 두고, 관절을 &quot;두 몸체가 떨어지지 않게 붙잡는 구속 조건&quot;으로 처리합니다(최대 좌표, maximal coordinates). 구속이 조금씩 어긋나면 관절이 벌어지거나 떨리는 현상이 생깁니다.</p>
+<p>MuJoCo 는 처음부터 <strong>관절 각도 자체를 상태 변수로</strong> 씁니다. 2링크 팔의 상태는 <code>(θ1, θ2)</code> 두 숫자뿐입니다. 관절이 벌어질 수가 없습니다 — 벌어질 자유도 자체가 없으니까요.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">최대 좌표 : 몸체 2개 × 6 = 12 개 변수 + &quot;붙어 있어라&quot; 구속 10 개
+일반화 좌표: 관절 2 개 = 2 개 변수, 구속 없음</code></pre></div>
+<p>3장에서 이 좌표(<code>qpos</code>, <code>qvel</code>)를 자세히 다룹니다.</p>
+<h3 id="2-접촉을-최적화-문제로">2. 접촉을 최적화 문제로<a class="anchor" href="#2-접촉을-최적화-문제로">#</a></h3>
+<p>물체가 부딪히는 순간을 &quot;충돌 이벤트&quot;로 처리하지 않고, 매 스텝 <strong>볼록 최적화 문제</strong>를 풀어 접촉력을 구합니다. 그 결과 접촉이 약간 <em>부드럽게</em>(조금 파고드는 것을 허용하며) 처리되고, 대신 계산이 안정적이고 결과가 연속적입니다. 4장의 주제입니다.</p>
+<h3 id="3-속도와-결정성">3. 속도와 결정성<a class="anchor" href="#3-속도와-결정성">#</a></h3>
+<ul><li>같은 모델, 같은 초기 상태, 같은 입력이면 <strong>비트 단위로 같은 결과</strong>가 나옵니다.</li><li>계산이 빨라서 실시간보다 수백~수천 배 빠르게 돌릴 수 있습니다. 강화학습처럼</li></ul>
+<p>&quot;수백만 번 시도&quot;가 필요한 곳에서 결정적인 장점입니다.</p>
+<h3 id="4-모델과-상태의-분리">4. 모델과 상태의 분리<a class="anchor" href="#4-모델과-상태의-분리">#</a></h3>
+<p>모델 정보(<code>mjModel</code>)와 시뮬레이션 상태(<code>mjData</code>)를 완전히 나눕니다. 모델 하나로 상태를 여러 개 만들어 병렬로 돌리거나, 상태만 저장했다가 되돌리기가 쉽습니다.</p>
+<hr>
+<h2 id="다른-엔진과-비교">다른 엔진과 비교<a class="anchor" href="#다른-엔진과-비교">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>MuJoCo</th><th>Bullet / PyBullet</th><th>PhysX (Isaac)</th><th>ODE / Gazebo</th></tr></thead><tbody><tr><td>좌표</td><td>일반화 좌표</td><td>둘 다 (Featherstone 지원)</td><td>주로 최대 좌표 (articulation 은 축소 좌표)</td><td>최대 좌표</td></tr><tr><td>접촉</td><td>소프트 제약 + 볼록 최적화</td><td>LCP 계열</td><td>반복 솔버</td><td>LCP</td></tr><tr><td>모델 형식</td><td><strong>MJCF</strong>(+URDF 읽기)</td><td>URDF, SDF</td><td>USD, URDF</td><td>SDF, URDF</td></tr><tr><td>강점</td><td>정확·결정적·빠름, 제어·RL 연구</td><td>가볍고 쉬움</td><td>GPU 대규모 병렬, 렌더링</td><td>ROS 생태계</td></tr><tr><td>라이선스</td><td>Apache 2.0</td><td>zlib</td><td>BSD 계열</td><td>BSD/LGPL</td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">어느 것이 &quot;제일 좋다&quot;는 없습니다</div><div class="callout-body"><p>실물 로봇과 ROS 로 통합 테스트를 하려면 Gazebo, 대규모 GPU 학습은 Isaac, <strong>관절·접촉의 정확도와 분석 가능성</strong>이 중요하면 MuJoCo 가 흔한 선택입니다. 이 강좌는 MuJoCo 의 장점이 잘 드러나는 로봇 동역학·제어 쪽에 집중합니다.</p></div></div>
+<hr>
+<h2 id="어디에-쓰이나">어디에 쓰이나<a class="anchor" href="#어디에-쓰이나">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>분야</th><th>예</th></tr></thead><tbody><tr><td>강화학습 벤치마크</td><td>Gymnasium MuJoCo 환경(Ant, Humanoid …), DeepMind Control Suite</td></tr><tr><td>로봇 제어 연구</td><td>모델 예측 제어(MPC), 궤적 최적화, 보행 제어기 설계</td></tr><tr><td>로봇 손·조작</td><td>손가락으로 물체 돌리기, 집기, 조립</td></tr><tr><td>생체역학</td><td>근육-힘줄 모델로 사람 팔·다리 동작 분석</td></tr><tr><td>sim-to-real</td><td>시뮬레이션에서 학습한 정책을 실제 로봇으로 옮기기</td></tr><tr><td>교육</td><td>동역학·제어를 눈으로 보며 실험 — <strong>이 강좌</strong></td></tr></tbody></table></div>
+<p>고품질 로봇 모델은 DeepMind 가 관리하는 <strong>MuJoCo Menagerie</strong> 에 모여 있습니다(Franka, UR5e, Unitree Go2·G1, Shadow Hand …). MuJoCo Studio 의 라이브러리 → 온라인 탭에서 바로 가져올 수 있습니다(20장).</p>
+<hr>
+<h2 id="mujoco-를-쓰는-세-가지-방법">MuJoCo 를 쓰는 세 가지 방법<a class="anchor" href="#mujoco-를-쓰는-세-가지-방법">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>방법</th><th>설치</th><th>좋은 점</th><th>이 강좌에서</th></tr></thead><tbody><tr><td><strong>브라우저 — MuJoCo Studio</strong></td><td>없음</td><td>바로 시작, 화면으로 확인, 공유 쉬움</td><td>PART 3~6 의 주 도구</td></tr><tr><td>파이썬 <code>mujoco</code></td><td><code>pip install mujoco</code></td><td>자동화, 데이터 분석, 학습 연결</td><td><code>scripts/</code> 예제, 23장</td></tr><tr><td>C API / 데스크톱 <code>simulate</code></td><td>빌드 또는 릴리스 받기</td><td>최고 성능, 임베디드 통합</td><td>참고만</td></tr></tbody></table></div>
+<p>세 방법 모두 <strong>같은 MJCF 파일</strong>을 읽습니다. 그래서 이 강좌는 &quot;MJCF 를 잘 쓰는 법&quot;에 많은 시간을 씁니다(PART 2, PART 4).</p>
+<div class="callout callout-task"><div class="callout-title">실습 — 일단 돌려 보기</div><div class="callout-body"><ol><li><a href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio</a> 를 엽니다. 설치는 없습니다.</li><li>홈 화면 <strong>바로 시뮬레이션해 보기</strong> 에서 <strong>이중 진자</strong> 를 누릅니다.</li><li>플레이그라운드가 열리면 <strong>Space</strong> 로 재생합니다.</li><li><strong>Ctrl + 왼쪽 드래그</strong> 로 진자를 잡아당겨 놓아 봅니다.</li></ol>
+<p>진자가 예측하기 어려운 궤적으로 움직이는 것 — 그게 MuJoCo 가 매 2 ms 마다 운동 방정식을 풀고 있는 결과입니다. 다음 장에서 그 &quot;매 2 ms&quot; 안에서 무슨 일이 일어나는지 봅니다.</p></div></div>
+<figure class="shot"><img src="../assets/img/home.jpg" alt="MuJoCo Studio 홈 화면"><figcaption>MuJoCo Studio 홈 — 도구 카드와 바로 시뮬레이션해 볼 수 있는 샘플</figcaption></figure>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>MuJoCo 이름의 두 조각(Multi-Joint dynamics, Contact)이 각각 무엇을 뜻하는지 말할 수 있다.</li><li>일반화 좌표가 최대 좌표보다 관절 표현에서 유리한 이유를 한 문장으로 설명할 수 있다.</li><li>브라우저·파이썬·C 세 가지 사용 방법이 같은 MJCF 를 공유한다는 것을 안다.</li></ul></div></div>
+      <nav class="pager"><span class="pager-prev disabled"></span><a class="pager-next" href="ch02.html"><span>다음</span>시뮬레이션 루프와 시간 적분</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#한-문장으로">한 문장으로</a><a class="toc-l2" href="#짧은-역사">짧은 역사</a><a class="toc-l2" href="#설계-철학-무엇을-다르게-했나">설계 철학 — 무엇을 다르게 했나</a><a class="toc-l3" href="#1-일반화-좌표-generalized-coordinates">1. 일반화 좌표 (Generalized coordinates)</a><a class="toc-l3" href="#2-접촉을-최적화-문제로">2. 접촉을 최적화 문제로</a><a class="toc-l3" href="#3-속도와-결정성">3. 속도와 결정성</a><a class="toc-l3" href="#4-모델과-상태의-분리">4. 모델과 상태의 분리</a><a class="toc-l2" href="#다른-엔진과-비교">다른 엔진과 비교</a><a class="toc-l2" href="#어디에-쓰이나">어디에 쓰이나</a><a class="toc-l2" href="#mujoco-를-쓰는-세-가지-방법">MuJoCo 를 쓰는 세 가지 방법</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

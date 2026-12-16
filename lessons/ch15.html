@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. 실습 2 — 관절: 단진자와 이중 진자 · MuJoCo Studio 강좌</title>
+<meta name="description" content="hinge 관절로 진자를 만들고, 주기를 이론값과 비교하고, 이중 진자로 혼돈을 관찰합니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" class="active" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch15">
+  <div class="lesson-head">
+    <div class="crumbs">PART 4 MJCF 파일 만들기 실습 &middot; 약 35분</div>
+    <h1><span class="lesson-no">15</span>실습 2 — 관절: 단진자와 이중 진자</h1>
+    <p class="lede">hinge 관절로 진자를 만들고, 주기를 이론값과 비교하고, 이중 진자로 혼돈을 관찰합니다.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="이번-실습에서-만드는-것">이번 실습에서 만드는 것<a class="anchor" href="#이번-실습에서-만드는-것">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>결과 파일</th><th>내용</th></tr></thead><tbody><tr><td><code>examples/ex02_pendulum.xml</code></td><td>단진자 — hinge 관절, 질량 지정, 센서, 키프레임</td></tr><tr><td><code>examples/ex03_double_pendulum.xml</code></td><td>이중 진자 — 중첩 바디(사슬), default, site, RK4</td></tr></tbody></table></div>
+<p class="cta-row"><a class="ghost-btn cta" href="../examples/ex02_pendulum.xml">ex02_pendulum.xml 완성본</a></p>
+<p>배우는 것: <code>&lt;joint type=&quot;hinge&quot;&gt;</code> 의 axis, <code>fromto</code> 로 링크 만들기, <code>mass</code> 지정, <code>&lt;sensor&gt;</code>, <code>&lt;keyframe&gt;</code>, 도(degree) ↔ 라디안, 바디 중첩, <code>&lt;default&gt;</code>, <code>&lt;site&gt;</code>, <code>framepos</code>.</p>
+<hr>
+<h2 id="단진자">단진자<a class="anchor" href="#단진자">#</a></h2>
+<h3 id="1단계-고정점과-회전하는-바디">1단계 — 고정점과 회전하는 바디<a class="anchor" href="#1단계-고정점과-회전하는-바디">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;mujoco model=&quot;simple_pendulum&quot;&gt;
+  &lt;compiler angle=&quot;degree&quot;/&gt;
+  &lt;option timestep=&quot;0.001&quot;/&gt;
+
+  &lt;worldbody&gt;
+    &lt;light pos=&quot;0 -1 2&quot; dir=&quot;0 0.5 -1&quot;/&gt;
+    &lt;geom type=&quot;plane&quot; size=&quot;1 1 0.1&quot; pos=&quot;0 0 -0.8&quot; rgba=&quot;0.9 0.9 0.9 1&quot;/&gt;
+    &lt;geom type=&quot;box&quot; size=&quot;0.08 0.04 0.01&quot; pos=&quot;0 0 0.01&quot; rgba=&quot;0.3 0.3 0.3 1&quot;/&gt;
+
+    &lt;body name=&quot;arm&quot; pos=&quot;0 0 0&quot;&gt;
+      &lt;joint name=&quot;swing&quot; type=&quot;hinge&quot; axis=&quot;0 1 0&quot; damping=&quot;0&quot;/&gt;
+    &lt;/body&gt;
+  &lt;/worldbody&gt;
+&lt;/mujoco&gt;</code></pre></div>
+<p>적용하면 <strong>오류</strong>가 납니다: 움직이는 바디(<code>arm</code>)에 질량이 없습니다(<code>mjMINVAL</code>). 관절이 있는 바디는 질량과 관성이 있어야 합니다. 다음 단계에서 geom 을 넣으면 해결됩니다.</p>
+<div class="table-wrap"><table><thead><tr><th>관절 속성</th><th>값</th><th>뜻</th></tr></thead><tbody><tr><td><code>type=&quot;hinge&quot;</code></td><td></td><td>한 축 회전</td></tr><tr><td><code>axis=&quot;0 1 0&quot;</code></td><td>y 축</td><td>진자가 xz 평면에서 흔들림</td></tr><tr><td><code>pos</code> (생략)</td><td><code>0 0 0</code></td><td>회전 중심 = 바디 원점</td></tr><tr><td><code>damping=&quot;0&quot;</code></td><td></td><td>감쇠 없음 (에너지 보존 실험용)</td></tr></tbody></table></div>
+<h3 id="2단계-막대와-추">2단계 — 막대와 추<a class="anchor" href="#2단계-막대와-추">#</a></h3>
+<p><code>&lt;joint&gt;</code> 다음 줄에 넣습니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">      &lt;geom type=&quot;capsule&quot; fromto=&quot;0 0 0  0 0 -0.5&quot; size=&quot;0.005&quot; mass=&quot;0.001&quot; rgba=&quot;0.5 0.5 0.5 1&quot;/&gt;
+      &lt;geom name=&quot;bob&quot; type=&quot;sphere&quot; pos=&quot;0 0 -0.5&quot; size=&quot;0.03&quot; mass=&quot;1&quot; rgba=&quot;0.9 0.3 0.2 1&quot;/&gt;</code></pre></div>
+<ul><li><code>fromto</code> 로 원점에서 아래로 0.5 m 막대를 그렸습니다. <code>size</code> 는 반지름 하나만.</li><li>막대는 <code>mass=&quot;0.001&quot;</code>, 추는 <code>mass=&quot;1&quot;</code> — <strong>거의 질점 진자</strong>입니다. 이론 주기 <code>T = 2π√(L/g)</code> 와</li></ul>
+<p>비교하기 위해서입니다.</p>
+<p>뷰어 관절 슬라이더로 흔들어 보세요. y 축 둘레로 돕니다.</p>
+<h3 id="3단계-센서">3단계 — 센서<a class="anchor" href="#3단계-센서">#</a></h3>
+<p><code>&lt;/worldbody&gt;</code> 다음에 넣습니다.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">  &lt;sensor&gt;
+    &lt;jointpos name=&quot;angle&quot; joint=&quot;swing&quot;/&gt;   &lt;!-- sensordata[0] --&gt;
+    &lt;jointvel name=&quot;omega&quot; joint=&quot;swing&quot;/&gt;   &lt;!-- sensordata[1] --&gt;
+  &lt;/sensor&gt;</code></pre></div>
+<h3 id="4단계-30-들고-시작하는-키프레임">4단계 — 30° 들고 시작하는 키프레임<a class="anchor" href="#4단계-30-들고-시작하는-키프레임">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">  &lt;keyframe&gt;
+    &lt;key name=&quot;start30&quot; qpos=&quot;0.5236&quot;/&gt;
+  &lt;/keyframe&gt;</code></pre></div>
+<div class="callout callout-danger"><div class="callout-title">키프레임 qpos 는 라디안</div><div class="callout-body"><p><code>&lt;compiler angle=&quot;degree&quot;/&gt;</code> 는 MJCF 안의 <strong>속성</strong>(euler, range, axisangle …)에만 적용됩니다. qpos 는 상태 값이라 언제나 <strong>라디안</strong>입니다. 30° = 0.5236 rad. <code>qpos=&quot;30&quot;</code> 이라고 쓰면 30 rad(약 4.8 바퀴)가 됩니다.</p></div></div>
+<p>양의 각도는 y 축 오른손 법칙 방향이므로 추는 <strong>−x 쪽</strong>으로 들립니다(시작 위치 x = −0.25, z = −0.433).</p>
+<h3 id="5단계-주기-측정">5단계 — 주기 측정<a class="anchor" href="#5단계-주기-측정">#</a></h3>
+<p>플레이그라운드에서 리셋(키프레임이 있으니 30° 에서 시작)하고 <strong>그래프</strong> 에 <code>angle</code> 센서를 띄웁니다. 봉우리 사이 시간을 읽어 보세요.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>값</th></tr></thead><tbody><tr><td>이론 (작은 진폭)</td><td><code>2π√(0.5/9.81)</code> = <strong>1.4185 s</strong></td></tr><tr><td>30° 진폭 보정 (×≈1.017)</td><td>≈ 1.443 s</td></tr><tr><td>MuJoCo 실측 (파이썬, 영교차 간격)</td><td><strong>1.4393 s</strong></td></tr></tbody></table></div>
+<p>막대 질량(1 g)과 추의 크기(반지름 3 cm) 때문에 약간 다르지만, 큰 진폭 보정까지 하면 0.3 % 안으로 맞습니다.</p>
+<div class="callout callout-tip"><div class="callout-title">감쇠를 넣어 보기</div><div class="callout-body"><p><code>damping=&quot;0.05&quot;</code> 로 바꾸고 다시 재생해 진폭이 줄어드는 것을 그래프로 보세요. 감쇠가 클수록 빨리 줄고, 아주 크면(예: 5) 흔들리지 않고 천천히 내려옵니다(과감쇠).</p></div></div>
+<hr>
+<h2 id="이중-진자">이중 진자<a class="anchor" href="#이중-진자">#</a></h2>
+<p class="cta-row"><a class="ghost-btn cta" href="../examples/ex03_double_pendulum.xml">ex03_double_pendulum.xml 완성본</a></p>
+<h3 id="바디-안에-바디-사슬">바디 안에 바디 — 사슬<a class="anchor" href="#바디-안에-바디-사슬">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;mujoco model=&quot;double_pendulum&quot;&gt;
+  &lt;compiler angle=&quot;degree&quot;/&gt;
+  &lt;option timestep=&quot;0.0005&quot; integrator=&quot;RK4&quot;/&gt;
+
+  &lt;default&gt;
+    &lt;joint type=&quot;hinge&quot; axis=&quot;0 1 0&quot; damping=&quot;0&quot;/&gt;
+    &lt;geom type=&quot;capsule&quot; size=&quot;0.02&quot; rgba=&quot;0.3 0.5 0.9 1&quot;/&gt;
+  &lt;/default&gt;
+
+  &lt;worldbody&gt;
+    &lt;light pos=&quot;0 -1 2&quot; dir=&quot;0 0.5 -1&quot;/&gt;
+    &lt;body name=&quot;link1&quot; pos=&quot;0 0 1.2&quot;&gt;
+      &lt;joint name=&quot;j1&quot;/&gt;
+      &lt;geom fromto=&quot;0 0 0  0 0 -0.4&quot; mass=&quot;1&quot;/&gt;
+      &lt;body name=&quot;link2&quot; pos=&quot;0 0 -0.4&quot;&gt;          &lt;!-- link1 프레임 기준 아래 0.4 m --&gt;
+        &lt;joint name=&quot;j2&quot;/&gt;
+        &lt;geom fromto=&quot;0 0 0  0 0 -0.4&quot; mass=&quot;1&quot; rgba=&quot;0.9 0.4 0.2 1&quot;/&gt;
+        &lt;site name=&quot;tip&quot; pos=&quot;0 0 -0.4&quot; size=&quot;0.02&quot;/&gt;
+      &lt;/body&gt;
+    &lt;/body&gt;
+  &lt;/worldbody&gt;
+
+  &lt;sensor&gt;
+    &lt;framepos name=&quot;tip_pos&quot; objtype=&quot;site&quot; objname=&quot;tip&quot;/&gt;
+  &lt;/sensor&gt;
+
+  &lt;keyframe&gt;
+    &lt;key name=&quot;up&quot; qpos=&quot;2.5 0.3&quot;/&gt;
+  &lt;/keyframe&gt;
+&lt;/mujoco&gt;</code></pre></div>
+<p>새로 나온 것:</p>
+<div class="table-wrap"><table><thead><tr><th>요소</th><th>설명</th></tr></thead><tbody><tr><td><code>&lt;default&gt;</code></td><td>모든 joint 가 hinge·y축, 모든 geom 이 캡슐 — 반복을 없앰</td></tr><tr><td>중첩 <code>&lt;body&gt;</code></td><td>link2 의 pos 는 <strong>link1 프레임 기준</strong>. link1 이 돌면 link2 도 따라 돔</td></tr><tr><td><code>&lt;site&gt;</code></td><td>질량·충돌 없는 표시점. 끝점 위치를 센서로 읽으려고 둠</td></tr><tr><td><code>framepos</code></td><td>site 의 월드 좌표 3개 → sensordata[0..2]</td></tr><tr><td><code>qpos=&quot;2.5 0.3&quot;</code></td><td>j1 = 143°, j2 = 17° — 거의 거꾸로 세운 혼돈 시작점</td></tr></tbody></table></div>
+<h3 id="혼돈-작은-차이가-커진다">혼돈 — 작은 차이가 커진다<a class="anchor" href="#혼돈-작은-차이가-커진다">#</a></h3>
+<p>j2 의 시작 각도를 <strong>0.000001 rad(백만분의 1)</strong> 만 다르게 하고 두 번 돌려 끝점 위치를 비교했습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>끝점 위치 차이</th><th>처음 넘은 시각</th></tr></thead><tbody><tr><td>1 mm</td><td>2.7 s</td></tr><tr><td>1 cm</td><td>3.0 s</td></tr><tr><td>10 cm</td><td>4.3 s</td></tr></tbody></table></div>
+<p>4초 남짓이면 완전히 다른 궤적이 됩니다. 이것이 결정적 시스템의 <strong>혼돈(chaos)</strong> 이고, MuJoCo 는 같은 입력이면 비트 단위로 같은 결과를 내므로 이런 실험을 정확히 재현할 수 있습니다.</p>
+<h3 id="왜-rk4-와-작은-timestep-인가">왜 RK4 와 작은 timestep 인가<a class="anchor" href="#왜-rk4-와-작은-timestep-인가">#</a></h3>
+<p>20초 동안의 전체 에너지 변화(시작 에너지 30.1 J):</p>
+<div class="table-wrap"><table><thead><tr><th>적분기</th><th>dt = 0.0005</th><th>dt = 0.002</th></tr></thead><tbody><tr><td>RK4</td><td>−0.0000004 J</td><td>−0.00006 J</td></tr><tr><td>Euler</td><td><strong>−1.95 J</strong></td><td><strong>−6.05 J</strong></td></tr></tbody></table></div>
+<p>빠르게 도는 이중 진자에서 Euler 는 에너지를 눈에 띄게 잃어 점점 느려집니다. 접촉 없는 매끄러운 계는 RK4 가 맞습니다(2장).</p>
+<div class="callout callout-task"><div class="callout-title">도전 과제</div><div class="callout-body"><ol><li><strong>3중 진자</strong>: link2 안에 link3 를 같은 방식으로 넣으세요. tip site 는 link3 끝으로 옮깁니다.</li><li><strong>축 바꾸기</strong>: j2 의 축만 <code>axis=&quot;1 0 0&quot;</code> 으로 바꿔 보세요(공간 진자). 기본값보다 요소에 직접 쓴 속성이 우선합니다.</li><li><strong>범위 제한</strong>: j2 에 <code>range=&quot;-90 90&quot;</code> 을 주면 무슨 일이 생기나요? 범위 끝에서의 충돌을 <code>solref</code> 로 부드럽게도 해 보세요.</li><li><strong>플레이그라운드 그래프</strong>에서 <code>tip_pos[0]</code> 과 <code>tip_pos[2]</code> 를 함께 띄워 궤적을 관찰하세요.</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>hinge 관절의 axis 와 오른손 법칙으로 회전 방향을 예측할 수 있다.</li><li>움직이는 바디에 질량이 꼭 필요하다는 것을 오류로 확인했다.</li><li>키프레임 qpos 는 라디안이라는 것을 안다.</li><li>중첩 바디의 pos 가 부모 프레임 기준임을 이해했다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch14.html"><span>이전</span>실습 1 — 첫 MJCF: 떨어지는 물체</a><a class="pager-next" href="ch16.html"><span>다음</span>실습 3 — 구동기와 센서: 카트폴</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#이번-실습에서-만드는-것">이번 실습에서 만드는 것</a><a class="toc-l2" href="#단진자">단진자</a><a class="toc-l3" href="#1단계-고정점과-회전하는-바디">1단계 — 고정점과 회전하는 바디</a><a class="toc-l3" href="#2단계-막대와-추">2단계 — 막대와 추</a><a class="toc-l3" href="#3단계-센서">3단계 — 센서</a><a class="toc-l3" href="#4단계-30-들고-시작하는-키프레임">4단계 — 30° 들고 시작하는 키프레임</a><a class="toc-l3" href="#5단계-주기-측정">5단계 — 주기 측정</a><a class="toc-l2" href="#이중-진자">이중 진자</a><a class="toc-l3" href="#바디-안에-바디-사슬">바디 안에 바디 — 사슬</a><a class="toc-l3" href="#혼돈-작은-차이가-커진다">혼돈 — 작은 차이가 커진다</a><a class="toc-l3" href="#왜-rk4-와-작은-timestep-인가">왜 RK4 와 작은 timestep 인가</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>

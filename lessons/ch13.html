@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. MJCF 에디터 사용법 · MuJoCo Studio 강좌</title>
+<meta name="description" content="파일 목록, 적용·자동 적용, 스니펫, 요소 레퍼런스, 오류 콘솔 읽기, 정규화와 내보내기.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9881;</text></svg>">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="lesson-page">
+<button class="nav-toggle" id="navToggle" aria-label="목차 열기">&#9776;</button>
+<aside class="sidebar" id="sidebar">
+<nav class="sidebar-nav">
+<div class="brand-row"><a class="brand" href="../index.html"><span class="brand-mark">Mj</span><span class="brand-text">MuJoCo Studio 강좌</span></a><button class="theme-icon" type="button" data-theme-toggle data-theme-icon aria-label="테마 전환"></button></div>
+<div class="side-tools"><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a><a class="side-tool" href="https://samcho93.github.io/mujoco-studio/#/editor" target="_blank" rel="noopener">MJCF 에디터</a><a class="side-tool" href="../examples/index.html">실습 예제 파일</a></div>
+<div class="nav-part"><span class="nav-part-no">PART 1</span>MuJoCo 이해하기</div>
+<ul>
+<li><a href="../lessons/ch01.html" data-slug="ch01"><span class="nav-no">01</span>MuJoCo란 무엇인가</a></li>
+<li><a href="../lessons/ch02.html" data-slug="ch02"><span class="nav-no">02</span>시뮬레이션 루프와 시간 적분</a></li>
+<li><a href="../lessons/ch03.html" data-slug="ch03"><span class="nav-no">03</span>MjModel·MjData와 일반화 좌표</a></li>
+<li><a href="../lessons/ch04.html" data-slug="ch04"><span class="nav-no">04</span>접촉과 제약: 소프트 제약 모델</a></li>
+<li><a href="../lessons/ch05.html" data-slug="ch05"><span class="nav-no">05</span>구동기·센서·텐던·등식 구속</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 2</span>기술적 접근</div>
+<ul>
+<li><a href="../lessons/ch06.html" data-slug="ch06"><span class="nav-no">06</span>MJCF 문법 완전 정리</a></li>
+<li><a href="../lessons/ch07.html" data-slug="ch07"><span class="nav-no">07</span>질량·관성·충돌 형상 설계</a></li>
+<li><a href="../lessons/ch08.html" data-slug="ch08"><span class="nav-no">08</span>안정적인 시뮬레이션의 조건</a></li>
+<li><a href="../lessons/ch09.html" data-slug="ch09"><span class="nav-no">09</span>모델 개발 워크플로</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 3</span>MuJoCo Studio 기본</div>
+<ul>
+<li><a href="../lessons/ch10.html" data-slug="ch10"><span class="nav-no">10</span>MuJoCo Studio 시작하기</a></li>
+<li><a href="../lessons/ch11.html" data-slug="ch11"><span class="nav-no">11</span>뷰어로 모델 검사하기</a></li>
+<li><a href="../lessons/ch12.html" data-slug="ch12"><span class="nav-no">12</span>플레이그라운드: 시뮬레이션과 관찰</a></li>
+<li><a href="../lessons/ch13.html" class="active" data-slug="ch13"><span class="nav-no">13</span>MJCF 에디터 사용법</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 4</span>MJCF 파일 만들기 실습</div>
+<ul>
+<li><a href="../lessons/ch14.html" data-slug="ch14"><span class="nav-no">14</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></li>
+<li><a href="../lessons/ch15.html" data-slug="ch15"><span class="nav-no">15</span>실습 2 — 관절: 단진자와 이중 진자</a></li>
+<li><a href="../lessons/ch16.html" data-slug="ch16"><span class="nav-no">16</span>실습 3 — 구동기와 센서: 카트폴</a></li>
+<li><a href="../lessons/ch17.html" data-slug="ch17"><span class="nav-no">17</span>실습 4 — default 클래스로 로봇팔</a></li>
+<li><a href="../lessons/ch18.html" data-slug="ch18"><span class="nav-no">18</span>실습 5 — 이동 로봇과 환경 꾸미기</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 5</span>제어와 모델 가져오기</div>
+<ul>
+<li><a href="../lessons/ch19.html" data-slug="ch19"><span class="nav-no">19</span>컨트롤러 스크립트</a></li>
+<li><a href="../lessons/ch20.html" data-slug="ch20"><span class="nav-no">20</span>모델 가져오기와 도구 모음</a></li>
+</ul>
+<div class="nav-part"><span class="nav-part-no">PART 6</span>프로젝트와 확장</div>
+<ul>
+<li><a href="../lessons/ch21.html" data-slug="ch21"><span class="nav-no">21</span>프로젝트 1 — 궤도 차량 자율 주행</a></li>
+<li><a href="../lessons/ch22.html" data-slug="ch22"><span class="nav-no">22</span>프로젝트 2 — 로봇 거북이</a></li>
+<li><a href="../lessons/ch23.html" data-slug="ch23"><span class="nav-no">23</span>파이썬 MuJoCo로 이어가기 · 용어집</a></li>
+</ul>
+</nav>
+</aside>
+<div class="sidebar-scrim" id="scrim"></div>
+<main class="main">
+
+<article class="lesson" data-slug="ch13">
+  <div class="lesson-head">
+    <div class="crumbs">PART 3 MuJoCo Studio 기본 &middot; 약 20분</div>
+    <h1><span class="lesson-no">13</span>MJCF 에디터 사용법</h1>
+    <p class="lede">파일 목록, 적용·자동 적용, 스니펫, 요소 레퍼런스, 오류 콘솔 읽기, 정규화와 내보내기.</p>
+    <div class="lesson-actions">
+      <label class="done-toggle"><input type="checkbox" id="doneCheck"><span>학습 완료로 표시</span></label>
+      <a class="ghost-btn" href="https://samcho93.github.io/mujoco-studio/#/home" target="_blank" rel="noopener">MuJoCo Studio 열기</a>
+      <a class="ghost-btn" href="../examples/index.html">실습 예제 파일</a>
+    </div>
+  </div>
+  <div class="lesson-grid">
+    <div class="lesson-body">
+<h2 id="에디터의-역할">에디터의 역할<a class="anchor" href="#에디터의-역할">#</a></h2>
+<p>MJCF 에디터는 XML 을 쓰면서 <strong>결과를 바로 3D 로 확인</strong>하는 페이지입니다. PART 4 의 모든 실습을 여기서 합니다.</p>
+<figure class="shot"><img src="../assets/img/editor.jpg" alt="MJCF 에디터"><figcaption>MJCF 에디터 — 왼쪽 파일 목록, 가운데 코드와 콘솔, 오른쪽 미리보기와 요소 레퍼런스</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>영역</th><th>내용</th></tr></thead><tbody><tr><td>왼쪽</td><td>워크스페이스 파일 목록 (+ 추가, + 새 XML)</td></tr><tr><td>가운데 위</td><td>툴바</td></tr><tr><td>가운데</td><td>코드 에디터 (구문 강조, 줄 번호)</td></tr><tr><td>가운데 아래</td><td><strong>콘솔</strong> — 컴파일 오류·경고</td></tr><tr><td>오른쪽 위</td><td>실시간 3D 미리보기 (물리 없음)</td></tr><tr><td>오른쪽 아래</td><td><strong>요소 레퍼런스</strong> — 커서가 있는 태그의 설명</td></tr></tbody></table></div>
+<hr>
+<h2 id="툴바">툴바<a class="anchor" href="#툴바">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>버튼</th><th>하는 일</th></tr></thead><tbody><tr><td>✔ 적용 (Ctrl+S)</td><td>컴파일하고 미리보기 갱신</td></tr><tr><td>자동 적용</td><td>입력을 멈출 때마다 자동 컴파일</td></tr><tr><td>⇥ 포맷</td><td>들여쓰기 정리</td></tr><tr><td>➕ 스니펫 삽입</td><td>커서 위치에 자주 쓰는 블록 삽입</td></tr><tr><td>♻ 정규화</td><td>MuJoCo 가 해석한 결과로 다시 저장 (<code>mj_saveLastXML</code>)</td></tr><tr><td>▶ 플레이그라운드</td><td>적용하고 플레이그라운드로</td></tr><tr><td>⬇ 파일 / ⬇ zip</td><td>현재 XML / 프로젝트 전체 다운로드</td></tr></tbody></table></div>
+<h3 id="스니펫-목록">스니펫 목록<a class="anchor" href="#스니펫-목록">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>그룹</th><th>스니펫</th></tr></thead><tbody><tr><td>바디/관절</td><td>바디 + hinge, 바디 + slide, 자유 낙하 물체(freejoint), ball 관절</td></tr><tr><td>geom</td><td>구, 박스, 캡슐(fromto), 원기둥, 메시 geom</td></tr><tr><td>환경</td><td>바닥 + 체커 재질, 조명, 카메라</td></tr><tr><td>에셋</td><td>메시 파일, 재질</td></tr><tr><td>액추에이터</td><td>motor, position, velocity</td></tr><tr><td>센서</td><td>관절 위치/속도, IMU(가속도+자이로), 접촉(touch)</td></tr><tr><td>제약/텐던</td><td>equality connect, fixed 텐던, spatial 텐던</td></tr><tr><td>설정</td><td>option, compiler, default 클래스, 키프레임</td></tr><tr><td>템플릿</td><td><strong>빈 장면 (전체)</strong></td></tr></tbody></table></div>
+<div class="callout callout-tip"><div class="callout-title">요소 레퍼런스를 사전처럼</div><div class="callout-body"><p>속성 이름이 기억나지 않으면 태그 안(예: <code>&lt;joint</code> 다음)에 커서를 두세요. 오른쪽 아래에 그 요소의 설명과 속성 목록이 뜨고, 예시 코드를 <strong>삽입</strong> 버튼으로 넣을 수 있습니다.</p></div></div>
+<hr>
+<h2 id="콘솔과-오류-메시지">콘솔과 오류 메시지<a class="anchor" href="#콘솔과-오류-메시지">#</a></h2>
+<p>컴파일에 실패하면 MuJoCo 가 돌려준 메시지가 콘솔에 나오고, 가능하면 <strong>오류 줄이 강조</strong>됩니다. 오류가 있는 동안 미리보기는 마지막으로 성공한 모델을 유지합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>메시지 (일부)</th><th>원인과 해결</th></tr></thead><tbody><tr><td><code>XML parse error</code></td><td>태그가 안 닫힘, 따옴표 누락. 그 줄 <strong>위쪽</strong>도 확인</td></tr><tr><td><code>unrecognized attribute</code></td><td>철자 오류, 또는 그 요소에 없는 속성</td></tr><tr><td><code>unrecognized element</code></td><td>잘못된 부모 안에 씀 (예: <code>&lt;geom&gt;</code> 을 <code>&lt;actuator&gt;</code> 안에)</td></tr><tr><td><code>could not open file</code> / <code>resource not found</code></td><td>메시·텍스처 경로 (10장 경로 규칙)</td></tr><tr><td><code>mass and inertia of moving bodies must be larger than mjMINVAL</code></td><td>움직이는 바디에 질량이 0 (7장)</td></tr><tr><td><code>repeated name</code></td><td>같은 종류에 같은 이름</td></tr><tr><td><code>unknown default class</code></td><td>정의되지 않은 class</td></tr><tr><td><code>inertia must satisfy A + B &gt;= C</code></td><td>관성 삼각 부등식 위반 (7장)</td></tr></tbody></table></div>
+<div class="callout callout-warn"><div class="callout-title">&quot;XML parse error&quot; 의 줄 번호</div><div class="callout-body"><p>XML 파서는 <strong>문제가 드러난 곳</strong>을 알려 줍니다. 닫는 태그를 빼먹은 경우 실제 실수는 훨씬 위에 있을 수 있습니다. <strong>⇥ 포맷</strong> 을 눌러 들여쓰기가 이상해지는 지점을 찾으면 빠릅니다.</p></div></div>
+<hr>
+<h2 id="여러-파일-다루기">여러 파일 다루기<a class="anchor" href="#여러-파일-다루기">#</a></h2>
+<ul><li><strong>+ 새 XML</strong> 로 include 용 파일을 만들고, 메인 XML 에서 <code>&lt;include file=&quot;robot.xml&quot;/&gt;</code> 합니다.</li><li>파일 목록에서 <strong>메인 파일</strong>을 지정합니다. 컴파일은 메인 파일에서 시작합니다.</li><li><strong>+ 추가</strong> 로 메시(STL/OBJ)·텍스처(PNG)를 넣습니다. <code>file=&quot;...&quot;</code> 경로와 맞춰야 합니다.</li><li>파일 이름을 바꾸면 XML 안의 <code>file=&quot;...&quot;</code> 참조는 <strong>직접</strong> 고쳐야 합니다.</li></ul>
+<hr>
+<h2 id="정규화-엔진이-본-모델">정규화 (♻) — 엔진이 본 모델<a class="anchor" href="#정규화-엔진이-본-모델">#</a></h2>
+<p>정규화는 현재 모델을 MuJoCo 로 컴파일한 뒤 엔진이 해석한 결과를 다시 XML 로 저장해 메인 파일을 교체합니다.</p>
+<ul><li>include 가 병합되고, 기본값·클래스가 반영된 결과가 보입니다.</li><li><strong>주석이 사라집니다.</strong> 확인용으로만 쓰거나, 먼저 ⬇ 파일로 백업하세요.</li></ul>
+<hr>
+<h2 id="part-4-실습을-위한-준비">PART 4 실습을 위한 준비<a class="anchor" href="#part-4-실습을-위한-준비">#</a></h2>
+<p>PART 4 에서는 빈 장면에서 시작해 MJCF 를 한 줄씩 씁니다. 매번 이렇게 시작하세요.</p>
+<ol><li>지금 워크스페이스에 소중한 작업이 있다면 <strong>저장</strong> 또는 <strong>내보내기</strong>.</li><li>MJCF 에디터를 열고 <strong>자동 적용</strong> 을 켭니다.</li><li>편집 영역을 모두 지우고(Ctrl+A → Delete) 실습의 첫 코드를 붙여 넣습니다.</li><li>실습 단계마다 코드를 덧붙이며 미리보기를 봅니다.</li><li>동역학을 볼 때는 <strong>▶ 플레이그라운드</strong>.</li></ol>
+<p>완성본은 <a href="../examples/index.html">실습 예제 파일</a> 에 있습니다. 상단 <strong>열기</strong> 로 바로 열 수도 있습니다.</p>
+<div class="callout callout-task"><div class="callout-title">실습 — 오류 메시지 체험</div><div class="callout-body"><ol><li>에디터에서 <strong>스니펫 → 템플릿 → 빈 장면 (전체)</strong> 를 넣고 적용합니다.</li><li>다음 실수를 하나씩 일부러 해 보고 콘솔 메시지를 읽습니다. 각각 고친 뒤 다음으로.<ul><li><code>&lt;geom type=&quot;sphere&quot; size=&quot;0.1&quot;&gt;</code> 처럼 <code>/</code> 를 빼서 태그를 안 닫기</li><li><code>&lt;geom type=&quot;sphere&quot; sise=&quot;0.1&quot;/&gt;</code> 철자 오류</li><li><code>&lt;body&gt;</code> 안에 <code>&lt;motor .../&gt;</code> 쓰기</li><li>같은 이름의 바디 두 개</li><li>freejoint 바디의 geom 에 <code>mass=&quot;0&quot;</code></li></ul></li><li>각 오류가 어떤 메시지로 나오는지 표로 정리해 두면 PART 4 에서 시간을 크게 아낍니다.</li></ol></div></div>
+<div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>자동 적용, 스니펫, 요소 레퍼런스로 빠르게 쓰는 흐름을 안다.</li><li>자주 보는 컴파일 오류 7가지의 원인을 안다.</li><li>정규화가 주석을 지운다는 것을 안다.</li></ul></div></div>
+      <nav class="pager"><a class="pager-prev" href="ch12.html"><span>이전</span>플레이그라운드: 시뮬레이션과 관찰</a><a class="pager-next" href="ch14.html"><span>다음</span>실습 1 — 첫 MJCF: 떨어지는 물체</a></nav>
+    </div>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#에디터의-역할">에디터의 역할</a><a class="toc-l2" href="#툴바">툴바</a><a class="toc-l3" href="#스니펫-목록">스니펫 목록</a><a class="toc-l2" href="#콘솔과-오류-메시지">콘솔과 오류 메시지</a><a class="toc-l2" href="#여러-파일-다루기">여러 파일 다루기</a><a class="toc-l2" href="#정규화-엔진이-본-모델">정규화 (♻) — 엔진이 본 모델</a><a class="toc-l2" href="#part-4-실습을-위한-준비">PART 4 실습을 위한 준비</a></div></aside>
+  </div>
+</article>
+
+</main>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>
