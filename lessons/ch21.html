@@ -82,7 +82,7 @@
 <figure class="shot"><img src="../assets/img/tracked-drive.jpg" alt="궤도형 구동부"><figcaption>궤도형 구동부 — 알루미늄 프레임, 뒤쪽 모터 2개, 좌우 고무 궤도</figcaption></figure>
 <hr>
 <h2 id="1단계-모델-해부-mjcf-를-읽는다">1단계 — 모델 해부: MJCF 를 읽는다<a class="anchor" href="#1단계-모델-해부-mjcf-를-읽는다">#</a></h2>
-<p>라이브러리에서 <strong>에디터</strong>로 엽니다. 이 모델은 3D 메시(GLB)를 분석해 치수를 재고 <strong>기본 형상으로 다시 만든</strong> 것입니다. 핵심 부분만 보면:</p>
+<p>라이브러리에서 <strong>📝 코드</strong>(에디터)로 엽니다. 3D 에서 바퀴나 차체를 클릭하면 XML 의 해당 줄로 바로 이동하니, 아래 코드를 그렇게 찾아 가며 읽으세요. 이 모델은 3D 메시(GLB)를 분석해 치수를 재고 <strong>기본 형상으로 다시 만든</strong> 것입니다. 핵심 부분만 보면:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">xml</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-xml">&lt;option timestep=&quot;0.002&quot; integrator=&quot;implicitfast&quot; cone=&quot;elliptic&quot; impratio=&quot;5&quot;/&gt;
 
 &lt;default&gt;

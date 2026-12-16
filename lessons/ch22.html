@@ -90,7 +90,7 @@
  9 10 11   뒤오른: 고관절 yaw, 고관절 pitch, 무릎
 12 13 14   목    : yaw, pitch, extend(넣고 빼기, slide −0.07 .. 0.02 m)</code></pre></div>
 <ul><li>다리 하나가 3자유도: <strong>yaw</strong>(발을 앞뒤로), <strong>pitch</strong>(다리를 들기), <strong>팔꿈치/무릎</strong>(아래 기둥을 수직으로 유지).</li><li>뒷다리는 앞다리를 거울처럼 뒤집은 구조(넓적다리가 뒤로 거의 수평, 무릎에서 꺾인 기둥).</li><li>목은 hinge 2개 + <strong>slide 1개</strong> — 등껍질 속으로 쏙 들어갑니다.</li><li>발은 <strong>타원체</strong> geom (7장: 박스 발보다 안정), 각 발에 <code>touch</code> 센서.</li><li>총 질량 <strong>20.0 kg</strong> (9장: 질량을 먼저 확정).</li></ul>
-<p>뷰어에서 관절 슬라이더로 다리 하나씩 움직여 이 표를 확인하세요(11장).</p>
+<p>뷰어에서 관절 슬라이더로 다리 하나씩 움직여 이 표를 확인하세요(11장). 실사 메시 모델을 에디터로 열고 3D 에서 다리를 클릭하면 그 부분을 움직이는 바디(예: <code>front_r_fore</code>)가 선택되고 XML 의 그 <code>&lt;body&gt;</code> 줄이 하이라이트됩니다 — 스킨은 geom 이 아니라 바디의 움직임을 따라 휘는 메시이기 때문입니다.</p>
 <h2 id="2단계-걸음새-gait-이해">2단계 — 걸음새 (gait) 이해<a class="anchor" href="#2단계-걸음새-gait-이해">#</a></h2>
 <p>템플릿 <strong>로봇 거북이 걷기</strong> 는 실제 거북이 영상과 같은 <strong>측면 순서 걸음(lateral sequence)</strong> 입니다.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">한 주기 4초, 한 번에 한 다리만 공중 (swing 25 %)
