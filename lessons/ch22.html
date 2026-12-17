@@ -92,7 +92,7 @@
 <ul><li>다리 하나가 3자유도: <strong>yaw</strong>(발을 앞뒤로), <strong>pitch</strong>(다리를 들기), <strong>팔꿈치/무릎</strong>(아래 기둥을 수직으로 유지).</li><li>뒷다리는 앞다리를 거울처럼 뒤집은 구조(넓적다리가 뒤로 거의 수평, 무릎에서 꺾인 기둥).</li><li>목은 hinge 2개 + <strong>slide 1개</strong> — 등껍질 속으로 쏙 들어갑니다.</li><li>발은 <strong>타원체</strong> geom (7장: 박스 발보다 안정), 각 발에 <code>touch</code> 센서.</li><li>총 질량 <strong>20.0 kg</strong> (9장: 질량을 먼저 확정).</li></ul>
 <p>뷰어에서 관절 슬라이더로 다리 하나씩 움직여 이 표를 확인하세요(11장). 실사 메시 모델을 에디터로 열고 3D 에서 다리를 클릭하면 그 부분을 움직이는 바디(예: <code>front_r_fore</code>)가 선택되고 XML 의 그 <code>&lt;body&gt;</code> 줄이 하이라이트됩니다 — 스킨은 geom 이 아니라 바디의 움직임을 따라 휘는 메시이기 때문입니다.</p>
 <h2 id="2단계-걸음새-gait-이해">2단계 — 걸음새 (gait) 이해<a class="anchor" href="#2단계-걸음새-gait-이해">#</a></h2>
-<p>템플릿 <strong>로봇 거북이 걷기</strong> 는 실제 거북이 영상과 같은 <strong>측면 순서 걸음(lateral sequence)</strong> 입니다.</p>
+<p>동작 <strong>걷기</strong> 는 실제 거북이 영상과 같은 <strong>측면 순서 걸음(lateral sequence)</strong> 입니다.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">한 주기 4초, 한 번에 한 다리만 공중 (swing 25 %)
   위상 0.00  왼뒤  →  0.25  왼앞  →  0.50  오른뒤  →  0.75  오른앞</code></pre></div>
 <p>각 다리의 위상 함수:</p>
@@ -104,9 +104,10 @@
 }</code></pre></div>
 <div class="table-wrap"><table><thead><tr><th>구간</th><th>발의 움직임</th><th>몸</th></tr></thead><tbody><tr><td>swing (25 %)</td><td>들어서 앞으로 (반 코사인)</td><td>세 다리로 지지</td></tr><tr><td>stance (75 %)</td><td>땅을 디딘 채 뒤로 일정 속도</td><td>앞으로 나아감</td></tr></tbody></table></div>
 <p>세 다리가 항상 땅에 있으므로 <strong>정적으로 안정</strong>합니다. 빠른 걸음(<code>TROT</code>)은 대각선 두 다리씩 들어 주기가 2초로 짧아집니다.</p>
-<h3 id="걸음-템플릿-7종">걸음 템플릿 7종<a class="anchor" href="#걸음-템플릿-7종">#</a></h3>
-<div class="table-wrap"><table><thead><tr><th>템플릿</th><th>걸음</th></tr></thead><tbody><tr><td>로봇 거북이 걷기</td><td>측면 순서, 4초</td></tr><tr><td>뒤로 걷기</td><td>보폭 배율 −1</td></tr><tr><td>제자리 회전</td><td>왼쪽 다리 뒤로, 오른쪽 다리 앞으로</td></tr><tr><td>원 그리며 걷기</td><td>좌우 보폭 차이</td></tr><tr><td>빠른 걸음 (대각)</td><td>trot, 2초</td></tr><tr><td>숨었다가 다시 걷기</td><td>다리 들고 목 집어넣기(crouch)</td></tr><tr><td>순찰 미션</td><td>순서표로 위 동작 조합</td></tr></tbody></table></div>
-<div class="callout callout-task"><div class="callout-title">실습 — 걸음 파라미터 실험</div><div class="callout-body"><ol><li><strong>로봇 거북이 (실사 메시)</strong> 를 플레이그라운드로 열고 <strong>로봇 거북이 걷기</strong> 템플릿을 적용합니다.</li><li><code>PERIOD</code> 를 4 → 2.5 로 줄여 보세요. 더 빨라지나요, 넘어지나요?</li><li><code>SWING</code> 을 0.25 → 0.4 로 늘리면 두 다리가 동시에 공중에 있는 순간이 생깁니다. 몸이 어떻게 흔들리나요?</li><li>그래프에 발 touch 센서 4개를 함께 띄워 어느 순간 어느 발이 떠 있는지 확인합니다.</li></ol></div></div>
+<h3 id="걸음-동작-7종">걸음 동작 7종<a class="anchor" href="#걸음-동작-7종">#</a></h3>
+<p>제어 탭 <strong>🎬 동작</strong> 에 있는 버튼들입니다. 코드는 <a href="../examples/index.html">실습 예제 파일</a> 의 <code>tortoise_*.js</code> 입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>동작</th><th>걸음</th></tr></thead><tbody><tr><td>걷기</td><td>측면 순서, 4초</td></tr><tr><td>뒤로 걷기</td><td>보폭 배율 −1</td></tr><tr><td>제자리 회전</td><td>왼쪽 다리 뒤로, 오른쪽 다리 앞으로</td></tr><tr><td>원 그리며 걷기</td><td>좌우 보폭 차이</td></tr><tr><td>빠른 걸음 (대각)</td><td>trot, 2초</td></tr><tr><td>숨었다가 다시 걷기</td><td>다리 들고 목 집어넣기(crouch)</td></tr><tr><td>순찰 미션</td><td>순서표로 위 동작 조합</td></tr></tbody></table></div>
+<div class="callout callout-task"><div class="callout-title">실습 — 걸음 파라미터 실험</div><div class="callout-body"><ol><li><strong>로봇 거북이 (실사 메시)</strong> 를 열고, <a href="../examples/index.html">실습 예제 파일</a> 의 <code>tortoise_walk.js</code> 를 내려받아 MJCF 에디터 <strong>파일 → + 추가</strong> 로 넣습니다(<code>scripts/</code> 폴더). 에디터에서 고치고 <strong>▶ 플레이그라운드에서 실행</strong> 합니다. 먼저 🎬 동작 <strong>걷기</strong> 로 원래 모습을 보세요.</li><li><code>PERIOD</code> 를 4 → 2.5 로 줄여 보세요. 더 빨라지나요, 넘어지나요?</li><li><code>SWING</code> 을 0.25 → 0.4 로 늘리면 두 다리가 동시에 공중에 있는 순간이 생깁니다. 몸이 어떻게 흔들리나요?</li><li>그래프에 발 touch 센서 4개를 함께 띄워 어느 순간 어느 발이 떠 있는지 확인합니다.</li></ol></div></div>
 <hr>
 <h2 id="3단계-발자국-접촉-압력-해석">3단계 — 발자국: 접촉 압력 해석<a class="anchor" href="#3단계-발자국-접촉-압력-해석">#</a></h2>
 <p>실사 메시 모델은 잔디 위를 걸으면 <strong>발이 누른 압력만큼</strong> 발자국이 남습니다. MuJoCo 바닥은 변형되지 않으므로, Studio 가 엔진이 계산한 <strong>실제 접촉력</strong>으로 압력을 구해 그립니다(12장 <code>studio:prints</code>).</p>
@@ -130,19 +131,19 @@
 force = 300·ctrl + 300·q0 − 300·q − 15·q̇  =  300·(ctrl + q0 − q) − 15·q̇</code></pre></div>
 <p><code>biasprm[0]</code> 에 <code>kp × q0</code> 를 넣으면 목표 자세가 q0 만큼 옮겨집니다(다리마다 접는 각도 q0 가 다름). 그래서 <strong>원래 거북이의 걸음 코드(ctrl 이 0 근처에서 흔들리는 값)를 그대로</strong> 줘도, 다리는 접힌 자세 주변에서 흔들려 발이 바닥 위 약 1 cm 에 뜹니다. 코드 재사용을 위한 모델 쪽 해결책입니다.</p>
 <h3 id="다리-흉내를-이동에-맞추기">다리 흉내를 이동에 맞추기<a class="anchor" href="#다리-흉내를-이동에-맞추기">#</a></h3>
-<p>템플릿 <strong>궤도 거북이: 키보드 조종</strong> 의 <code>mimic(data, t, v, w)</code> 는 실제 속도에 따라 걸음 종류(전진/후진/좌회전/우회전)와 빠르기를 고릅니다. 걸음 위상을 <strong>시간이 아니라 이동량으로</strong> 진행시키므로 멈추면 다리도 멈춥니다.</p>
+<p>동작 <strong>키보드 조종</strong>(<code>tt_keys.js</code>)의 <code>mimic(data, t, v, w)</code> 는 실제 속도에 따라 걸음 종류(전진/후진/좌회전/우회전)와 빠르기를 고릅니다. 걸음 위상을 <strong>시간이 아니라 이동량으로</strong> 진행시키므로 멈추면 다리도 멈춥니다.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">_ph += dt * Math.min(2.5, mag / STEP_V);          // 이동 속도에 비례해 위상 진행
 legs(data.ctrl, _ph * g.period / 2, g, Math.min(1, mag / 0.04));</code></pre></div>
 <hr>
 <h2 id="5단계-내-미션-만들기-과제">5단계 — 내 미션 만들기 (과제)<a class="anchor" href="#5단계-내-미션-만들기-과제">#</a></h2>
-<p><strong>궤도 거북이</strong> 로 다음을 하는 스크립트를 작성하세요. <strong>궤도 거북이: 순찰 미션</strong> 템플릿의 <code>PLAN</code> 형식을 출발점으로 쓰면 됩니다.</p>
+<p><strong>궤도 거북이</strong> 로 다음을 하는 스크립트를 작성하세요. <code>tt_patrol.js</code>(🎬 동작 <strong>순찰 미션</strong>)의 <code>PLAN</code> 형식을 출발점으로 쓰면 됩니다.</p>
 <ol><li>1 m 직진 (0.12 m/s) — 다리는 걷는 흉내</li><li>멈춰서 3초간 두리번 (<code>look</code>)</li><li>오른쪽으로 90° 돌기 — 자이로 대신 <code>yaw(data.qpos)</code> 로 판정해 정확히 90° 에서 멈추기 (19장 상태 기계)</li><li>등껍질 속으로 숨기 (<code>crouch</code>) 5초</li><li>처음 위치로 돌아오기 (웨이포인트 추종, 21장)</li></ol>
 <h3 id="더-나아가기">더 나아가기<a class="anchor" href="#더-나아가기">#</a></h3>
 <ul><li><strong>다리 보행 vs 궤도</strong>: 원래 로봇 거북이(다리 보행)와 궤도 거북이를 같은 1 m 직진에 걸리는 시간, 방향 오차로 비교해 보세요.</li><li><strong>경사</strong>: 물리 옵션의 중력 벡터를 <code>1.5 0 -9.69</code> (약 9°) 로 바꿔 경사를 흉내 내고 두 모델이 미끄러지는지 비교하세요.</li><li><strong>발자국 분석</strong>: 실사 메시 모델에서 발 touch 센서를 CSV 로 기록해, 걸음 한 주기 동안 각 발의 하중 변화를 그래프로 그려 보세요.</li></ul>
 <div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>거북이 15개 구동기의 순서와 다리 3자유도의 역할을 설명할 수 있다.</li><li>측면 순서 걸음의 위상 구조와 정적 안정성을 안다.</li><li>접촉력 ÷ 면적으로 지면 압력을 계산할 수 있다.</li><li>궤도 거북이의 혼합 설계 기법(충돌 끄기, affine 바이어스로 서보 0점 옮기기, equality 궤도)을 설명할 수 있다.</li></ul></div></div>
       <nav class="pager"><a class="pager-prev" href="ch21.html"><span>이전</span>프로젝트 1 — 궤도 차량 자율 주행</a><a class="pager-next" href="ch23.html"><span>다음</span>파이썬 MuJoCo로 이어가기 · 용어집</a></nav>
     </div>
-    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#프로젝트-목표">프로젝트 목표</a><a class="toc-l2" href="#1단계-다리-구조와-구동기-순서">1단계 — 다리 구조와 구동기 순서</a><a class="toc-l2" href="#2단계-걸음새-gait-이해">2단계 — 걸음새 (gait) 이해</a><a class="toc-l3" href="#걸음-템플릿-7종">걸음 템플릿 7종</a><a class="toc-l2" href="#3단계-발자국-접촉-압력-해석">3단계 — 발자국: 접촉 압력 해석</a><a class="toc-l3" href="#손으로-계산해-보기">손으로 계산해 보기</a><a class="toc-l2" href="#4단계-궤도-거북이-혼합-설계">4단계 — 궤도 거북이: 혼합 설계</a><a class="toc-l3" href="#서보-0점-옮기기-다시-보기">서보 0점 옮기기 다시 보기</a><a class="toc-l3" href="#다리-흉내를-이동에-맞추기">다리 흉내를 이동에 맞추기</a><a class="toc-l2" href="#5단계-내-미션-만들기-과제">5단계 — 내 미션 만들기 (과제)</a><a class="toc-l3" href="#더-나아가기">더 나아가기</a></div></aside>
+    <aside class="lesson-toc"><div class="toc-title">이 장의 내용</div><div class="toc-links"><a class="toc-l2" href="#프로젝트-목표">프로젝트 목표</a><a class="toc-l2" href="#1단계-다리-구조와-구동기-순서">1단계 — 다리 구조와 구동기 순서</a><a class="toc-l2" href="#2단계-걸음새-gait-이해">2단계 — 걸음새 (gait) 이해</a><a class="toc-l3" href="#걸음-동작-7종">걸음 동작 7종</a><a class="toc-l2" href="#3단계-발자국-접촉-압력-해석">3단계 — 발자국: 접촉 압력 해석</a><a class="toc-l3" href="#손으로-계산해-보기">손으로 계산해 보기</a><a class="toc-l2" href="#4단계-궤도-거북이-혼합-설계">4단계 — 궤도 거북이: 혼합 설계</a><a class="toc-l3" href="#서보-0점-옮기기-다시-보기">서보 0점 옮기기 다시 보기</a><a class="toc-l3" href="#다리-흉내를-이동에-맞추기">다리 흉내를 이동에 맞추기</a><a class="toc-l2" href="#5단계-내-미션-만들기-과제">5단계 — 내 미션 만들기 (과제)</a><a class="toc-l3" href="#더-나아가기">더 나아가기</a></div></aside>
   </div>
 </article>
 

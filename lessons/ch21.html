@@ -126,12 +126,13 @@
 <h3 id="차동-조향-공식">차동 조향 공식<a class="anchor" href="#차동-조향-공식">#</a></h3>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">왼쪽 궤도 = (v − ω·W/2) / R        R = 0.135 m (바퀴 반지름)
 오른쪽 궤도 = (v + ω·W/2) / R      W = 0.72 m (유효 궤도 간격, 미끄럼 포함)</code></pre></div>
-<p>Studio 의 궤도 템플릿들은 모두 이 공식을 <code>drive(data, v, w)</code> 도우미로 씁니다. 궤도 차량은 회전할 때 궤도가 옆으로 <strong>미끄러지므로</strong> 기하학적 간격(0.72 m 보다 좁은 실제 궤도 중심 간격)이 아닌 <strong>실험으로 맞춘 유효 간격</strong>을 씁니다.</p>
+<p>이 장의 스크립트들은 모두 이 공식을 <code>drive(data, v, w)</code> 도우미로 씁니다. 궤도 차량은 회전할 때 궤도가 옆으로 <strong>미끄러지므로</strong> 기하학적 간격(0.72 m 보다 좁은 실제 궤도 중심 간격)이 아닌 <strong>실험으로 맞춘 유효 간격</strong>을 씁니다.</p>
 <hr>
 <h2 id="2단계-손으로-몰기">2단계 — 손으로 몰기<a class="anchor" href="#2단계-손으로-몰기">#</a></h2>
-<ol><li>플레이그라운드 <strong>제어</strong> 탭에서 left_drive / right_drive 를 같은 값 → 직진, 반대 값 → 제자리 회전.</li><li>스크립트 → <strong>궤도 차량: 키보드 조종</strong> 템플릿 → 적용 → 뷰 클릭 → W/A/S/D, Shift 로 빠르게.</li><li>장면의 턱·경사로·울퉁불퉁한 잔디 구역을 지나 보세요. 그래프에 <code>chassis_vel[0]</code> 을 띄우면 오르막에서 속도가 떨어지는 것이 보입니다.</li></ol>
+<ol><li>플레이그라운드 <strong>제어</strong> 탭에서 left_drive / right_drive 를 같은 값 → 직진, 반대 값 → 제자리 회전.</li><li>제어 탭 <strong>🎬 동작 → 키보드 조종</strong> → 뷰 클릭 → W/A/S/D, Shift 로 빠르게.</li><li>장면의 턱·경사로·울퉁불퉁한 잔디 구역을 지나 보세요. 그래프에 <code>chassis_vel[0]</code> 을 띄우면 오르막에서 속도가 떨어지는 것이 보입니다.</li></ol>
 <h2 id="3단계-방향-유지-자이로-pd">3단계 — 방향 유지 (자이로 PD)<a class="anchor" href="#3단계-방향-유지-자이로-pd">#</a></h2>
-<p>템플릿 <strong>궤도 차량: 직진 유지 (자이로 보정)</strong> 은 &quot;왼쪽 모터가 15 % 약하다&quot;는 외란을 일부러 넣습니다.</p>
+<div class="callout callout-info"><div class="callout-title">이 장의 코드 받기</div><div class="callout-body"><p>앱의 🎬 동작 버튼은 코드를 보여 주지 않습니다. 이 장의 스크립트 전체는 <a href="../examples/index.html">실습 예제 파일</a> 의 <code>track_*.js</code> 로 받을 수 있습니다. MJCF 에디터 <strong>파일 → + 추가</strong> 로 넣으면 <code>scripts/</code> 에 들어가고, 고친 뒤 <strong>▶ 플레이그라운드에서 실행</strong> 합니다. (원본은 <code>track_heading.js</code>, <code>track_cruise.js</code>, <code>track_waypoints.js</code>, <code>track_slalom.js</code>, <code>track_keys.js</code>, <code>track_tour.js</code>)</p></div></div>
+<p>동작 <strong>직진 유지 (자이로 보정)</strong> 은 &quot;왼쪽 모터가 15 % 약하다&quot;는 외란을 일부러 넣습니다.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">const CLOSED_LOOP = true, MISMATCH = 0.85;
 const SPEED = 0.8, KP = 3.0, KD = 0.3, LANE_K = 1.0;
 function control(model, data, t) {
@@ -145,16 +146,16 @@ function control(model, data, t) {
 <ul><li><code>yaw(q)</code> : free 관절 쿼터니언 <code>qpos[3..6]</code> 에서 방향각을 꺼냅니다(3장).</li><li>방향 오차에 비례(P) + 자이로 각속도로 감쇠(D).</li><li>차선 복귀: y 가 벗어나면 차선 쪽을 향하도록 목표 방향을 기울임 — <strong>바깥 고리(위치) → 안쪽 고리(방향)</strong> 의 계층 제어.</li></ul>
 <p><code>CLOSED_LOOP = false</code> 로 바꿔 비교하세요. 보정 없이는 10초에 약 1 m 옆으로 벗어납니다.</p>
 <h2 id="4단계-정속-주행-속도-pi">4단계 — 정속 주행 (속도 PI)<a class="anchor" href="#4단계-정속-주행-속도-pi">#</a></h2>
-<p>템플릿 <strong>궤도 차량: 정속 주행 (속도 PI 제어)</strong>:</p>
+<p>동작 <strong>정속 주행 (속도 PI)</strong> — 코드 <code>track_cruise.js</code>:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-text">궤도 속도 = 목표/R (앞먹임) + KP·오차 + KI·∫오차</code></pre></div>
 <div class="table-wrap"><table><thead><tr><th>항</th><th>역할</th></tr></thead><tbody><tr><td>앞먹임 <code>TARGET / R</code></td><td>평지에서 필요한 궤도 속도를 미리 넣음</td></tr><tr><td><code>KP·e</code></td><td>오차에 즉시 반응</td></tr><tr><td><code>KI·∫e</code></td><td>오르막처럼 <strong>계속되는</strong> 저항을 이김 (18장 로버가 이론보다 느렸던 이유를 해결)</td></tr><tr><td>적분 포화 방지</td><td>적분값을 제한해 장애물에 막혔다 풀릴 때 튀어나가지 않게</td></tr></tbody></table></div>
 <p><code>KI = 0</code> 으로 두고 경사로를 오르며 <code>chassis_vel[0]</code> 그래프를 비교해 보세요.</p>
 <h2 id="5단계-경로-추종-웨이포인트">5단계 — 경로 추종 (웨이포인트)<a class="anchor" href="#5단계-경로-추종-웨이포인트">#</a></h2>
-<p>템플릿 <strong>궤도 차량: 웨이포인트 따라가기</strong>: 목표점 방향과 현재 방향의 차이로 회전하고, 오차가 크면 제자리에서 먼저 돕니다.</p>
+<p>동작 <strong>웨이포인트 따라가기</strong> — 코드 <code>track_waypoints.js</code>: 목표점 방향과 현재 방향의 차이로 회전하고, 오차가 크면 제자리에서 먼저 돕니다.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">js</span><button class="copy-btn" type="button">복사</button></div><pre><code class="lang-js">const err = wrap(Math.atan2(gy - y, gx - x) - th);
 const v = Math.abs(err) &gt; 0.5 ? 0 : SPEED * Math.cos(err) * Math.min(1, dist / 0.6 + 0.2);
 drive(data, v, clamp(KP * err, -1.5, 1.5));</code></pre></div>
-<p><code>POINTS</code> 를 바꿔 장애물을 피해 도는 경로를 만들어 보세요. <strong>슬라럼</strong> 템플릿은 목표 방향을 사인파로 흔드는 변형입니다.</p>
+<p><code>POINTS</code> 를 바꿔 장애물을 피해 도는 경로를 만들어 보세요. <strong>슬라럼</strong>(<code>track_slalom.js</code>)은 목표 방향을 사인파로 흔드는 변형입니다.</p>
 <hr>
 <h2 id="6단계-내-미션-만들기-과제">6단계 — 내 미션 만들기 (과제)<a class="anchor" href="#6단계-내-미션-만들기-과제">#</a></h2>
 <p>위 층들을 조합해 다음 미션을 수행하는 스크립트를 직접 작성하세요(19장 상태 기계 패턴).</p>
@@ -166,7 +167,7 @@ drive(data, v, clamp(KP * err, -1.5, 1.5));</code></pre></div>
 &lt;!-- &lt;sensor&gt; 맨 끝에 (기존 인덱스가 안 바뀌도록) --&gt;
 &lt;rangefinder name=&quot;front_dist&quot; site=&quot;front_ray&quot;/&gt;   &lt;!-- sensordata[11] --&gt;</code></pre></div>
 <p><code>rangefinder</code> 는 site 의 <strong>z 축</strong> 방향으로 가장 가까운 geom 까지 거리를 재고, 없으면 −1 을 냅니다. 0.6 m 안에 장애물이 있으면 멈추거나 돌아가는 규칙을 미션에 넣어 보세요.</p>
-<div class="callout callout-warn"><div class="callout-title">센서는 맨 끝에 추가</div><div class="callout-body"><p>센서를 중간에 끼우면 뒤 센서들의 인덱스가 밀려 기존 템플릿이 모두 엉뚱한 값을 읽습니다(3장 &quot;인덱스를 외우지 마세요&quot;).</p></div></div>
+<div class="callout callout-warn"><div class="callout-title">센서는 맨 끝에 추가</div><div class="callout-body"><p>센서를 중간에 끼우면 뒤 센서들의 인덱스가 밀려 기존 스크립트가 모두 엉뚱한 값을 읽습니다(3장 &quot;인덱스를 외우지 마세요&quot;).</p></div></div>
 <div class="callout callout-check"><div class="callout-title">체크포인트</div><div class="callout-body"><ul><li>궤도 차량 MJCF 의 근사(바퀴 + equality + 그림 벨트)를 설명할 수 있다.</li><li>차동 조향 공식과 유효 궤도 간격의 의미를 안다.</li><li>방향 PD, 속도 PI(+앞먹임, 적분 포화 방지), 웨이포인트 추종을 계층으로 쌓을 수 있다.</li><li>rangefinder 를 추가하고 센서 인덱스를 관리할 수 있다.</li></ul></div></div>
       <nav class="pager"><a class="pager-prev" href="ch20.html"><span>이전</span>모델 가져오기와 도구 모음</a><a class="pager-next" href="ch22.html"><span>다음</span>프로젝트 2 — 로봇 거북이</a></nav>
     </div>

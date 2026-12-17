@@ -545,6 +545,29 @@ MJCF 에디터에 붙여 넣고 **Ctrl+S** 로 적용합니다(13장).
 | [ex05_arm.xml](~/examples/ex05_arm.xml) | 17 | default 클래스 5종, 3축 팔 + 평행 그리퍼, equality | nq 12, nu 4 |
 | [ex06_rover.xml](~/examples/ex06_rover.xml) | 18 | 차동 구동 로버, skybox·재질, 추적 카메라, IMU | nu 2 |
 
+## 컨트롤러 스크립트 (JavaScript)
+
+앱의 🎬 동작 버튼과 같은 코드입니다. MJCF 에디터 **파일 → + 추가** 로 넣으면 `scripts/` 폴더에 들어가고,
+플레이그라운드 제어 탭의 **📜 내 스크립트** 버튼으로 실행됩니다. 해당 라이브러리 모델을 먼저 여세요(19장).
+
+| 파일 | 장 | 모델 | 내용 |
+| --- | --- | --- | --- |
+| [track_keys.js](~/examples/scripts/track_keys.js) | 21 | 궤도형 구동부 | W/A/S/D 키보드 조종, Shift 빠르게 |
+| [track_heading.js](~/examples/scripts/track_heading.js) | 21 | 궤도형 구동부 | 자이로 PD 직진 유지 + 차선 복귀 (외란 포함) |
+| [track_cruise.js](~/examples/scripts/track_cruise.js) | 21 | 궤도형 구동부 | 속도 PI 정속 주행, 적분 포화 방지 |
+| [track_waypoints.js](~/examples/scripts/track_waypoints.js) | 21 | 궤도형 구동부 | 웨이포인트 따라가기 |
+| [track_slalom.js](~/examples/scripts/track_slalom.js) | 21 | 궤도형 구동부 | 슬라럼 |
+| [track_tour.js](~/examples/scripts/track_tour.js) | 21 | 궤도형 구동부 | 순서표 코스 주행 |
+| [tortoise_walk.js](~/examples/scripts/tortoise_walk.js) | 22 | 로봇 거북이 | 측면 순서 걸음 (PERIOD, SWING 실험) |
+| [tortoise_back.js](~/examples/scripts/tortoise_back.js) | 22 | 로봇 거북이 | 뒤로 걷기 |
+| [tortoise_turn.js](~/examples/scripts/tortoise_turn.js) | 22 | 로봇 거북이 | 제자리 회전 |
+| [tortoise_curve.js](~/examples/scripts/tortoise_curve.js) | 22 | 로봇 거북이 | 원 그리며 걷기 |
+| [tortoise_trot.js](~/examples/scripts/tortoise_trot.js) | 22 | 로봇 거북이 | 빠른 걸음 (대각) |
+| [tortoise_hide.js](~/examples/scripts/tortoise_hide.js) | 22 | 로봇 거북이 | 숨었다가 다시 걷기 |
+| [tortoise_patrol.js](~/examples/scripts/tortoise_patrol.js) | 22 | 로봇 거북이 | 순찰 미션 (순서표) |
+| [tt_keys.js](~/examples/scripts/tt_keys.js) | 22 | 궤도 거북이 | 키보드 조종, 속도에 맞춘 걸음 흉내 |
+| [tt_patrol.js](~/examples/scripts/tt_patrol.js) | 22 | 궤도 거북이 | 순찰 미션 (PLAN 형식, 과제 출발점) |
+
 ## 파이썬 스크립트
 
 ```bash

@@ -90,7 +90,11 @@
 <hr>
 <h2 id="오른쪽-탭-6개">오른쪽 탭 6개<a class="anchor" href="#오른쪽-탭-6개">#</a></h2>
 <h3 id="1-제어">1. 제어<a class="anchor" href="#1-제어">#</a></h3>
-<p><code>&lt;actuator&gt;</code> 마다 슬라이더가 하나씩 생깁니다. 범위는 <code>ctrlrange</code> 입니다.</p>
+<p>맨 위에는 <strong>🎬 동작</strong> 패널이 있습니다. 에셋 라이브러리 모델마다 준비된 <strong>연속 동작</strong>(카트폴 균형 잡기, 4족 로봇 걷기, 6축 팔 블록 쌓기, 마찰 경사로로 마찰 계수 재기 등)이 버튼으로 나옵니다.</p>
+<div class="table-wrap"><table><thead><tr><th>조작</th><th>동작</th></tr></thead><tbody><tr><td>동작 버튼</td><td>리셋한 뒤 그 동작 실행 (같은 버튼을 다시 누르면 정지)</td></tr><tr><td>■ 정지</td><td>멈추고 ctrl 을 키프레임 값(없으면 0)으로</td></tr><tr><td>↺ 처음부터</td><td>리셋 후 같은 동작을 다시 시작</td></tr><tr><td>⌨ 표시</td><td>3D 뷰를 한 번 클릭한 뒤 키보드로 조종</td></tr></tbody></table></div>
+<p>동작 코드는 화면에 나오지 않습니다. 동작이 남기는 메시지(측정값, 단계 이름)가 버튼 아래에 표시됩니다. 그 아래 <strong>📜 내 스크립트</strong> 패널은 워크스페이스에 저장한 스크립트(<code>scripts/*.js</code>)를 같은 방식의 버튼으로 실행합니다(19장).</p>
+<div class="callout callout-info"><div class="callout-title">슬라이더만으로는 부족한 이유</div><div class="callout-body"><p>슬라이더는 액추에이터 하나씩, 손으로 한 값을 넣습니다. 걷기·균형 잡기처럼 <strong>여러 관절을 시간과 상태에 맞춰 함께</strong> 움직이는 일은 제어 법칙(스크립트)이 해야 합니다. 동작 버튼으로 결과를 먼저 보고, 19장에서 직접 만들어 보세요.</p></div></div>
+<p>그 아래에는 <code>&lt;actuator&gt;</code> 마다 슬라이더가 하나씩 생깁니다. 범위는 <code>ctrlrange</code> 입니다.</p>
 <div class="table-wrap"><table><thead><tr><th>액추에이터</th><th>슬라이더 값의 의미</th></tr></thead><tbody><tr><td>motor</td><td>토크·힘</td></tr><tr><td>position</td><td>목표 위치</td></tr><tr><td>velocity</td><td>목표 속도</td></tr><tr><td>general</td><td>ctrl (공식에 따라)</td></tr></tbody></table></div>
 <p><strong>0 으로 리셋</strong> 버튼으로 모든 ctrl 을 0 으로 돌립니다.</p>
 <div class="callout callout-warn"><div class="callout-title">스크립트가 켜져 있으면</div><div class="callout-body"><p>컨트롤러 스크립트가 실행 중이면 매 스텝 <code>data.ctrl</code> 을 덮어쓰므로 슬라이더를 움직여도 효과가 없습니다.</p></div></div>
@@ -105,7 +109,7 @@
 <ol><li>신호 종류(<strong>qpos / qvel / ctrl / 센서</strong>)와 항목을 체크합니다. 센서는 이름으로 나타나고, 3차원 센서는 <code>[0] [1] [2]</code> 로 나뉩니다.</li><li>여러 신호를 함께 띄워 비교합니다.</li></ol>
 <div class="callout callout-tip"><div class="callout-title">게인 튜닝의 기본 그래프</div><div class="callout-body"><p>position 서보를 튜닝할 때는 <strong>ctrl(목표)</strong> 과 <strong>qpos(실제)</strong> 를 함께 띄우세요. 올라가는 속도(상승 시간), 넘치는 정도(오버슈트), 진동, 남는 오차가 한 화면에 보입니다.</p></div></div>
 <h3 id="5-스크립트">5. 스크립트<a class="anchor" href="#5-스크립트">#</a></h3>
-<p>매 물리 스텝마다 실행되는 JavaScript 함수 <code>control(model, data, t)</code> 를 씁니다. 예제 템플릿이 15종 넘게 있습니다(사인파, PD, 뱅뱅, 센서 읽기, 궤도 차량 5종, 로봇 거북이 7종, 궤도 거북이 2종). 19장에서 자세히 다룹니다.</p>
+<p>매 물리 스텝마다 실행되는 JavaScript 함수 <code>control(model, data, t)</code> 를 씁니다. 범용 템플릿(사인파, 이름으로 제어, 순서표, 키보드, PD, 뱅뱅, 센서 읽기)에서 시작할 수 있고, <strong>💾 내 스크립트로 저장</strong> 하면 <code>scripts/이름.js</code> 로 보관되어 제어 탭의 📜 내 스크립트 버튼이 됩니다. 19장에서 자세히 다룹니다.</p>
 <figure class="shot"><img src="../assets/img/playground-script.jpg" alt="스크립트 탭"><figcaption>스크립트 탭 — 템플릿을 고르고, 편집하고, 적용(Ctrl+S)</figcaption></figure>
 <h3 id="6-기록-csv">6. 기록 (CSV)<a class="anchor" href="#6-기록-csv">#</a></h3>
 <ol><li><strong>녹화 시작</strong> → 기록 주기마다 시간과 상태 값이 쌓입니다.</li><li><strong>녹화 정지</strong> → <strong>다운로드</strong> 로 CSV 를 받습니다.</li><li>Excel, pandas, MATLAB 으로 분석합니다.</li></ol>
